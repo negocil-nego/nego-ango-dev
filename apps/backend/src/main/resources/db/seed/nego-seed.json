@@ -1,0 +1,197 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "uuid": "770ee288-e519-4c88-adb0-4bd9e9ca613d",
+            "name": "Nego Ango Dev",
+            "username": "nego.ango.dev",
+            "email": "yango.owner.seed@example.com",
+            "phone": "+244000000101",
+            "logo": null
+        }
+    ],
+    "serviceGroups": [
+        {
+            "id": 1,
+            "uuid": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+            "name": "Transporte aéreo"
+        },
+        {
+            "id": 2,
+            "uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+            "name": "Pagamento electrónico"
+        },
+        {
+            "id": 3,
+            "uuid": "3b241101-e2bb-4255-8caf-4136c566a962",
+            "name": "Serviços públicos"
+        },
+        {
+            "id": 4,
+            "uuid": "8f14e45f-ceea-467a-8a36-11c48b2f9e01",
+            "name": "Telecomunicações"
+        },
+        {
+            "id": 5,
+            "uuid": "c9bf9e57-1685-4c89-bafb-ff5af830be8a",
+            "name": "TV e Streaming"
+        }
+    ],
+    "services": [
+        {
+            "id": 1,
+            "uuid": "62338d6e-9198-40e1-a07d-ed2a6dcd05bb",
+            "name": "Fly Angola",
+            "logo": "https://www.flyangola.co.ao/images/FlyAngola_logo.png",
+            "is_active": true
+        },
+        {
+            "id": 2,
+            "uuid": "c1c984b0-183a-4560-977e-652145c46164",
+            "name": "Taag",
+            "logo": "https://nalogoo.com/api/logo/46/default.png",
+            "is_active": true
+        },
+        {
+            "id": 3,
+            "uuid": "aef2b7a9-77cd-446a-b2c1-a5ec1bfad87b",
+            "name": "Tap Portugal",
+            "logo": "https://cdn.cookielaw.org/logos/5395d766-067c-455c-a0af-1ff72db528d7/a03f7d5f-8b04-44f4-924d-13ef736cd76d/14465976-cef4-4ac0-9e09-b1636ea4d5c0/tap_logo.png",
+            "is_active": true
+        },
+        {
+            "id": 4,
+            "uuid": "28bf0ce0-7c44-4a4c-a1c0-307a090ae1a6",
+            "name": "Afrimoney",
+            "logo": "https://nalogoo.com/api/logo/69/default.png",
+            "is_active": true
+        },
+        {
+            "id": 5,
+            "uuid": "64fcce9e-efe9-48a8-8dd4-b2f0987945f1",
+            "name": "Unitel money",
+            "logo": "https://nalogoo.com/api/logo/75/default.svg",
+            "is_active": true
+        },
+        {
+            "id": 6,
+            "uuid": "8d3bef19-3773-4d9b-8852-0221f41edcc2",
+            "name": "Ende",
+            "logo": "https://nalogoo.com/api/logo/204/default.svg",
+            "is_active": true
+        },
+        {
+            "id": 7,
+            "uuid": "522a5136-ffeb-4b16-ada4-58061fa13c82",
+            "name": "Epal",
+            "logo": "https://nalogoo.com/api/logo/206/principal.png",
+            "is_active": true
+        },
+        {
+            "id": 8,
+            "uuid": "4647b051-5e85-49b6-a234-ef6ff2d71132",
+            "name": "Africell",
+            "logo": "https://nalogoo.com/api/logo/182/principal.svg",
+            "is_active": true
+        },
+        {
+            "id": 9,
+            "uuid": "7c24ef92-f6c4-4a55-a988-75e0cf18b50d",
+            "name": "Paratus",
+            "logo": "https://nalogoo.com/api/logo/175/Branco.png",
+            "is_active": true
+        },
+        {
+            "id": 10,
+            "uuid": "82af510e-738b-4fa8-a93f-04cff43ed268",
+            "name": "Unitel",
+            "logo": "https://nalogoo.com/api/logo/183/default.svg",
+            "is_active": true
+        },
+        {
+            "id": 11,
+            "uuid": "236760a1-f939-43fc-a2a0-07b5e731f2c8",
+            "name": "DSTV",
+            "logo": "https://nalogoo.com/api/logo/195/alternativo.png",
+            "is_active": true
+        },
+        {
+            "id": 12,
+            "uuid": "24217936-9bf5-46c6-bed0-644d33cc73d6",
+            "name": "TVCabo",
+            "logo": "https://nalogoo.com/api/logo/261/Principal.svg",
+            "is_active": true
+        },
+        {
+            "id": 13,
+            "uuid": "b1e75b82-1980-4acc-8cc1-a3f2b03e711d",
+            "name": "ZAP",
+            "logo": "https://nalogoo.com/api/logo/184/Principal.png",
+            "is_active": true
+        }
+    ],
+    "forms": [
+        {
+            "id": 1,
+            "uuid": "668b0549-362a-446c-a5e3-8c050cac220e",
+            "name": "Pagamento por referência"
+        },
+        {
+            "id": 2,
+            "uuid": "bc02cb60-6432-4b3c-9834-bb3cad45cfa6",
+            "name": "Pagamento por RUPE"
+        },
+        {
+            "id": 3,
+            "uuid": "99ae40a0-299d-49f1-b9eb-7ac18c3f86a6",
+            "name": "Transferência bancária"
+        }
+    ],
+    "forms-input": [
+        {
+            "id": 1,
+            "uuid": "9a8bde25-f87a-47c8-8b9e-dc1c87cf8ccb",
+            "formId": 1,
+            "name": "Entidade",
+            "key": "entity",
+            "order": 1,
+            "value": ""
+        },
+        {
+            "id": 2,
+            "uuid": "85a9822e-8674-401b-b61f-d5a42b08c93a",
+            "formId": 1,
+            "name": "Referencia",
+            "key": "reference",
+            "order": 2,
+            "value": ""
+        },
+        {
+            "id": 3,
+            "uuid": "f8b0046b-6f8f-4511-9487-59104bc3a2d6",
+            "formId": 2,
+            "name": "Referencia",
+            "key": "reference",
+            "order": 1,
+            "value": ""
+        },
+        {
+            "id": 4,
+            "uuid": "44b70875-9c48-4b2d-8684-9a83cb343912",
+            "formId": 2,
+            "name": "Valor",
+            "key": "valor",
+            "order": 2,
+            "value": ""
+        },
+        {
+            "id": 5,
+            "uuid": "44b70875-9c48-4b2d-8684-9a83cb343912",
+            "formId": 11,
+            "name": "Service",
+            "key": "service",
+            "order": 1,
+            "value": ""
+        }
+    ]
+}
