@@ -6,7 +6,7 @@ export default function SettingsPage() {
   return (
     <PageBody>
       <Suspense fallback={<Loading />}>
-        <ProjectSettings basePath="/" />
+        <ProjectSettings basePath="/projectos" />
       </Suspense>
     </PageBody>
   );

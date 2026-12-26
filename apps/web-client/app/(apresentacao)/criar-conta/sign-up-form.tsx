@@ -3,6 +3,7 @@
 import { Button, Notice, TextField, errorMessage, fieldErrorsOf, signUp } from "@nego-ango/web-core";
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { PasswordField } from "../_auth/PasswordField";
 
 export function SignUpForm() {
   const [failure, setFailure] = useState<unknown>(null);
@@ -22,7 +23,7 @@ export function SignUpForm() {
         email: text("email"),
         password: text("password"),
       });
-      window.location.replace("/");
+      window.location.replace("/projectos");
     } catch (reason) {
       setFailure(reason);
       setSending(false);
@@ -31,23 +32,40 @@ export function SignUpForm() {
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-4">
-      <TextField label="Nome" name="name" autoComplete="name" required maxLength={120} error={errors.name} />
+      <TextField
+        label="Nome"
+        name="name"
+        autoComplete="name"
+        placeholder="O seu nome"
+        required
+        maxLength={120}
+        error={errors.name}
+      />
       <TextField
         label="Nome de utilizador"
         name="username"
         autoComplete="username"
+        placeholder="ana.silva"
         required
         pattern="[a-z0-9._\-]{3,60}"
         title="3 a 60 letras minúsculas, números, ponto, hífen ou _"
         hint="Letras minúsculas, números, ponto, hífen ou _."
         error={errors.username}
       />
-      <TextField label="Email" name="email" type="email" autoComplete="email" required error={errors.email} />
       <TextField
+        label="Email"
+        name="email"
+        type="email"
+        autoComplete="email"
+        placeholder="O seu email"
+        required
+        error={errors.email}
+      />
+      <PasswordField
         label="Senha"
         name="password"
-        type="password"
         autoComplete="new-password"
+        placeholder="A sua senha"
         required
         minLength={10}
         maxLength={72}
@@ -55,7 +73,7 @@ export function SignUpForm() {
         error={errors.password}
       />
       {failure !== null && <Notice>{errorMessage(failure)}</Notice>}
-      <Button type="submit" variant="primary" disabled={sending}>
+      <Button type="submit" variant="primary" disabled={sending} className="mt-3">
         {sending ? "A criar…" : "Criar conta"}
       </Button>
     </form>
