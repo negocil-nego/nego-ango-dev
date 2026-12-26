@@ -139,7 +139,9 @@ export function NegoAngoSheet({
             styles.sheet,
             {
               backgroundColor: selected.colors.inverseSurface,
-              maxHeight: sheetHeight,
+              // Uma margem, e não uma altura máxima: com o teclado aberto, o
+              // painel encolhe em vez de subir para trás da barra de estado.
+              marginTop: window.height - sheetHeight,
               transform: [
                 {
                   translateY: offset.interpolate({

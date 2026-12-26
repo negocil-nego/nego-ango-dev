@@ -26,10 +26,6 @@ export default function FlutterPage() {
             Requer Flutter 3.47 ou superior. O <C>material_ui</C> traz o <C>ThemeData</C> usado nos
             temas.
             <DocCode file="Terminal" code={samples.install} />
-            <Note>
-              O SDK ainda não está publicado no pub.dev. Até lá, indique a pasta{" "}
-              <C>libs/flutter_sdk</C> com <C>path:</C> no <C>pubspec.yaml</C>.
-            </Note>
           </Step>
           <Step title="Abra os serviços">
             Chame <C>showNegoAngoFlow</C>, por exemplo ao tocar num botão. Devolve <C>null</C> se a

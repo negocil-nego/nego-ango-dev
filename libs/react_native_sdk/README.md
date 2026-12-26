@@ -4,6 +4,12 @@ SDK React Native da plataforma Nego Ango Dev. Com o identificador do projecto, a
 
 É só TypeScript, sem código nativo. Por isso, instalar ou actualizar não obriga a compilar de novo as partes Android e iOS.
 
+## Instalação
+
+```bash
+npm install @nego-ango/react-native
+```
+
 ## Utilização
 
 ```tsx
