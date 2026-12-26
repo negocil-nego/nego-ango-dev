@@ -1,0 +1,12 @@
+ango:
+  jwt:
+    secret: segredo-usado-apenas-nos-testes-automaticos-0123
+  seed:
+    admin-password: senha-do-admin-de-teste
+  webhooks:
+    allow-insecure: true
+    attempts: 3
+    first-delay-ms: 200
+    delay-multiplier: 2
+  limits:
+    login-per-minute: 1000

@@ -1,0 +1,20 @@
+# PostgreSQL e Kafka para o computador de desenvolvimento.
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: nego_ango
+      POSTGRES_USER: nego
+      POSTGRES_PASSWORD: nego
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+
+  kafka:
+    image: apache/kafka:4.1.0
+    ports:
+      - "127.0.0.1:9092:9092"
+
+volumes:
+  postgres:

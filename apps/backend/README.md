@@ -1,0 +1,76 @@
+# Backend
+
+API da plataforma Nego Ango Dev, em Spring Boot 4 e Java 25. Guarda os dados em PostgreSQL e usa o Kafka para entregar os webhooks.
+
+## Arrancar
+
+Precisa do Java 25 e do Docker.
+
+```bash
+docker compose up -d       # PostgreSQL e Kafka
+./mvnw spring-boot:run     # API em http://localhost:8080
+```
+
+No primeiro arranque, as tabelas são criadas e o `nego-seed.json` é carregado. O administrador local entra com `yango.owner.seed@example.com` e a senha `admin-local-2026`, definida em `application-dev.yaml`.
+
+- Documentação da API: http://localhost:8080/swagger-ui.html (só as rotas que não exigem início de sessão)
+- Estado: http://localhost:8080/actuator/health
+
+## Testes
+
+```bash
+./mvnw test
+```
+
+Os testes criam um PostgreSQL e um Kafka próprios em Docker, por isso não tocam nos seus dados. Leia primeiro o `SdkFlowTests`: mostra o percurso completo, desde publicar um fluxo até o webhook chegar assinado.
+
+## Como o código está organizado
+
+Cada pasta trata de um assunto e tem o seu README. Sugestão de ordem de estudo:
+
+1. [`common`](src/main/java/com/negocil/ango/dev/common/README.md): peças usadas por todos, como erros e geração de segredos.
+2. [`config`](src/main/java/com/negocil/ango/dev/config/README.md): segurança, propriedades e carregamento do seed.
+3. [`auth`](src/main/java/com/negocil/ango/dev/auth/README.md): contas, entrada e perfis.
+4. [`catalog`](src/main/java/com/negocil/ango/dev/catalog/README.md): grupos, serviços, formulários e aprovação.
+5. [`project`](src/main/java/com/negocil/ango/dev/project/README.md): projectos, fluxo, publicação e credenciais.
+6. [`submission`](src/main/java/com/negocil/ango/dev/submission/README.md): o que os SDKs chamam.
+7. [`webhook`](src/main/java/com/negocil/ango/dev/webhook/README.md): Kafka e entrega ao sistema do cliente.
+8. [`audit`](src/main/java/com/negocil/ango/dev/audit/README.md): registo do que os administradores alteram.
+
+Dentro de cada pasta, os nomes dizem o papel de cada classe:
+
+| Nome | Papel |
+| --- | --- |
+| `...Controller` | Recebe o pedido HTTP e devolve a resposta |
+| `...Service`, `...Manager` | Contém as regras |
+| `...Repository` | Lê e grava na base de dados |
+| `...Request`, `...Response` | Formato do que entra e do que sai |
+| Sem sufixo, como `Project` | Uma linha de uma tabela |
+
+## Rotas
+
+| Caminho | Quem pode usar |
+| --- | --- |
+| `/api/auth/**` | Qualquer pessoa: criar conta e entrar |
+| `/api/public/**` | SDKs, com a chave e a senha do projecto |
+| `/api/client/**` | Utilizadores com sessão iniciada |
+| `/api/admin/**` | Só administradores |
+
+As rotas de cliente e de admin levam o cabeçalho `Authorization: Bearer <token>`, com o token devolvido pela entrada.
+
+## Base de dados
+
+O esquema está em `src/main/resources/db/migration`. O Flyway aplica cada ficheiro uma única vez, por ordem. Para mudar uma tabela, **crie um ficheiro novo** (`V2__...sql`) e não edite um que já correu.
+
+## Configuração em produção
+
+| Variável | Para que serve |
+| --- | --- |
+| `DATABASE_URL` | Por exemplo, `jdbc:postgresql://servidor:5432/nego_ango` |
+| `DATABASE_USERNAME`, `DATABASE_PASSWORD` | Acesso à base de dados |
+| `KAFKA_BOOTSTRAP_SERVERS` | Endereço do Kafka |
+| `ANGO_JWT_SECRET` | Assina os tokens. Obrigatória, com 32 caracteres ou mais |
+| `ANGO_ADMIN_PASSWORD` | Senha do administrador, lida só no primeiro arranque |
+| `ANGO_SEED_ENABLED` | `false` para não carregar o seed |
+
+O `Dockerfile` cria a imagem para o Railway ou o Render.

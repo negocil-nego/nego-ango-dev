@@ -1,3 +1,60 @@
 spring:
   application:
     name: backend
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/nego_ango}
+    username: ${DATABASE_USERNAME:nego}
+    password: ${DATABASE_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: nego-ango-webhooks
+      auto-offset-reset: earliest
+    producer:
+      acks: all
+      properties:
+        max.block.ms: 5000
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  forward-headers-strategy: framework
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  # Só as rotas que não exigem início de sessão entram na documentação.
+  paths-to-match: /api/public/**, /api/auth/**
+
+ango:
+  jwt:
+    secret: ${ANGO_JWT_SECRET}
+    ttl: 12h
+  seed:
+    enabled: ${ANGO_SEED_ENABLED:true}
+    admin-password: ${ANGO_ADMIN_PASSWORD:}
+  webhooks:
+    # Só para desenvolvimento: aceita http:// e endereços da rede local.
+    allow-insecure: false
+    timeout: 10s
+    attempts: 6
+    first-delay-ms: 10000
+    delay-multiplier: 5
+    max-delay-ms: 3600000
+  limits:
+    login-per-minute: 10
+    sdk-per-minute: 600

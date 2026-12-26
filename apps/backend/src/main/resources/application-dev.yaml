@@ -1,0 +1,12 @@
+# Valores apenas para o computador de desenvolvimento, iguais aos do docker-compose.yml.
+spring:
+  datasource:
+    password: nego
+
+ango:
+  jwt:
+    secret: segredo-so-para-desenvolvimento-local-0123456789
+  seed:
+    admin-password: admin-local-2026
+  webhooks:
+    allow-insecure: true
