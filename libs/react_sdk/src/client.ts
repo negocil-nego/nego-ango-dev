@@ -3,6 +3,7 @@ import type { Credentials, Project, Submission, SubmissionInput } from "./types.
 export type NegoAngoErrorCode =
   | "invalid_credentials"
   | "not_found"
+  | "rate_limited"
   | "invalid_submission"
   | "network"
   | "server";
@@ -18,6 +19,12 @@ export class NegoAngoError extends Error {
     this.code = code;
     this.fieldErrors = fieldErrors;
   }
+}
+
+export function asNegoAngoError(error: unknown): NegoAngoError {
+  return error instanceof NegoAngoError
+    ? error
+    : new NegoAngoError("server", "Ocorreu um erro inesperado.");
 }
 
 export interface ClientOptions extends Credentials {
@@ -42,6 +49,9 @@ function toError(status: number, body: unknown): NegoAngoError {
   }
   if (status === 404) {
     return new NegoAngoError("not_found", "O projecto não existe ou não está publicado.");
+  }
+  if (status === 429) {
+    return new NegoAngoError("rate_limited", "Demasiados pedidos. Aguarde um minuto.");
   }
   if (status === 400 || status === 422) {
     const fieldErrors: Record<string, string> = {};

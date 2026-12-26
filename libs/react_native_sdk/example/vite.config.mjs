@@ -10,7 +10,7 @@ export default defineConfig((env) =>
       alias: {
         [pack.name]: path.resolve(import.meta.dirname, '..'),
       },
-      conditions: ['react-native-react_native_sdk-source'],
+      conditions: ['@nego-ango/react-native-source'],
       dedupe: Object.keys(pack.peerDependencies),
     },
   })

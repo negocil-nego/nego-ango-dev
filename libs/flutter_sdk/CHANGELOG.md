@@ -1,3 +1,3 @@
-## 0.0.1
+## 0.1.0
 
-* TODO: Describe initial release.
+- Primeira versão: `showNegoAngoFlow` abre os serviços do projecto num bottom sheet.

@@ -1,37 +1,78 @@
-# react-native-react_native_sdk
+# @nego-ango/react-native
 
-Embedding project for project AngoDev
+SDK React Native da plataforma Nego Ango Dev. Com o identificador do projecto, a chave da API e a senha, abre os serviços do projecto num bottom sheet dentro da sua aplicação.
 
-## Installation
+É só TypeScript, sem código nativo. Por isso, instalar ou actualizar não obriga a compilar de novo as partes Android e iOS.
 
+## Utilização
 
-```sh
-npm install react-native-react_native_sdk
+```tsx
+import { useState } from 'react';
+import { Button } from 'react-native';
+import { NegoAngoSheet } from '@nego-ango/react-native';
+
+export function Pagamento() {
+  const [visible, setVisible] = useState(false);
+  return (
+    <>
+      <Button title="Pagar um serviço" onPress={() => setVisible(true)} />
+      <NegoAngoSheet
+        visible={visible}
+        onClose={() => setVisible(false)}
+        projectId="..."
+        apiKey="..."
+        apiPassword="..."
+        baseUrl="https://endereco-do-backend"
+        onSubmitted={({ submissionId }) => console.log(submissionId)}
+      />
+    </>
+  );
+}
 ```
 
+O bottom sheet mostra primeiro os serviços, separados por grupo. Ao tocar num serviço, abre o formulário. Fecha-se com o ✕, tocando fora ou arrastando o cabeçalho para baixo.
 
-## Usage
+Requer React 19 ou superior.
 
+## Propriedades
 
-```js
-import { multiply } from 'react-native-react_native_sdk';
+| Propriedade | Obrigatória | Descrição |
+| --- | --- | --- |
+| `visible`, `onClose` | Sim | Abrir e fechar |
+| `projectId`, `apiKey`, `apiPassword` | Sim | Estão no separador Credenciais do projecto, no `web-client` |
+| `baseUrl` | Sim | Endereço do backend |
+| `metadata` | Não | Dados seus, devolvidos no webhook com a submissão |
+| `theme` | Não | Cores a substituir, como `{ header: '#0F766E' }` |
+| `onLoaded`, `onSubmitted`, `onError` | Não | Eventos do fluxo |
 
-// ...
+Para uma interface própria, use `createClient` e chame `getProject` e `submit`.
 
-const result = multiply(3, 7);
+## Segurança
+
+É possível extrair a chave e a senha de uma aplicação publicada. Por isso, `apiPassword` é uma senha gerada para o projecto, **nunca a senha da sua conta**. Só permite ler os serviços publicados e submeter formulários.
+
+`onSubmitted` indica que a plataforma recebeu o formulário, não que o pagamento foi feito. Confirme-o no seu servidor, através do webhook.
+
+## Como o código está organizado
+
+Leia por esta ordem, em `src/`:
+
+1. `types.ts`, `client.ts` e `validation.ts`: dados, pedidos HTTP e regras dos campos. São iguais aos do [SDK React](../react_sdk/README.md); se mudar um, mude o outro.
+2. `NegoAngoSheet.tsx`: o bottom sheet, a animação e o gesto de arrastar.
+3. `Flow.tsx`: carrega o projecto e decide que tela aparece.
+4. `ServiceList.tsx`: os serviços por grupo.
+5. `FormScreen.tsx`: o formulário e o envio.
+6. `components.tsx` e `theme.ts`: cartões, mensagens e cores.
+
+## Desenvolvimento
+
+Este pacote usa o Yarn, separado do pnpm do resto do repositório.
+
+```bash
+yarn
+yarn typecheck
+yarn lint
+yarn test
 ```
 
-
-## Contributing
-
-- [Development workflow](CONTRIBUTING.md#development-workflow)
-- [Sending a pull request](CONTRIBUTING.md#sending-a-pull-request)
-- [Code of conduct](CODE_OF_CONDUCT.md)
-
-## License
-
-MIT
-
----
-
-Made with [create-react-native-library](https://github.com/callstack/react-native-builder-bob)
+A pasta [`example`](example/README.md) tem uma aplicação de exemplo.

@@ -2,8 +2,6 @@
 
 SDK React da plataforma Nego Ango Dev. Com o identificador do projecto, a chave da API e a senha, vai buscar os serviços do projecto ao backend e apresenta os formulários dentro da sua aplicação.
 
-> **Em desenvolvimento.** As rotas `/api/public` do backend ainda não existem.
-
 ## Utilização
 
 ```tsx
@@ -60,7 +58,20 @@ Cada campo tem `id`, `name`, `key`, `type` (`text`, `number`, `amount` ou `selec
 | --- | --- |
 | 401, 403 | Credenciais inválidas |
 | 404 | Projecto inexistente ou não publicado |
+| 429 | Demasiados pedidos num minuto |
 | 400, 422 | Dados recusados, com `{ fieldErrors: { campo: "mensagem" } }` |
+
+## Como o código está organizado
+
+Leia por esta ordem:
+
+1. `src/types.ts`: a forma dos dados que vêm do backend.
+2. `src/client.ts`: os dois pedidos HTTP e a tradução dos erros. Não usa React.
+3. `src/validation.ts`: as regras dos campos.
+4. `src/FlowView.tsx`: as telas. Escolher o serviço, preencher e confirmar.
+5. `src/NegoAngoFlow.tsx`: junta tudo. Carrega o projecto e entrega-o às telas.
+
+O `FlowView` está separado para o editor do `web-client` mostrar uma pré-visualização igual ao resultado final.
 
 ## Desenvolvimento
 

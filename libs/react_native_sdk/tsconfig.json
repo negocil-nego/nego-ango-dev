@@ -2,12 +2,12 @@
   "compilerOptions": {
     "rootDir": ".",
     "paths": {
-      "react-native-react_native_sdk": ["./src/index"]
+      "@nego-ango/react-native": ["./src/index"]
     },
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
     "customConditions": [
-      "react-native-react_native_sdk-source",
+      "@nego-ango/react-native-source",
       "react-native-strict-api"
     ],
     "esModuleInterop": true,

@@ -10,9 +10,9 @@ export interface FormField {
   key: string;
   type: FieldType;
   required: boolean;
-  value?: string;
-  helpText?: string;
-  options?: { label: string; value: string }[];
+  value?: string | null;
+  helpText?: string | null;
+  options?: { label: string; value: string }[] | null;
 }
 
 export interface ServiceForm {

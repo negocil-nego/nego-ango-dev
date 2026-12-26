@@ -1,12 +1,12 @@
 {
-  "name": "react-native-react_native_sdk",
+  "name": "@nego-ango/react-native",
   "version": "0.1.0",
-  "description": "Embedding project for project AngoDev",
+  "description": "SDK React Native que apresenta os serviços e formulários de um projecto Nego Ango Dev num bottom sheet",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
   "exports": {
     ".": {
-      "react-native-react_native_sdk-source": "./src/index.tsx",
+      "@nego-ango/react-native-source": "./src/index.tsx",
       "types": "./lib/typescript/src/index.d.ts",
       "default": "./lib/module/index.js"
     },
@@ -15,26 +15,14 @@
   "files": [
     "src",
     "lib",
-    "android",
-    "ios",
-    "cpp",
-    "*.podspec",
-    "Package.swift",
-    "react-native.config.js",
-    "!ios/build",
-    "!android/build",
-    "!android/gradle",
-    "!android/gradlew",
-    "!android/gradlew.bat",
-    "!android/local.properties",
     "!**/__tests__",
     "!**/__fixtures__",
     "!**/__mocks__",
     "!**/.*"
   ],
   "scripts": {
-    "example": "yarn workspace react-native-react_native_sdk-example",
-    "clean": "del-cli android/build example/android/build example/android/app/build example/ios/build lib",
+    "example": "yarn workspace @nego-ango/react-native-example",
+    "clean": "del-cli example/android/build example/android/app/build example/ios/build lib",
     "prepare": "bob build",
     "typecheck": "tsc",
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
@@ -48,7 +36,8 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/negocil-nego/nego-ango-dev.git"
+    "url": "git+https://github.com/negocil-nego/nego-ango-dev.git",
+    "directory": "libs/react_native_sdk"
   },
   "author": "sedrac-slc <slcsedrac@gmail.com> (https://www.sedrac-calupeteca.com/)",
   "license": "MIT",
@@ -57,7 +46,8 @@
   },
   "homepage": "https://github.com/negocil-nego/nego-ango-dev#readme",
   "publishConfig": {
-    "registry": "https://registry.npmjs.org/"
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   },
   "devDependencies": {
     "@commitlint/config-conventional": "^21.2.4",
@@ -69,6 +59,7 @@
     "@react-native/eslint-config": "0.89.0",
     "@react-native/jest-preset": "0.89.0",
     "@release-it/conventional-changelog": "^12.0.2",
+    "@testing-library/react-native": "^14.1.1",
     "@types/react": "^19.2.0",
     "commitlint": "^21.2.4",
     "del-cli": "^8.0.1",
@@ -83,11 +74,12 @@
     "react-native": "0.89.0",
     "react-native-builder-bob": "^0.44.2",
     "release-it": "^21.1.1",
+    "test-renderer": "^1.0.0",
     "turbo": "^2.11.10",
     "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "react": "*",
+    "react": ">=19",
     "react-native": "*"
   },
   "workspaces": [
@@ -112,17 +104,6 @@
       ]
     ]
   },
-  "codegenConfig": {
-    "name": "ReactNativeSdkSpec",
-    "type": "modules",
-    "jsSrcsDir": "src",
-    "android": {
-      "javaPackageName": "com.reactnativesdk"
-    }
-  },
-  "swiftpmConfig": {
-    "name": "ReactNativeSdk"
-  },
   "prettier": {
     "quoteProps": "consistent",
     "singleQuote": true,
@@ -136,7 +117,7 @@
       "customExportConditions": [
         "require",
         "react-native",
-        "react-native-react_native_sdk-source"
+        "@nego-ango/react-native-source"
       ]
     },
     "modulePathIgnorePatterns": [
@@ -174,8 +155,8 @@
     }
   },
   "create-react-native-library": {
-    "type": "turbo-module",
-    "languages": "kotlin-objc",
+    "type": "library",
+    "languages": "js",
     "tools": [
       "eslint",
       "jest",
