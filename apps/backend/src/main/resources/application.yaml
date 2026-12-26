@@ -1,6 +1,12 @@
 spring:
   application:
     name: backend
+  config:
+    # Lê o apps/backend/.env, se existir. O segundo caminho serve para arrancar pela raiz, num IDE.
+    # As variáveis de ambiente verdadeiras têm prioridade sobre o ficheiro.
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:apps/backend/.env[.properties]
   datasource:
     url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/nego_ango}
     username: ${DATABASE_USERNAME:nego}
@@ -18,12 +24,21 @@ spring:
       acks: all
       properties:
         max.block.ms: 5000
+    # O Kafka local não pede credenciais. Num serviço como o Aiven, o .env define SASL_SSL e o resto.
+    security:
+      protocol: ${KAFKA_SECURITY_PROTOCOL:PLAINTEXT}
+    properties:
+      sasl.mechanism: SCRAM-SHA-256
+      sasl.jaas.config: >-
+        org.apache.kafka.common.security.scram.ScramLoginModule required
+        username="${KAFKA_USERNAME:}" password="${KAFKA_PASSWORD:}";
+      ssl.truststore.type: PEM
+      ssl.truststore.location: ${KAFKA_CA_FILE:}
   mvc:
     problemdetails:
       enabled: true
 
 server:
-  forward-headers-strategy: framework
   shutdown: graceful
 
 management:
@@ -51,9 +66,10 @@ ango:
     # Só para desenvolvimento: aceita http:// e endereços da rede local.
     allow-insecure: false
     timeout: 10s
-    attempts: 6
-    first-delay-ms: 10000
-    delay-multiplier: 5
+    # Cada espera tem o seu tópico. Com 4 tentativas são 5 tópicos ao todo, o limite do Aiven gratuito.
+    attempts: 4
+    first-delay-ms: 60000
+    delay-multiplier: 10
     max-delay-ms: 3600000
   limits:
     login-per-minute: 10
