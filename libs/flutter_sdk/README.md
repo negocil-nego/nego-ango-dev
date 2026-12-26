@@ -87,7 +87,7 @@ Leia por esta ordem, em `lib/src/`:
 6. `show_flow.dart`: o bottom sheet e o gesto de arrastar para fechar.
 7. `theme.dart` e `widgets.dart`: o `ThemeData` claro e o escuro, e os cartões, cabeçalho e mensagens que o usam.
 
-O contrato com o backend está no [README do SDK React](../react_sdk/README.md#contrato-com-o-backend).
+O contrato com o backend está no [README do SDK React](https://github.com/negocil-nego/nego-ango-dev/blob/main/libs/react_sdk/README.md#contrato-com-o-backend).
 
 ## Desenvolvimento
 
@@ -98,3 +98,5 @@ flutter test
 ```
 
 A pasta [`example`](example/README.md) tem uma aplicação de exemplo.
+
+Para publicar uma versão no pub.dev, siga o [PUBLICAR.md](PUBLICAR.md).
