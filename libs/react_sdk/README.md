@@ -2,6 +2,12 @@
 
 SDK React da plataforma Nego Ango Dev. Com o identificador do projecto, a chave da API e a senha, vai buscar os serviços do projecto ao backend e apresenta os formulários dentro da sua aplicação.
 
+## Instalação
+
+```bash
+npm install @nego-ango/react
+```
+
 ## Utilização
 
 ```tsx

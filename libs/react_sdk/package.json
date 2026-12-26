@@ -2,7 +2,19 @@
   "name": "@nego-ango/react",
   "version": "0.1.0",
   "description": "SDK React que apresenta os serviços e formulários de um projecto Nego Ango Dev",
+  "keywords": [
+    "react",
+    "nego-ango",
+    "sdk",
+    "forms",
+    "embed"
+  ],
+  "author": "sedrac-slc <slcsedrac@gmail.com> (https://www.sedrac-calupeteca.com/)",
   "license": "MIT",
+  "homepage": "https://github.com/negocil-nego/nego-ango-dev/tree/main/libs/react_sdk#readme",
+  "bugs": {
+    "url": "https://github.com/negocil-nego/nego-ango-dev/issues"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -23,10 +35,11 @@
     "directory": "libs/react_sdk"
   },
   "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
     "access": "public"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
