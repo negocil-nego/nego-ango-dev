@@ -3,11 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'client.dart';
 import 'flow_view.dart';
 import 'models.dart';
-import 'theme.dart';
 
 /// Abre os serviços do projecto num bottom sheet.
 ///
 /// Devolve a última submissão feita, ou null se a pessoa fechar sem enviar nada.
+///
+/// O [theme], o [darkTheme] e o [themeMode] funcionam como os do `MaterialApp`.
 Future<Submission?> showNegoAngoFlow(
   BuildContext context, {
   required String projectId,
@@ -15,7 +16,9 @@ Future<Submission?> showNegoAngoFlow(
   required String apiPassword,
   required String baseUrl,
   Map<String, String> metadata = const {},
-  NegoAngoTheme theme = const NegoAngoTheme(),
+  ThemeData? theme,
+  ThemeData? darkTheme,
+  ThemeMode themeMode = ThemeMode.light,
   ValueChanged<Submission>? onSubmitted,
   ValueChanged<NegoAngoException>? onError,
 }) async {
@@ -33,6 +36,8 @@ Future<Submission?> showNegoAngoFlow(
         client: client,
         metadata: metadata,
         theme: theme,
+        darkTheme: darkTheme,
+        themeMode: themeMode,
         onSubmitted: (submission) {
           last = submission;
           onSubmitted?.call(submission);

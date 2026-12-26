@@ -38,10 +38,42 @@ Numa aplicação web, qualquer visitante consegue ver a chave e a senha nas ferr
 | `apiPassword` | Sim | Senha gerada com a chave. |
 | `baseUrl` | Sim | Endereço do backend. |
 | `metadata` | Não | Dados seus, devolvidos no webhook com a submissão. |
+| `theme`, `darkTheme` | Não | Temas dos modos claro e escuro. Veja [Aparência](#aparência). |
+| `themeMode` | Não | `light` por omissão, `dark` ou `system`. |
 | `className`, `style` | Não | Aplicados ao elemento exterior. |
 | `onLoaded`, `onSubmitted`, `onError` | Não | Eventos do fluxo. |
 
-A aparência ajusta-se com as variáveis CSS `--nego-ango-accent`, `--nego-ango-border`, `--nego-ango-radius` e `--nego-ango-error`.
+## Aparência
+
+As telas são claras por omissão. A lógica é a do `ThemeData` do Flutter: um só objecto com as cores e os estilos dos componentes, criado com `createTheme`.
+
+```tsx
+import { createTheme, NegoAngoFlow } from "@nego-ango/react";
+
+const claro = createTheme({
+  colors: { primary: "#0f766e", onPrimary: "#ffffff", secondary: "#0f766e" },
+  components: { filledButton: { borderRadius: 999 } },
+});
+
+const escuro = createTheme({
+  brightness: "dark",
+  colors: { primary: "#2dd4bf", secondary: "#2dd4bf" },
+});
+
+<NegoAngoFlow theme={claro} darkTheme={escuro} themeMode="system" {...props} />;
+```
+
+`createTheme` parte do tema claro, ou do escuro com `brightness: 'dark'`, e troca só o que indicar. As cores são `primary`, `onPrimary`, `secondary`, `surface`, `surfaceContainer`, `onSurface`, `onSurfaceVariant`, `outlineVariant` e `error`.
+
+| Em `components` | O que muda |
+| --- | --- |
+| `panel` | O painel onde as telas aparecem |
+| `card` | Serviços e tipos de pedido |
+| `filledButton`, `outlinedButton` | Botão “Enviar” e botões secundários |
+| `input` | Campos dos formulários |
+| `title` | Título de cada tela |
+
+Os temas do SDK são `lightTheme` e `darkTheme`.
 
 Para uma interface própria, use `createClient` e chame `getProject` e `submit`.
 
@@ -68,8 +100,9 @@ Leia por esta ordem:
 1. `src/types.ts`: a forma dos dados que vêm do backend.
 2. `src/client.ts`: os dois pedidos HTTP e a tradução dos erros. Não usa React.
 3. `src/validation.ts`: as regras dos campos.
-4. `src/FlowView.tsx`: as telas. Escolher o serviço, preencher e confirmar.
-5. `src/NegoAngoFlow.tsx`: junta tudo. Carrega o projecto e entrega-o às telas.
+4. `src/theme.ts` e `src/styles.ts`: o tema, a escolha entre claro e escuro, e os estilos feitos a partir dele.
+5. `src/FlowView.tsx`: as telas. Escolher o serviço, preencher e confirmar.
+6. `src/NegoAngoFlow.tsx`: junta tudo. Carrega o projecto e entrega-o às telas.
 
 O `FlowView` está separado para o editor do `web-client` mostrar uma pré-visualização igual ao resultado final.
 

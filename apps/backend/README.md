@@ -103,4 +103,19 @@ O `.env` e o `ca.pem` não vão para o git, por isso o Render precisa de os rece
 2. Em **Secret Files**, crie `ca.pem` com o conteúdo do certificado do Aiven.
 3. Mude `KAFKA_CA_FILE` para `/etc/secrets/ca.pem`, que é onde o Render põe o ficheiro.
 
+4. Em **Settings**, na secção **Health Checks**, ponha `/actuator/health/liveness`.
+
+### Ver se o backend está no ar
+
+As duas rotas são públicas e respondem `{"status":"UP"}`:
+
+| Rota | O que verifica |
+| --- | --- |
+| `/actuator/health` | A aplicação e a base de dados. Sem base de dados, responde 503 e `DOWN` |
+| `/actuator/health/liveness` | Só a aplicação. É a indicada para o Render, que reinicia o serviço quando a verificação falha |
+
+O Kafka não entra em nenhuma delas. A raiz `/` responde 401, porque exige início de sessão.
+
+### Erro `OutOfMemoryError` no Kafka
+
 Sem `KAFKA_SECURITY_PROTOCOL=SASL_SSL`, o cliente Kafka lê a resposta cifrada do Aiven como se fosse o tamanho de uma mensagem, tenta reservar centenas de MB e falha com `OutOfMemoryError`.

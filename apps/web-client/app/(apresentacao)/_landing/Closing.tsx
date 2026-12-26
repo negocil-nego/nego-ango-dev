@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export function Closing() {
   return (
-    <section className="landing-board">
+    <section className="site-dark site-board bg-paper">
       <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-4 py-24 sm:px-6 sm:py-32">
         <h2 className="max-w-3xl text-4xl font-semibold leading-[1.05] sm:text-6xl">
           O primeiro fluxo começa num quadro vazio

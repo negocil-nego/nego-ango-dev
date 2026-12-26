@@ -3,7 +3,7 @@ export function AuthArt() {
   return (
     <div
       aria-hidden
-      className="relative hidden flex-col overflow-hidden border-l border-line bg-gradient-to-b from-[#08090b] to-[#1b1a12] lg:flex"
+      className="site-dark relative hidden flex-col overflow-hidden border-l border-line bg-gradient-to-b from-[#08090b] to-[#1b1a12] lg:flex"
     >
       <p className="auth-headline px-8 pt-24 text-center text-4xl font-semibold leading-tight">
         Desenhe o fluxo.

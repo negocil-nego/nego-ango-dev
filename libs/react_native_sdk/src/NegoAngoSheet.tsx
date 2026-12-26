@@ -7,12 +7,13 @@ import {
   PanResponder,
   Pressable,
   StyleSheet,
+  useColorScheme,
   useWindowDimensions,
 } from 'react-native';
 import type { NegoAngoError } from './client';
 import { Flow } from './Flow';
-import { ThemeContext, defaultTheme } from './theme';
-import type { NegoAngoTheme } from './theme';
+import { ThemeContext, darkTheme, lightTheme } from './theme';
+import type { NegoAngoTheme, ThemeMode } from './theme';
 import type { Project, Submission } from './types';
 
 export interface NegoAngoSheetProps {
@@ -28,8 +29,12 @@ export interface NegoAngoSheetProps {
   baseUrl: string;
   /** Dados seus, devolvidos no webhook junto com a submissão. */
   metadata?: Record<string, string>;
-  /** Substitui só as cores indicadas. */
-  theme?: Partial<NegoAngoTheme>;
+  /** Tema do modo claro. Crie um com o `createTheme`. */
+  theme?: NegoAngoTheme;
+  /** Tema do modo escuro. */
+  darkTheme?: NegoAngoTheme;
+  /** Claro por omissão. Com `system`, segue o telemóvel. */
+  themeMode?: ThemeMode;
   onLoaded?: (project: Project) => void;
   onSubmitted?: (submission: Submission) => void;
   onError?: (error: NegoAngoError) => void;
@@ -39,7 +44,9 @@ export interface NegoAngoSheetProps {
 export function NegoAngoSheet({
   visible,
   onClose,
-  theme,
+  theme = lightTheme,
+  darkTheme: dark = darkTheme,
+  themeMode = 'light',
   ...flow
 }: NegoAngoSheetProps) {
   const window = useWindowDimensions();
@@ -87,7 +94,10 @@ export function NegoAngoSheet({
     [offset, onClose, sheetHeight]
   );
 
-  const colors = useMemo(() => ({ ...defaultTheme, ...theme }), [theme]);
+  const systemIsDark = useColorScheme() === 'dark';
+  const isDark =
+    themeMode === 'dark' || (themeMode === 'system' && systemIsDark);
+  const selected = isDark ? dark : theme;
 
   return (
     <Modal
@@ -128,7 +138,7 @@ export function NegoAngoSheet({
           style={[
             styles.sheet,
             {
-              backgroundColor: colors.header,
+              backgroundColor: selected.colors.inverseSurface,
               maxHeight: sheetHeight,
               transform: [
                 {
@@ -141,7 +151,7 @@ export function NegoAngoSheet({
             },
           ]}
         >
-          <ThemeContext value={colors}>
+          <ThemeContext value={selected}>
             <Flow
               {...flow}
               goBack={goBack}

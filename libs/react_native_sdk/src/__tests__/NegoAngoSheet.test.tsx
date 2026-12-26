@@ -5,7 +5,8 @@ import {
   screen,
   waitFor,
 } from '@testing-library/react-native';
-import { NegoAngoSheet } from '..';
+import { StyleSheet } from 'react-native';
+import { NegoAngoSheet, createTheme, darkColors, lightColors } from '..';
 import type { NegoAngoSheetProps } from '..';
 
 const field = (key: string, type: string, extra = {}) => ({
@@ -148,4 +149,28 @@ it('mostra o erro das credenciais e deixa tentar de novo', async () => {
   );
   await fireEvent.press(screen.getByText('Tentar novamente'));
   await screen.findByText('Ende');
+});
+
+it('é claro por omissão e aceita outros temas', async () => {
+  fetchMock.mockImplementation(() => reply(project));
+  const titleStyle = async (props: Partial<NegoAngoSheetProps>) => {
+    const view = await show(props);
+    const title = await screen.findByText('O que pretende fazer?');
+    const style = StyleSheet.flatten(title.props.style);
+    await view.unmount();
+    return style;
+  };
+
+  expect((await titleStyle({})).color).toBe(lightColors.onSurface);
+  expect((await titleStyle({ themeMode: 'dark' })).color).toBe(
+    darkColors.onSurface
+  );
+  const theme = createTheme({
+    colors: { onSurface: '#123456' },
+    components: { title: { fontSize: 30 } },
+  });
+  expect(await titleStyle({ theme })).toMatchObject({
+    color: '#123456',
+    fontSize: 30,
+  });
 });

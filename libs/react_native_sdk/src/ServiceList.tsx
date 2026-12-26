@@ -17,7 +17,7 @@ interface ServiceListProps {
 
 /** Primeira tela: os serviços, separados por grupo. */
 export function ServiceList({ groups, baseUrl, onSelect }: ServiceListProps) {
-  const theme = useTheme();
+  const { colors } = useTheme();
   const visible = groups.filter(({ services }) => services.length > 0);
 
   if (visible.length === 0) {
@@ -40,7 +40,7 @@ export function ServiceList({ groups, baseUrl, onSelect }: ServiceListProps) {
         <View key={group.id} style={styles.group}>
           <Text
             accessibilityRole="header"
-            style={[styles.groupName, { color: theme.text }]}
+            style={[styles.groupName, { color: colors.onSurface }]}
           >
             {group.name}
           </Text>
@@ -51,7 +51,9 @@ export function ServiceList({ groups, baseUrl, onSelect }: ServiceListProps) {
                   {service.logo && (
                     <ServiceLogo logo={service.logo} baseUrl={baseUrl} />
                   )}
-                  <Text style={[styles.serviceName, { color: theme.text }]}>
+                  <Text
+                    style={[styles.serviceName, { color: colors.onSurface }]}
+                  >
                     {service.name}
                   </Text>
                 </ChoiceCard>

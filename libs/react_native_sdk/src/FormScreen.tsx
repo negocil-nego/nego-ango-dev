@@ -97,7 +97,7 @@ function FormView({
   onDone,
   onError,
 }: FormViewProps) {
-  const theme = useTheme();
+  const { colors, components } = useTheme();
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(
       form.fields.map((field) => [field.key, field.value ?? ''])
@@ -173,7 +173,7 @@ function FormView({
       {failure && (
         <Text
           accessibilityRole="alert"
-          style={[styles.failure, { color: theme.error }]}
+          style={[styles.failure, { color: colors.error }]}
         >
           {failure}
         </Text>
@@ -185,11 +185,18 @@ function FormView({
         onPress={submit}
         style={[
           styles.submit,
-          { backgroundColor: theme.header },
+          { backgroundColor: colors.primary },
+          components.filledButton?.container,
           sending && styles.sending,
         ]}
       >
-        <Text style={styles.submitText}>
+        <Text
+          style={[
+            styles.submitText,
+            { color: colors.onPrimary },
+            components.filledButton?.text,
+          ]}
+        >
           {sending ? 'A enviar…' : 'Enviar'}
         </Text>
       </Pressable>
@@ -210,17 +217,13 @@ function FieldView({
   disabled: boolean;
   onChange: (value: string) => void;
 }) {
-  const theme = useTheme();
+  const { colors, components } = useTheme();
   const [focused, setFocused] = useState(false);
   const label = field.required ? field.name : `${field.name} (opcional)`;
 
-  let borderColor = theme.card;
-  if (error) borderColor = theme.error;
-  if (focused) borderColor = theme.accent;
-
   return (
     <View>
-      <Text style={[styles.label, { color: theme.text }]}>{label}</Text>
+      <Text style={[styles.label, { color: colors.onSurface }]}>{label}</Text>
       {field.type === 'select' ? (
         <View
           accessibilityRole="radiogroup"
@@ -246,21 +249,25 @@ function FieldView({
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           autoCorrect={false}
+          selectionColor={colors.secondary}
           // O teclado decimal do iOS não tem o sinal menos.
           inputMode={field.type === 'amount' ? 'decimal' : 'text'}
           style={[
             styles.input,
-            { color: theme.text, backgroundColor: theme.card, borderColor },
+            { color: colors.onSurface, borderColor: colors.outlineVariant },
+            components.input,
+            error !== undefined && { borderColor: colors.error },
+            focused && { borderColor: colors.secondary },
           ]}
         />
       )}
       {field.helpText && (
-        <Text style={[styles.note, { color: theme.muted }]}>
+        <Text style={[styles.note, { color: colors.onSurfaceVariant }]}>
           {field.helpText}
         </Text>
       )}
       {error && (
-        <Text style={[styles.note, { color: theme.error }]}>{error}</Text>
+        <Text style={[styles.note, { color: colors.error }]}>{error}</Text>
       )}
     </View>
   );
@@ -275,7 +282,7 @@ const styles = StyleSheet.create({
   input: {
     minHeight: 56,
     paddingHorizontal: 16,
-    borderRadius: 16,
+    borderRadius: 12,
     borderWidth: 1.5,
     fontSize: 16,
   },
@@ -283,10 +290,10 @@ const styles = StyleSheet.create({
   failure: { fontSize: 15 },
   submit: {
     minHeight: 54,
-    borderRadius: 27,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
   },
   sending: { opacity: 0.6 },
-  submitText: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
+  submitText: { fontSize: 16, fontWeight: '600' },
 });

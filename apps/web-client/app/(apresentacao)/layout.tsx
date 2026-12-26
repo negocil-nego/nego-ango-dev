@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
-import { Funnel_Display } from "next/font/google";
+import { SiteShell } from "../_site/SiteShell";
 import { Catalog } from "./_landing/Catalog";
 import { Closing, SiteFooter } from "./_landing/Closing";
 import { Hero } from "./_landing/Hero";
 import { SdkSection } from "./_landing/SdkSection";
-import { SiteHeader } from "./_landing/SiteHeader";
 import { Steps } from "./_landing/Steps";
-import "./_landing/landing.css";
-
-const display = Funnel_Display({ variable: "--font-display", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Nego Ango: serviços na sua aplicação, sem construir as telas",
@@ -22,8 +18,7 @@ export const metadata: Metadata = {
  */
 export default function LandingLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`landing ${display.variable} flex-1 bg-paper text-ink`}>
-      <SiteHeader />
+    <SiteShell>
       <main>
         <Hero />
         <Steps />
@@ -33,6 +28,6 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
       </main>
       <SiteFooter />
       {children}
-    </div>
+    </SiteShell>
   );
 }

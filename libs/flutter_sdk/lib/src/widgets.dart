@@ -1,6 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'theme.dart';
+/// Explicações e ajudas, num tom mais leve.
+TextStyle? mutedText(BuildContext context) {
+  final theme = Theme.of(context);
+  return theme.textTheme.bodyMedium?.copyWith(
+    color: theme.colorScheme.onSurfaceVariant,
+  );
+}
 
 /// Margens do conteúdo, com espaço para a barra de gestos do telemóvel.
 EdgeInsets sheetPadding(BuildContext context) => EdgeInsets.fromLTRB(
@@ -10,18 +16,16 @@ EdgeInsets sheetPadding(BuildContext context) => EdgeInsets.fromLTRB(
   28 + MediaQuery.viewPaddingOf(context).bottom,
 );
 
-/// Cabeçalho escuro com a folha clara por cima.
+/// Cabeçalho com a folha arredondada por cima.
 class FlowScaffold extends StatelessWidget {
   const FlowScaffold({
     super.key,
-    required this.theme,
     required this.title,
     required this.child,
     this.onBack,
     this.onClose,
   });
 
-  final NegoAngoTheme theme;
   final String title;
   final Widget child;
   final VoidCallback? onBack;
@@ -29,8 +33,15 @@ class FlowScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final background =
+        theme.appBarTheme.backgroundColor ?? colors.inverseSurface;
+    final foreground =
+        theme.appBarTheme.foregroundColor ?? colors.onInverseSurface;
+
     return Material(
-      color: theme.header,
+      color: background,
       child: Column(
         children: [
           const SizedBox(height: 10),
@@ -38,7 +49,7 @@ class FlowScaffold extends StatelessWidget {
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: Colors.white38,
+              color: foreground.withValues(alpha: 0.4),
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -50,7 +61,7 @@ class FlowScaffold extends StatelessWidget {
                   : TextButton.icon(
                       onPressed: onBack,
                       style: TextButton.styleFrom(
-                        foregroundColor: Colors.white,
+                        foregroundColor: foreground,
                         textStyle: const TextStyle(fontSize: 16),
                       ),
                       icon: const Icon(Icons.chevron_left),
@@ -59,8 +70,8 @@ class FlowScaffold extends StatelessWidget {
               middle: Text(
                 title,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: Colors.white,
+                style: TextStyle(
+                  color: foreground,
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                 ),
@@ -70,7 +81,7 @@ class FlowScaffold extends StatelessWidget {
                   : IconButton(
                       onPressed: onClose,
                       tooltip: 'Fechar',
-                      color: Colors.white,
+                      color: foreground,
                       icon: const Icon(Icons.close),
                     ),
             ),
@@ -78,14 +89,16 @@ class FlowScaffold extends StatelessWidget {
           Container(
             height: 10,
             margin: const EdgeInsets.symmetric(horizontal: 28),
-            decoration: const BoxDecoration(
-              color: Colors.white24,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+            decoration: BoxDecoration(
+              color: foreground.withValues(alpha: 0.24),
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(28),
+              ),
             ),
           ),
           Expanded(
             child: Material(
-              color: theme.surface,
+              color: colors.surface,
               clipBehavior: Clip.antiAlias,
               borderRadius: const BorderRadius.vertical(
                 top: Radius.circular(28),
@@ -100,14 +113,8 @@ class FlowScaffold extends StatelessWidget {
 }
 
 class ScreenTitle extends StatelessWidget {
-  const ScreenTitle({
-    super.key,
-    required this.theme,
-    required this.title,
-    required this.subtitle,
-  });
+  const ScreenTitle({super.key, required this.title, required this.subtitle});
 
-  final NegoAngoTheme theme;
   final String title;
   final String subtitle;
 
@@ -119,51 +126,44 @@ class ScreenTitle extends StatelessWidget {
       children: [
         Semantics(
           header: true,
-          child: Text(
-            title,
-            style: TextStyle(
-              color: theme.text,
-              fontSize: 22,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
+          child: Text(title, style: Theme.of(context).textTheme.titleLarge),
         ),
-        Text(
-          subtitle,
-          style: TextStyle(color: theme.muted, fontSize: 15, height: 1.35),
-        ),
+        Text(subtitle, style: mutedText(context)),
       ],
     );
   }
 }
 
-/// Cartão claro que ganha um contorno quando está escolhido.
+/// Cartão que ganha um contorno quando está escolhido.
 class ChoiceCard extends StatelessWidget {
   const ChoiceCard({
     super.key,
-    required this.theme,
     required this.child,
     required this.onTap,
     this.selected = false,
   });
 
-  final NegoAngoTheme theme;
   final Widget child;
   final VoidCallback? onTap;
   final bool selected;
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final card = Theme.of(context).cardTheme;
+    final shape = switch (card.shape) {
+      final OutlinedBorder shape => shape,
+      _ => RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    };
+
     return Material(
-      color: selected ? theme.surface : theme.card,
+      color: selected ? colors.surface : card.color ?? colors.surfaceContainer,
       clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(
-          color: selected ? theme.accent : theme.card,
-          width: 1.5,
-        ),
-      ),
+      shape: selected
+          ? shape.copyWith(
+              side: BorderSide(color: colors.secondary, width: 1.5),
+            )
+          : shape,
       child: InkWell(
         onTap: onTap,
         child: ConstrainedBox(
@@ -182,24 +182,22 @@ class ChoiceCard extends StatelessWidget {
 class RadioCard extends StatelessWidget {
   const RadioCard({
     super.key,
-    required this.theme,
     required this.label,
     required this.selected,
     required this.onTap,
   });
 
-  final NegoAngoTheme theme;
   final String label;
   final bool selected;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Semantics(
       inMutuallyExclusiveGroup: true,
       checked: selected,
       child: ChoiceCard(
-        theme: theme,
         selected: selected,
         onTap: onTap,
         child: Row(
@@ -207,14 +205,11 @@ class RadioCard extends StatelessWidget {
           children: [
             Icon(
               selected ? Icons.radio_button_checked : Icons.radio_button_off,
-              color: selected ? theme.accent : theme.muted,
+              color: selected
+                  ? theme.colorScheme.secondary
+                  : theme.colorScheme.onSurfaceVariant,
             ),
-            Expanded(
-              child: Text(
-                label,
-                style: TextStyle(color: theme.text, fontSize: 16),
-              ),
-            ),
+            Expanded(child: Text(label, style: theme.textTheme.bodyLarge)),
           ],
         ),
       ),
@@ -249,11 +244,24 @@ class ServiceLogo extends StatelessWidget {
   }
 }
 
+class LoadingView extends StatelessWidget {
+  const LoadingView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: CircularProgressIndicator(
+        color: Theme.of(context).colorScheme.secondary,
+        semanticsLabel: 'A carregar',
+      ),
+    );
+  }
+}
+
 /// Mensagem ao centro, para a confirmação, os erros e a lista vazia.
 class MessageView extends StatelessWidget {
   const MessageView({
     super.key,
-    required this.theme,
     required this.icon,
     required this.title,
     required this.message,
@@ -261,7 +269,6 @@ class MessageView extends StatelessWidget {
     this.onAction,
   });
 
-  final NegoAngoTheme theme;
   final IconData icon;
   final String title;
   final String message;
@@ -270,6 +277,7 @@ class MessageView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(28),
@@ -278,43 +286,22 @@ class MessageView extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, size: 60, color: theme.accent),
+              Icon(icon, size: 60, color: theme.colorScheme.secondary),
               const SizedBox(height: 20),
               Text(
                 title,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: theme.text,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: theme.textTheme.titleLarge,
               ),
               const SizedBox(height: 6),
               Text(
                 message,
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: theme.muted,
-                  fontSize: 15,
-                  height: 1.35,
-                ),
+                style: mutedText(context),
               ),
               if (action != null) ...[
                 const SizedBox(height: 28),
-                OutlinedButton(
-                  onPressed: onAction,
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: theme.header,
-                    side: BorderSide(color: theme.accent, width: 1.5),
-                    shape: const StadiumBorder(),
-                    minimumSize: const Size(220, 52),
-                    textStyle: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  child: Text(action!),
-                ),
+                OutlinedButton(onPressed: onAction, child: Text(action!)),
               ],
             ],
           ),

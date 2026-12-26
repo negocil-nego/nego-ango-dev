@@ -1,13 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { Code } from "./Code";
+import { Code } from "../../_site/Code";
 import { sdkSamples } from "./samples";
 
 export function SdkCode() {
   const [current, setCurrent] = useState(sdkSamples[0]);
   return (
-    <div className="min-w-0 rounded-xl border border-line bg-surface">
+    <div className="site-dark min-w-0 rounded-xl border border-line bg-paper">
       <div role="group" aria-label="Linguagem do exemplo" className="flex border-b border-line px-2">
         {sdkSamples.map((sample) => (
           <button
@@ -25,6 +26,11 @@ export function SdkCode() {
       <div className="min-h-[26.5rem]">
         <Code code={current.code} label={`Exemplo em ${current.name}`} />
       </div>
+      <p className="border-t border-line px-5 py-3 text-sm">
+        <Link href={current.docs} className="font-medium text-(--link) underline underline-offset-2">
+          Documentação do SDK {current.name}
+        </Link>
+      </p>
     </div>
   );
 }

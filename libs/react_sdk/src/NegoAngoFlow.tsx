@@ -4,11 +4,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { asNegoAngoError, createClient } from "./client.js";
 import type { NegoAngoError } from "./client.js";
-import { FlowView } from "./FlowView.js";
-import { styles } from "./styles.js";
+import { FlowPanel, FlowView } from "./FlowView.js";
+import { useStyles } from "./styles.js";
+import type { ThemeProps } from "./theme.js";
 import type { Project, Submission } from "./types.js";
 
-export interface NegoAngoFlowProps {
+export interface NegoAngoFlowProps extends ThemeProps {
   projectId: string;
   apiKey: string;
   /** Senha gerada com a chave do projecto. Nunca a senha da sua conta. */
@@ -40,6 +41,9 @@ export function NegoAngoFlow({
   onLoaded,
   onSubmitted,
   onError,
+  theme,
+  darkTheme,
+  themeMode,
 }: NegoAngoFlowProps) {
   const client = useMemo(
     () => createClient({ projectId, apiKey, apiPassword, baseUrl }),
@@ -74,22 +78,12 @@ export function NegoAngoFlow({
     return () => controller.abort();
   }, [client, attempt]);
 
-  function content() {
-    if (state.status === "loading") return <p role="status">A carregar…</p>;
+  const panel = { className, style, theme, darkTheme, themeMode };
 
-    if (state.status === "failed") {
-      return (
-        <div role="alert">
-          <p>{state.error.message}</p>
-          <button type="button" style={styles.secondary} onClick={() => setAttempt((n) => n + 1)}>
-            Tentar novamente
-          </button>
-        </div>
-      );
-    }
-
+  if (state.status === "ready") {
     return (
       <FlowView
+        {...panel}
         project={state.project}
         baseUrl={baseUrl}
         onSubmit={(input, idempotencyKey) => client.submit({ ...input, metadata }, idempotencyKey)}
@@ -100,8 +94,24 @@ export function NegoAngoFlow({
   }
 
   return (
-    <div className={className} style={{ ...styles.root, ...style }}>
-      {content()}
+    <FlowPanel {...panel}>
+      {state.status === "loading" ? (
+        <p role="status">A carregar…</p>
+      ) : (
+        <LoadError message={state.error.message} onRetry={() => setAttempt((n) => n + 1)} />
+      )}
+    </FlowPanel>
+  );
+}
+
+function LoadError({ message, onRetry }: { message: string; onRetry: () => void }) {
+  const styles = useStyles();
+  return (
+    <div role="alert" style={styles.message}>
+      <p style={{ margin: 0 }}>{message}</p>
+      <button type="button" style={styles.secondary} onClick={onRetry}>
+        Tentar novamente
+      </button>
     </div>
   );
 }

@@ -13,6 +13,7 @@ Sugestão de ordem de estudo:
 | `src/server/index.ts` | Corre no servidor do Next.js: cookie da sessão e reencaminhamento |
 | `theme.css` | Cores, para os modos claro e escuro |
 | `src/ui/index.tsx` | Botões, campos, avisos, janelas e paginação |
+| `src/ui/button-class.ts` | Aspecto dos botões, também para páginas do servidor |
 | `src/ui/Shell.tsx` | Barra de topo |
 | `src/ui/LoginForm.tsx` | Formulário de entrada |
 | `src/catalog/FormBuilder.tsx` | Construtor de formulários: campos, tipos e ordem |

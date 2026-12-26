@@ -59,7 +59,7 @@ export function AuthDialog({
                 href={other.href}
                 replace
                 scroll={false}
-                className="font-medium text-accent underline underline-offset-2"
+                className="font-medium text-(--link) underline underline-offset-2"
               >
                 {other.label}
               </Link>
@@ -73,7 +73,7 @@ export function AuthDialog({
         type="button"
         aria-label="Fechar"
         onClick={close}
-        className="absolute right-4 top-4 flex size-10 items-center justify-center rounded-full text-muted hover:bg-accent-soft hover:text-ink"
+        className="absolute right-4 top-4 flex size-10 items-center justify-center rounded-full text-muted hover:bg-accent-soft hover:text-ink lg:text-[#a7abb3] lg:hover:bg-[#23262c] lg:hover:text-white"
       >
         <svg aria-hidden viewBox="0 0 16 16" className="size-4 stroke-current stroke-2">
           <path d="m3 3 10 10M13 3 3 13" />

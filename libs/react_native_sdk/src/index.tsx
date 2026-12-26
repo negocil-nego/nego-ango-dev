@@ -1,7 +1,18 @@
 export { NegoAngoSheet } from './NegoAngoSheet';
 export type { NegoAngoSheetProps } from './NegoAngoSheet';
-export { defaultTheme } from './theme';
-export type { NegoAngoTheme } from './theme';
+export {
+  createTheme,
+  darkColors,
+  darkTheme,
+  lightColors,
+  lightTheme,
+} from './theme';
+export type {
+  NegoAngoColors,
+  NegoAngoComponents,
+  NegoAngoTheme,
+  ThemeMode,
+} from './theme';
 export { createClient, NegoAngoError } from './client';
 export type {
   ClientOptions,

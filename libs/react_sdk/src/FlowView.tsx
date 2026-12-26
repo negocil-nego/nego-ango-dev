@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import type { FormEvent } from "react";
+import type { CSSProperties, FormEvent, ReactNode } from "react";
 import { asNegoAngoError } from "./client.js";
 import type { NegoAngoError } from "./client.js";
-import { styles } from "./styles.js";
+import { useStyles } from "./styles.js";
+import { ThemeContext, useSelectedTheme } from "./theme.js";
+import type { ThemeProps } from "./theme.js";
 import type {
   FormField,
   Project,
@@ -15,20 +17,77 @@ import type {
 } from "./types.js";
 import { normalizeValue, validateField } from "./validation.js";
 
-export interface FlowViewProps {
+export interface FlowViewProps extends ThemeProps {
   project: Project;
   /** Completa os logótipos com caminho relativo, como "/logos/ende.png". */
   baseUrl?: string;
   onSubmit: (input: SubmissionInput, idempotencyKey: string) => Promise<Submission>;
   onSubmitted?: (submission: Submission) => void;
   onError?: (error: NegoAngoError) => void;
+  className?: string;
+  style?: CSSProperties;
+}
+
+interface FlowPanelProps extends ThemeProps {
+  className?: string;
+  style?: CSSProperties;
+  children: ReactNode;
+}
+
+/** O painel onde as telas aparecem. Dá o tema a tudo o que tem dentro. */
+export function FlowPanel({ className, style, children, ...themes }: FlowPanelProps) {
+  const theme = useSelectedTheme(themes);
+  return (
+    <ThemeContext.Provider value={theme}>
+      <Panel className={className} style={style}>
+        {children}
+      </Panel>
+    </ThemeContext.Provider>
+  );
+}
+
+function Panel({ className, style, children }: Omit<FlowPanelProps, keyof ThemeProps>) {
+  const styles = useStyles();
+  return (
+    <div className={className} style={{ ...styles.root, ...style }}>
+      {children}
+    </div>
+  );
 }
 
 /**
  * As telas do fluxo, sem saber de onde vêm os dados. O NegoAngoFlow usa-as com o backend e
  * o editor da plataforma usa-as na pré-visualização.
  */
-export function FlowView({ project, baseUrl, onSubmit, onSubmitted, onError }: FlowViewProps) {
+export function FlowView({
+  className,
+  style,
+  theme,
+  darkTheme,
+  themeMode,
+  ...screens
+}: FlowViewProps) {
+  return (
+    <FlowPanel
+      className={className}
+      style={style}
+      theme={theme}
+      darkTheme={darkTheme}
+      themeMode={themeMode}
+    >
+      <Screens {...screens} />
+    </FlowPanel>
+  );
+}
+
+function Screens({
+  project,
+  baseUrl,
+  onSubmit,
+  onSubmitted,
+  onError,
+}: Omit<FlowViewProps, "className" | "style" | keyof ThemeProps>) {
+  const styles = useStyles();
   const [service, setService] = useState<Service | null>(null);
   const [form, setForm] = useState<ServiceForm | null>(null);
   const [submitted, setSubmitted] = useState(false);
@@ -46,8 +105,12 @@ export function FlowView({ project, baseUrl, onSubmit, onSubmitted, onError }: F
 
   if (submitted) {
     return (
-      <div role="status">
-        <p>Pedido enviado.</p>
+      <div role="status" style={styles.message}>
+        <svg aria-hidden viewBox="0 0 48 48" style={styles.symbol}>
+          <circle cx="24" cy="24" r="22" />
+          <path d="m16 24 6 6 11-12" />
+        </svg>
+        <p style={styles.title}>Pedido enviado.</p>
         <button type="button" style={styles.secondary} onClick={() => chooseService(null)}>
           Fazer outro pedido
         </button>
@@ -58,7 +121,7 @@ export function FlowView({ project, baseUrl, onSubmit, onSubmitted, onError }: F
   if (service && form) {
     return (
       <>
-        <Header title={`${service.name}: ${form.name}`} onBack={goBack} />
+        <Header service={service} subtitle={form.name} baseUrl={baseUrl} onBack={goBack} />
         <FormView
           key={`${service.id}:${form.id}`}
           form={form}
@@ -78,8 +141,16 @@ export function FlowView({ project, baseUrl, onSubmit, onSubmitted, onError }: F
   if (service) {
     return (
       <>
-        <Header title={service.name} onBack={goBack} />
-        {service.forms.length === 0 && <p>Este serviço ainda não tem formulários.</p>}
+        <Header
+          service={service}
+          subtitle={
+            service.forms.length === 0
+              ? "Este serviço ainda não tem formulários."
+              : "Escolha o tipo de pedido."
+          }
+          baseUrl={baseUrl}
+          onBack={goBack}
+        />
         <div style={styles.grid}>
           {service.forms.map((item) => (
             <button key={item.id} type="button" style={styles.card} onClick={() => setForm(item)}>
@@ -94,38 +165,71 @@ export function FlowView({ project, baseUrl, onSubmit, onSubmitted, onError }: F
   const groups = project.groups.filter((group) => group.services.length > 0);
   if (groups.length === 0) return <p>Este projecto ainda não tem serviços.</p>;
 
-  return groups.map((group) => (
-    <section key={group.id} aria-label={group.name}>
-      <h3 style={styles.title}>{group.name}</h3>
-      <div style={styles.grid}>
-        {group.services.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            style={styles.card}
-            onClick={() => chooseService(item)}
-          >
-            {item.logo && <img src={logoUrl(item.logo, baseUrl)} alt="" style={styles.logo} />}
-            {item.name}
-          </button>
-        ))}
-      </div>
-    </section>
-  ));
+  return (
+    <>
+      <h3 style={styles.title}>O que pretende fazer?</h3>
+      <p style={styles.subtitle}>Escolha um serviço para preencher o pedido.</p>
+      {groups.map((group) => (
+        <section key={group.id} aria-label={group.name} style={styles.group}>
+          <h4 style={styles.groupName}>{group.name}</h4>
+          <div style={styles.grid}>
+            {group.services.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                style={styles.card}
+                onClick={() => chooseService(item)}
+              >
+                <Logo service={item} baseUrl={baseUrl} />
+                {item.name}
+              </button>
+            ))}
+          </div>
+        </section>
+      ))}
+    </>
+  );
 }
 
 function logoUrl(logo: string, baseUrl = ""): string {
   return logo.startsWith("/") ? baseUrl.replace(/\/+$/, "") + logo : logo;
 }
 
-function Header({ title, onBack }: { title: string; onBack: () => void }) {
+function Logo({ service, baseUrl }: { service: Service; baseUrl?: string }) {
+  const styles = useStyles();
+  if (!service.logo) return null;
   return (
-    <div style={styles.header}>
-      <button type="button" style={styles.secondary} onClick={onBack}>
-        Voltar
+    <span style={styles.logo}>
+      <img src={logoUrl(service.logo, baseUrl)} alt="" style={styles.logoImage} />
+    </span>
+  );
+}
+
+function Header({
+  service,
+  subtitle,
+  baseUrl,
+  onBack,
+}: {
+  service: Service;
+  subtitle: string;
+  baseUrl?: string;
+  onBack: () => void;
+}) {
+  const styles = useStyles();
+  return (
+    <>
+      <button type="button" style={styles.back} onClick={onBack}>
+        <span aria-hidden>‹ </span>Voltar
       </button>
-      <h3 style={styles.title}>{title}</h3>
-    </div>
+      <div style={styles.heading}>
+        <Logo service={service} baseUrl={baseUrl} />
+        <div>
+          <h3 style={styles.title}>{service.name}</h3>
+          <p style={styles.subtitle}>{subtitle}</p>
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -142,6 +246,7 @@ function createIdempotencyKey(): string {
 }
 
 function FormView({ form, onSubmit, onDone, onError }: FormViewProps) {
+  const styles = useStyles();
   const idPrefix = useId();
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(form.fields.map((field) => [field.key, field.value ?? ""])),
@@ -236,6 +341,7 @@ interface FieldProps {
 }
 
 function Field({ id, field, value, error, disabled, onChange }: FieldProps) {
+  const styles = useStyles();
   const describedBy =
     [field.helpText && `${id}-help`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
   const shared = {
@@ -245,12 +351,12 @@ function Field({ id, field, value, error, disabled, onChange }: FieldProps) {
     required: field.required,
     "aria-invalid": error ? true : undefined,
     "aria-describedby": describedBy,
-    style: styles.input,
+    style: error ? { ...styles.input, borderColor: styles.error.color } : styles.input,
   };
 
   return (
     <div style={styles.field}>
-      <label htmlFor={id}>
+      <label htmlFor={id} style={styles.label}>
         {field.name}
         {!field.required && " (opcional)"}
       </label>

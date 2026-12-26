@@ -42,10 +42,43 @@ Requer React 19 ou superior.
 | `projectId`, `apiKey`, `apiPassword` | Sim | Estão no separador Credenciais do projecto, no `web-client` |
 | `baseUrl` | Sim | Endereço do backend |
 | `metadata` | Não | Dados seus, devolvidos no webhook com a submissão |
-| `theme` | Não | Cores a substituir, como `{ header: '#0F766E' }` |
+| `theme`, `darkTheme` | Não | Temas dos modos claro e escuro. Veja [Aparência](#aparência) |
+| `themeMode` | Não | `light` por omissão, `dark` ou `system` |
 | `onLoaded`, `onSubmitted`, `onError` | Não | Eventos do fluxo |
 
 Para uma interface própria, use `createClient` e chame `getProject` e `submit`.
+
+## Aparência
+
+As telas são claras por omissão. A lógica é a do `ThemeData` do Flutter: um só objecto com as cores e os estilos dos componentes, criado com `createTheme`.
+
+```tsx
+import { createTheme, NegoAngoSheet } from '@nego-ango/react-native';
+
+const claro = createTheme({
+  colors: { primary: '#0F766E', onPrimary: '#FFFFFF', secondary: '#0F766E' },
+  components: { filledButton: { container: { borderRadius: 27 } } },
+});
+
+const escuro = createTheme({
+  brightness: 'dark',
+  colors: { primary: '#2DD4BF', secondary: '#2DD4BF' },
+});
+
+<NegoAngoSheet theme={claro} darkTheme={escuro} themeMode="system" {...props} />;
+```
+
+`createTheme` parte do tema claro, ou do escuro com `brightness: 'dark'`, e troca só o que indicar. As cores são as do SDK React, mais `inverseSurface` e `onInverseSurface`, para o cabeçalho.
+
+| Em `components` | O que muda |
+| --- | --- |
+| `appBar` | Cabeçalho do bottom sheet |
+| `card` | Serviços e opções |
+| `filledButton`, `outlinedButton` | Botão “Enviar” e botões secundários, com `container` e `text` |
+| `input` | Campos dos formulários |
+| `title` | Título de cada tela |
+
+Os temas do SDK são `lightTheme` e `darkTheme`.
 
 ## Segurança
 
@@ -62,7 +95,7 @@ Leia por esta ordem, em `src/`:
 3. `Flow.tsx`: carrega o projecto e decide que tela aparece.
 4. `ServiceList.tsx`: os serviços por grupo.
 5. `FormScreen.tsx`: o formulário e o envio.
-6. `components.tsx` e `theme.ts`: cartões, mensagens e cores.
+6. `theme.ts` e `components.tsx`: o tema, a escolha entre claro e escuro, os cartões e as mensagens.
 
 ## Desenvolvimento
 

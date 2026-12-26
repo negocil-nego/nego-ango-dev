@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import 'client.dart';
 import 'models.dart';
-import 'theme.dart';
 import 'validation.dart';
 import 'widgets.dart';
 
@@ -18,7 +17,6 @@ typedef SubmitForm = Future<Submission> Function(
 class FormScreen extends StatefulWidget {
   const FormScreen({
     super.key,
-    required this.theme,
     required this.service,
     required this.baseUrl,
     required this.onSubmit,
@@ -26,7 +24,6 @@ class FormScreen extends StatefulWidget {
     this.onError,
   });
 
-  final NegoAngoTheme theme;
   final Service service;
   final String baseUrl;
   final SubmitForm onSubmit;
@@ -110,7 +107,7 @@ class _FormScreenState extends State<FormScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = widget.theme;
+    final theme = Theme.of(context);
     final service = widget.service;
     final form = _form;
 
@@ -125,7 +122,6 @@ class _FormScreenState extends State<FormScreen> {
               ServiceLogo(logo: service.logo!, baseUrl: widget.baseUrl),
             Expanded(
               child: ScreenTitle(
-                theme: theme,
                 title: service.name,
                 subtitle: form == null
                     ? 'Este serviço ainda não tem formulários.'
@@ -142,7 +138,6 @@ class _FormScreenState extends State<FormScreen> {
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: RadioCard(
-                theme: theme,
                 label: item.name,
                 selected: item == form,
                 onTap: _sending ? null : () => _choose(item),
@@ -156,7 +151,6 @@ class _FormScreenState extends State<FormScreen> {
               padding: const EdgeInsets.only(bottom: 20),
               child: FormFieldView(
                 key: ValueKey('${form.id}:${field.id}'),
-                theme: theme,
                 field: field,
                 controller: _controller(field),
                 error: _errors[field.key],
@@ -171,22 +165,14 @@ class _FormScreenState extends State<FormScreen> {
                 liveRegion: true,
                 child: Text(
                   _failure!,
-                  style: TextStyle(color: theme.error, fontSize: 15),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.error,
+                  ),
                 ),
               ),
             ),
           FilledButton(
             onPressed: _sending ? null : _submit,
-            style: FilledButton.styleFrom(
-              backgroundColor: theme.header,
-              foregroundColor: Colors.white,
-              shape: const StadiumBorder(),
-              minimumSize: const Size.fromHeight(54),
-              textStyle: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
             child: Text(_sending ? 'A enviar…' : 'Enviar'),
           ),
         ],
@@ -198,7 +184,6 @@ class _FormScreenState extends State<FormScreen> {
 class FormFieldView extends StatelessWidget {
   const FormFieldView({
     super.key,
-    required this.theme,
     required this.field,
     required this.controller,
     required this.enabled,
@@ -206,7 +191,6 @@ class FormFieldView extends StatelessWidget {
     this.error,
   });
 
-  final NegoAngoTheme theme;
   final FormFieldInfo field;
   final TextEditingController controller;
   final bool enabled;
@@ -215,42 +199,42 @@ class FormFieldView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final label = field.required ? field.name : '${field.name} (opcional)';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ExcludeSemantics(
-          child: Text(
-            label,
-            style: TextStyle(
-              color: theme.text,
-              fontSize: 15,
-              fontWeight: FontWeight.w500,
+        ExcludeSemantics(child: Text(label, style: theme.textTheme.titleSmall)),
+        const SizedBox(height: 8),
+        if (field.type == FieldType.select) ...[
+          Semantics(container: true, label: label, child: _options()),
+          if (error != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                error!,
+                style: TextStyle(color: theme.colorScheme.error, fontSize: 13),
+              ),
+            ),
+        ] else
+          Semantics(label: label, child: _input()),
+        if (field.helpText != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              field.helpText!,
+              style: mutedText(context)?.copyWith(fontSize: 13),
             ),
           ),
-        ),
-        const SizedBox(height: 8),
-        if (field.type == FieldType.select)
-          Semantics(container: true, label: label, child: _options())
-        else
-          Semantics(label: label, child: _input()),
-        if (field.helpText != null) _note(field.helpText!, theme.muted),
-        if (error != null) _note(error!, theme.error),
       ],
     );
   }
-
-  Widget _note(String text, Color color) => Padding(
-    padding: const EdgeInsets.only(top: 6),
-    child: Text(text, style: TextStyle(color: color, fontSize: 13)),
-  );
 
   Widget _options() => Column(
     spacing: 10,
     children: [
       for (final option in field.options)
         RadioCard(
-          theme: theme,
           label: option.label,
           selected: controller.text == option.value,
           onTap: enabled
@@ -264,12 +248,6 @@ class FormFieldView extends StatelessWidget {
   );
 
   Widget _input() {
-    OutlineInputBorder border(Color color) => OutlineInputBorder(
-      borderRadius: BorderRadius.circular(16),
-      borderSide: BorderSide(color: color, width: 1.5),
-    );
-    final idle = border(error == null ? theme.card : theme.error);
-
     return TextField(
       controller: controller,
       enabled: enabled,
@@ -282,18 +260,7 @@ class FormFieldView extends StatelessWidget {
               decimal: true,
               signed: field.type == FieldType.number,
             ),
-      style: TextStyle(color: theme.text, fontSize: 16),
-      decoration: InputDecoration(
-        filled: true,
-        fillColor: theme.card,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 18,
-        ),
-        enabledBorder: idle,
-        disabledBorder: idle,
-        focusedBorder: border(theme.accent),
-      ),
+      decoration: InputDecoration(errorText: error, errorMaxLines: 3),
     );
   }
 }

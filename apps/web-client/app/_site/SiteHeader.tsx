@@ -1,10 +1,11 @@
 import { buttonClass } from "@nego-ango/web-core/button-class";
 import Link from "next/link";
+import { ThemeToggle } from "./ThemeToggle";
 
-const sections = [
-  { href: "#passos", label: "Como funciona" },
-  { href: "#sdks", label: "SDKs" },
-  { href: "#servicos", label: "Serviços" },
+const links = [
+  { href: "/#passos", label: "Como funciona" },
+  { href: "/#servicos", label: "Serviços" },
+  { href: "/react", label: "Documentação" },
 ];
 
 export function SiteHeader() {
@@ -14,14 +15,15 @@ export function SiteHeader() {
         <Link href="/" className="whitespace-nowrap text-lg font-semibold tracking-tight">
           Nego Ango
         </Link>
-        <nav aria-label="Secções" className="hidden gap-6 text-sm text-muted md:flex">
-          {sections.map(({ href, label }) => (
-            <a key={href} href={href} className="hover:text-ink">
+        <nav aria-label="Principal" className="hidden gap-6 text-sm text-muted md:flex">
+          {links.map(({ href, label }) => (
+            <Link key={href} href={href} className="hover:text-ink">
               {label}
-            </a>
+            </Link>
           ))}
         </nav>
-        <div className="ml-auto flex gap-1 sm:gap-2">
+        <div className="ml-auto flex items-center gap-0.5 sm:gap-2">
+          <ThemeToggle />
           <Link href="/entrar" scroll={false} className={buttonClass("ghost")}>
             Entrar
           </Link>

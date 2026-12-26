@@ -2,6 +2,7 @@
 export const sdkSamples = [
   {
     name: "React",
+    docs: "/react",
     code: `import { NegoAngoFlow } from "@nego-ango/react";
 
 export function Pagamento() {
@@ -20,6 +21,7 @@ export function Pagamento() {
   },
   {
     name: "React Native",
+    docs: "/react-native",
     code: `import { NegoAngoSheet } from "@nego-ango/react-native";
 
 export function Pagamento({ visible, onClose }) {
@@ -37,6 +39,7 @@ export function Pagamento({ visible, onClose }) {
   },
   {
     name: "Flutter",
+    docs: "/flutter",
     code: `import 'package:nego_ango_flutter/nego_ango_flutter.dart';
 
 final submission = await showNegoAngoFlow(

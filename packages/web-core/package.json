@@ -6,6 +6,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./server": "./src/server/index.ts",
+    "./button-class": "./src/ui/button-class.ts",
     "./theme.css": "./theme.css"
   },
   "scripts": {

@@ -16,10 +16,12 @@ export interface NavItem {
 export function Shell({
   product,
   nav,
+  home = "/",
   children,
 }: {
   product: string;
   nav: NavItem[];
+  home?: string;
   children: ReactNode;
 }) {
   const pathname = usePathname();
@@ -33,7 +35,7 @@ export function Shell({
     <div className="flex min-h-dvh flex-col">
       <header className="border-b border-line bg-surface">
         <div className="flex min-h-14 flex-wrap items-center gap-x-6 gap-y-1 px-4 py-2 sm:px-6">
-          <Link href="/" className="font-semibold tracking-tight">
+          <Link href={home} className="font-semibold tracking-tight">
             Nego Ango <span className="font-normal text-muted">{product}</span>
           </Link>
           <nav aria-label="Principal" className="flex flex-1 gap-1 overflow-x-auto">

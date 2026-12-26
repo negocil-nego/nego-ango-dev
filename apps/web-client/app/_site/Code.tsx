@@ -1,14 +1,15 @@
 const tokens =
-  /("[^"\n]*"|'[^'\n]*')|\b(import|from|export|function|return|final|await|if|null)\b/g;
+  /("[^"\n]*"|'[^'\n]*')|(\/\/.*)|\b(import|from|export|as|function|return|final|const|await|if|null|true|false)\b/g;
 
-/** Realce simples: textos e palavras-chave. Chega para exemplos curtos e evita uma biblioteca. */
+/** Realce simples: textos, comentários e palavras-chave. Evita uma biblioteca. */
 function highlight(code: string) {
   const parts: React.ReactNode[] = [];
   let end = 0;
   for (const match of code.matchAll(tokens)) {
+    const color = match[1] ? "text-[#a9c7f5]" : match[2] ? "text-muted" : "text-accent";
     parts.push(code.slice(end, match.index));
     parts.push(
-      <span key={match.index} className={match[1] ? "text-[#a9c7f5]" : "text-accent"}>
+      <span key={match.index} className={color}>
         {match[0]}
       </span>,
     );

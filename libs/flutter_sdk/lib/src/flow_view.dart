@@ -15,7 +15,9 @@ class NegoAngoFlow extends StatefulWidget {
     super.key,
     required this.client,
     this.metadata = const {},
-    this.theme = const NegoAngoTheme(),
+    this.theme,
+    this.darkTheme,
+    this.themeMode = ThemeMode.light,
     this.onSubmitted,
     this.onError,
     this.onClose,
@@ -25,7 +27,15 @@ class NegoAngoFlow extends StatefulWidget {
 
   /// Dados seus, devolvidos no webhook junto com a submissão.
   final Map<String, String> metadata;
-  final NegoAngoTheme theme;
+
+  /// Tema do modo claro. Por omissão, [NegoAngoTheme.light].
+  final ThemeData? theme;
+
+  /// Tema do modo escuro. Por omissão, [NegoAngoTheme.dark].
+  final ThemeData? darkTheme;
+
+  /// Claro por omissão. Com `ThemeMode.system`, segue o telemóvel.
+  final ThemeMode themeMode;
   final ValueChanged<Submission>? onSubmitted;
   final ValueChanged<NegoAngoException>? onError;
 
@@ -69,9 +79,20 @@ class _NegoAngoFlowState extends State<NegoAngoFlow> {
     _submitted = false;
   });
 
+  ThemeData _theme(BuildContext context) {
+    final dark = switch (widget.themeMode) {
+      ThemeMode.light => false,
+      ThemeMode.dark => true,
+      ThemeMode.system =>
+        MediaQuery.platformBrightnessOf(context) == Brightness.dark,
+    };
+    return dark
+        ? widget.darkTheme ?? NegoAngoTheme.dark
+        : widget.theme ?? NegoAngoTheme.light;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final theme = widget.theme;
     final service = _service;
 
     return PopScope(
@@ -86,31 +107,22 @@ class _NegoAngoFlowState extends State<NegoAngoFlow> {
         locale: const Locale('pt'),
         delegates: GlobalMaterialLocalizations.delegates,
         child: Theme(
-          data: ThemeData(
-            colorScheme: ColorScheme.fromSeed(
-              seedColor: theme.header,
-              primary: theme.header,
-              error: theme.error,
-              surface: theme.surface,
-            ),
-          ),
+          data: _theme(context),
           child: FlowScaffold(
-            theme: theme,
             title: _project?.name ?? '',
             onBack: service == null ? null : () => _openService(null),
             onClose: widget.onClose,
-            child: _content(theme, service),
+            child: _content(service),
           ),
         ),
       ),
     );
   }
 
-  Widget _content(NegoAngoTheme theme, Service? service) {
+  Widget _content(Service? service) {
     final failure = _failure;
     if (failure != null) {
       return MessageView(
-        theme: theme,
         icon: Icons.cloud_off_outlined,
         title: 'Não foi possível abrir',
         message: failure.message,
@@ -121,17 +133,11 @@ class _NegoAngoFlowState extends State<NegoAngoFlow> {
 
     final project = _project;
     if (project == null) {
-      return Center(
-        child: CircularProgressIndicator(
-          color: theme.accent,
-          semanticsLabel: 'A carregar',
-        ),
-      );
+      return const LoadingView();
     }
 
     if (_submitted) {
       return MessageView(
-        theme: theme,
         icon: Icons.check_circle_outline,
         title: 'Pedido enviado',
         message: 'Recebemos o seu pedido de ${service!.name}.',
@@ -143,7 +149,6 @@ class _NegoAngoFlowState extends State<NegoAngoFlow> {
     if (service != null) {
       return FormScreen(
         key: ValueKey(service.id),
-        theme: theme,
         service: service,
         baseUrl: widget.client.baseUrl,
         onSubmit: (form, values, idempotencyKey) => widget.client.submit(
@@ -162,7 +167,6 @@ class _NegoAngoFlowState extends State<NegoAngoFlow> {
     }
 
     return ServiceList(
-      theme: theme,
       groups: project.groups,
       baseUrl: widget.client.baseUrl,
       onSelected: _openService,
@@ -174,13 +178,11 @@ class _NegoAngoFlowState extends State<NegoAngoFlow> {
 class ServiceList extends StatelessWidget {
   const ServiceList({
     super.key,
-    required this.theme,
     required this.groups,
     required this.baseUrl,
     required this.onSelected,
   });
 
-  final NegoAngoTheme theme;
   final List<ServiceGroup> groups;
   final String baseUrl;
   final ValueChanged<Service> onSelected;
@@ -190,7 +192,6 @@ class ServiceList extends StatelessWidget {
     final visible = groups.where((group) => group.services.isNotEmpty).toList();
     if (visible.isEmpty) {
       return MessageView(
-        theme: theme,
         icon: Icons.inbox_outlined,
         title: 'Ainda não há serviços',
         message: 'Este projecto ainda não tem serviços disponíveis.',
@@ -201,7 +202,6 @@ class ServiceList extends StatelessWidget {
       padding: sheetPadding(context),
       children: [
         ScreenTitle(
-          theme: theme,
           title: 'O que pretende fazer?',
           subtitle: 'Escolha um serviço para preencher o pedido.',
         ),
@@ -211,11 +211,7 @@ class ServiceList extends StatelessWidget {
             header: true,
             child: Text(
               group.name,
-              style: TextStyle(
-                color: theme.text,
-                fontSize: 18,
-                fontWeight: FontWeight.w600,
-              ),
+              style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
           const SizedBox(height: 12),
@@ -251,19 +247,13 @@ class ServiceList extends StatelessWidget {
 
   Widget _card(Service service) {
     return ChoiceCard(
-      theme: theme,
       onTap: () => onSelected(service),
       child: Row(
         spacing: 10,
         children: [
           if (service.logo != null)
             ServiceLogo(logo: service.logo!, baseUrl: baseUrl),
-          Expanded(
-            child: Text(
-              service.name,
-              style: TextStyle(color: theme.text, fontSize: 15, height: 1.25),
-            ),
-          ),
+          Expanded(child: Text(service.name)),
         ],
       ),
     );

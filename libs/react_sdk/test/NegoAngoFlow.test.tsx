@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { NegoAngoFlow } from "../src/index.js";
+import { NegoAngoFlow, createTheme } from "../src/index.js";
 import type { FormField, NegoAngoFlowProps, Project } from "../src/index.js";
 import { normalizeValue, validateField } from "../src/validation.js";
 
@@ -77,6 +77,27 @@ describe("NegoAngoFlow", () => {
     expect(onLoaded).toHaveBeenCalledOnce();
   });
 
+  it("é claro por omissão e aceita outros temas", async () => {
+    vi.stubGlobal("matchMedia", () => ({
+      matches: true,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    const titleOf = async (props: Partial<NegoAngoFlowProps>) => {
+      cleanup();
+      fetchMock.mockResolvedValueOnce(json(project));
+      const { container } = show(props);
+      const title = await screen.findByText("O que pretende fazer?");
+      return { panel: container.firstChild as HTMLElement, title };
+    };
+    expect((await titleOf({})).panel.style.background).toBe("rgb(255, 255, 255)");
+    expect((await titleOf({ themeMode: "dark" })).panel.style.background).toBe("rgb(14, 15, 18)");
+    expect((await titleOf({ themeMode: "system" })).panel.style.background).toBe("rgb(14, 15, 18)");
+
+    const theme = createTheme({ components: { title: { fontSize: 30 } } });
+    expect((await titleOf({ theme })).title.style.fontSize).toBe("30px");
+  });
+
   it("preenche, envia e confirma o formulário", async () => {
     const onSubmitted = vi.fn();
     await openEnde({ onSubmitted, metadata: { pedido: "42" } });
@@ -148,7 +169,8 @@ describe("NegoAngoFlow", () => {
     show();
     fireEvent.click(await screen.findByRole("button", { name: "Epal" }));
     click("Por RUPE");
-    expect(screen.getByText("Epal: Por RUPE")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Epal" })).toBeTruthy();
+    expect(screen.getByText("Por RUPE")).toBeTruthy();
     click("Voltar");
     expect(screen.getByRole("button", { name: "Por referência" })).toBeTruthy();
     click("Voltar");

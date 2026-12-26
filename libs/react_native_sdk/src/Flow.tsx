@@ -58,7 +58,7 @@ export function Flow({
   goBack,
   dragHandlers,
 }: FlowProps) {
-  const theme = useTheme();
+  const { colors, components } = useTheme();
   const client = useMemo(
     () => createClient({ projectId, apiKey, apiPassword, baseUrl }),
     [projectId, apiKey, apiPassword, baseUrl]
@@ -111,7 +111,7 @@ export function Flow({
         <ActivityIndicator
           style={styles.loading}
           size="large"
-          color={theme.accent}
+          color={colors.secondary}
           accessibilityLabel="A carregar"
         />
       );
@@ -170,10 +170,13 @@ export function Flow({
     );
   }
 
+  const foreground = { color: colors.onInverseSurface };
+  const layer = { backgroundColor: colors.onInverseSurface };
+
   return (
     <>
-      <View {...dragHandlers}>
-        <View style={styles.handle} />
+      <View {...dragHandlers} style={components.appBar}>
+        <View style={[styles.handle, layer]} />
         <View style={styles.header}>
           <View style={styles.side}>
             {service && (
@@ -182,11 +185,11 @@ export function Flow({
                 hitSlop={12}
                 onPress={showServices}
               >
-                <Text style={styles.headerText}>‹ Voltar</Text>
+                <Text style={[styles.headerText, foreground]}>‹ Voltar</Text>
               </Pressable>
             )}
           </View>
-          <Text style={styles.title} numberOfLines={1}>
+          <Text style={[styles.title, foreground]} numberOfLines={1}>
             {state.status === 'ready' ? state.project.name : ''}
           </Text>
           <View style={[styles.side, styles.end]}>
@@ -196,13 +199,13 @@ export function Flow({
               hitSlop={12}
               onPress={onClose}
             >
-              <Text style={styles.headerText}>✕</Text>
+              <Text style={[styles.headerText, foreground]}>✕</Text>
             </Pressable>
           </View>
         </View>
-        <View style={styles.layer} />
+        <View style={[styles.layer, layer]} />
       </View>
-      <View style={[styles.body, { backgroundColor: theme.surface }]}>
+      <View style={[styles.body, { backgroundColor: colors.surface }]}>
         {content()}
       </View>
     </>
@@ -216,7 +219,7 @@ const styles = StyleSheet.create({
     height: 4,
     marginTop: 10,
     borderRadius: 2,
-    backgroundColor: 'rgba(255, 255, 255, 0.4)',
+    opacity: 0.4,
   },
   header: {
     height: 60,
@@ -226,14 +229,14 @@ const styles = StyleSheet.create({
   },
   side: { flex: 1, alignItems: 'flex-start' },
   end: { alignItems: 'flex-end' },
-  headerText: { color: '#FFFFFF', fontSize: 16 },
-  title: { maxWidth: '55%', color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
+  headerText: { fontSize: 16 },
+  title: { maxWidth: '55%', fontSize: 16, fontWeight: '600' },
   layer: {
     height: 10,
     marginHorizontal: 28,
     borderTopLeftRadius: 28,
     borderTopRightRadius: 28,
-    backgroundColor: 'rgba(255, 255, 255, 0.24)',
+    opacity: 0.24,
   },
   body: {
     flex: 1,

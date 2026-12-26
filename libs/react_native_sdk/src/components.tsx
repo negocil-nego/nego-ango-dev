@@ -23,21 +23,23 @@ export function ScreenTitle({
   title: string;
   subtitle: string;
 }) {
-  const theme = useTheme();
+  const { colors, components } = useTheme();
   return (
     <View style={styles.titles}>
       <Text
         accessibilityRole="header"
-        style={[styles.title, { color: theme.text }]}
+        style={[styles.title, { color: colors.onSurface }, components.title]}
       >
         {title}
       </Text>
-      <Text style={[styles.subtitle, { color: theme.muted }]}>{subtitle}</Text>
+      <Text style={[styles.subtitle, { color: colors.onSurfaceVariant }]}>
+        {subtitle}
+      </Text>
     </View>
   );
 }
 
-/** Cartão claro que ganha um contorno enquanto se toca nele. */
+/** Cartão que ganha um contorno enquanto se toca nele. */
 export function ChoiceCard({
   children,
   onPress,
@@ -45,7 +47,7 @@ export function ChoiceCard({
   children: ReactNode;
   onPress: () => void;
 }) {
-  const theme = useTheme();
+  const { colors, components } = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
@@ -54,9 +56,11 @@ export function ChoiceCard({
         styles.card,
         styles.stretch,
         {
-          backgroundColor: theme.card,
-          borderColor: pressed ? theme.accent : theme.card,
+          backgroundColor: colors.surfaceContainer,
+          borderColor: colors.outlineVariant,
         },
+        components.card,
+        pressed && { borderColor: colors.secondary },
       ]}
     >
       {children}
@@ -76,8 +80,8 @@ export function RadioCard({
   disabled: boolean;
   onPress: () => void;
 }) {
-  const theme = useTheme();
-  const color = selected ? theme.accent : theme.muted;
+  const { colors, components } = useTheme();
+  const color = selected ? colors.secondary : colors.onSurfaceVariant;
   return (
     <Pressable
       accessibilityRole="radio"
@@ -87,15 +91,22 @@ export function RadioCard({
       style={[
         styles.card,
         {
-          backgroundColor: selected ? theme.surface : theme.card,
-          borderColor: selected ? theme.accent : theme.card,
+          backgroundColor: colors.surfaceContainer,
+          borderColor: colors.outlineVariant,
+        },
+        components.card,
+        selected && {
+          backgroundColor: colors.surface,
+          borderColor: colors.secondary,
         },
       ]}
     >
       <View style={[styles.radio, { borderColor: color }]}>
         {selected && <View style={[styles.dot, { backgroundColor: color }]} />}
       </View>
-      <Text style={[styles.radioLabel, { color: theme.text }]}>{label}</Text>
+      <Text style={[styles.radioLabel, { color: colors.onSurface }]}>
+        {label}
+      </Text>
     </Pressable>
   );
 }
@@ -135,25 +146,35 @@ export function MessageView({
   action?: string;
   onAction?: () => void;
 }) {
-  const theme = useTheme();
+  const { colors, components } = useTheme();
   return (
     <ScrollView contentContainerStyle={styles.message}>
       <View
-        style={[styles.symbol, { borderColor: theme.accent }]}
+        style={[styles.symbol, { borderColor: colors.secondary }]}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >
-        <Text style={[styles.symbolText, { color: theme.accent }]}>
+        <Text style={[styles.symbolText, { color: colors.secondary }]}>
           {symbol}
         </Text>
       </View>
       <View accessibilityLiveRegion="polite">
         <Text
-          style={[styles.messageTitle, styles.center, { color: theme.text }]}
+          style={[
+            styles.messageTitle,
+            styles.center,
+            { color: colors.onSurface },
+          ]}
         >
           {title}
         </Text>
-        <Text style={[styles.subtitle, styles.center, { color: theme.muted }]}>
+        <Text
+          style={[
+            styles.subtitle,
+            styles.center,
+            { color: colors.onSurfaceVariant },
+          ]}
+        >
           {message}
         </Text>
       </View>
@@ -161,9 +182,19 @@ export function MessageView({
         <Pressable
           accessibilityRole="button"
           onPress={onAction}
-          style={[styles.outline, { borderColor: theme.accent }]}
+          style={[
+            styles.outline,
+            { borderColor: colors.secondary },
+            components.outlinedButton?.container,
+          ]}
         >
-          <Text style={[styles.outlineText, { color: theme.header }]}>
+          <Text
+            style={[
+              styles.outlineText,
+              { color: colors.onSurface },
+              components.outlinedButton?.text,
+            ]}
+          >
             {action}
           </Text>
         </Pressable>
@@ -183,7 +214,7 @@ const styles = StyleSheet.create({
     gap: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
-    borderRadius: 16,
+    borderRadius: 12,
     borderWidth: 1.5,
   },
   stretch: { flexGrow: 1 },
@@ -227,7 +258,7 @@ const styles = StyleSheet.create({
     minWidth: 220,
     minHeight: 52,
     paddingHorizontal: 24,
-    borderRadius: 26,
+    borderRadius: 12,
     borderWidth: 1.5,
     alignItems: 'center',
     justifyContent: 'center',

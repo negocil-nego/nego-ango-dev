@@ -232,6 +232,45 @@ void main() {
     expect(find.text('Ende'), findsOneWidget);
   });
 
+  testWidgets('é claro por omissão e aceita outros temas', (tester) async {
+    Future<ThemeData> themeOf({
+      ThemeData? theme,
+      ThemeMode mode = ThemeMode.light,
+    }) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: NegoAngoFlow(
+            key: UniqueKey(),
+            client: NegoAngoClient(
+              projectId: 'p1',
+              apiKey: 'chave',
+              apiPassword: 'senha',
+              baseUrl: 'https://api.test',
+              httpClient: MockClient((_) async => json(project)),
+            ),
+            theme: theme,
+            themeMode: mode,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return Theme.of(tester.element(find.text('Ende')));
+    }
+
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+    expect((await themeOf()).brightness, Brightness.light);
+    expect((await themeOf(mode: ThemeMode.dark)).brightness, Brightness.dark);
+    expect((await themeOf(mode: ThemeMode.system)).brightness, Brightness.dark);
+
+    // O tema de uma aplicação, sem nada próprio do SDK.
+    final app = ThemeData(colorSchemeSeed: Colors.teal);
+    expect((await themeOf(theme: app)).colorScheme, app.colorScheme);
+    await tester.tap(find.text('Ende'));
+    await tester.pumpAndSettle();
+    expect(find.text('Enviar'), findsOneWidget);
+  });
+
   test('valida números e valores', () {
     final amount = FormFieldInfo.fromJson(field('v', 'amount'));
     final optional = FormFieldInfo.fromJson(

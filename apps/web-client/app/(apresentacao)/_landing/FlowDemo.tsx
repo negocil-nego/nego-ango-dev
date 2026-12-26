@@ -37,8 +37,8 @@ export function FlowDemo() {
   }
 
   return (
-    <div className="mt-12 grid overflow-hidden rounded-xl border border-line lg:grid-cols-[1fr_24rem]">
-      <div className="landing-board flex flex-col px-4 py-6 sm:px-8 sm:py-8">
+    <div className="mt-12 grid overflow-hidden rounded-xl border border-line bg-paper lg:grid-cols-[1fr_24rem]">
+      <div className="site-board flex flex-col px-4 py-6 sm:px-8 sm:py-8">
         <p className="mb-6 text-sm text-muted">
           Experimente: toque num serviço ou desligue um grupo.
         </p>
@@ -57,7 +57,7 @@ export function FlowDemo() {
               className="absolute inset-0 size-full"
             >
               {edges.map((path, index) => (
-                <path key={path} d={path} data-connected={connected[index]} className="landing-edge" />
+                <path key={path} d={path} data-connected={connected[index]} className="flow-edge" />
               ))}
             </svg>
           </div>
@@ -139,7 +139,7 @@ function Phone({
         aria-label="Como fica na aplicação"
         className="mx-auto flex h-[34rem] w-full max-w-72 flex-col overflow-hidden rounded-[2.25rem] border-[6px] border-[#000000] bg-[#6d7472] pt-10 text-ink"
       >
-        <div className="flex min-h-0 flex-1 flex-col rounded-t-3xl bg-accent-soft">
+        <div className="flex min-h-0 flex-1 flex-col rounded-t-3xl bg-(--sheet-header)">
           <div className="grid grid-cols-[1fr_auto_1fr] items-center px-4 py-4 text-sm text-white">
             {selected ? (
               <button type="button" onClick={() => onOpen(null)} className="justify-self-start">
@@ -191,7 +191,7 @@ function Phone({
             )}
             {selected && sent && (
               <div role="status" className="flex h-full flex-col items-center justify-center text-center">
-                <svg aria-hidden viewBox="0 0 48 48" className="mb-4 size-12 fill-none stroke-accent stroke-2">
+                <svg aria-hidden viewBox="0 0 48 48" className="mb-4 size-12 fill-none stroke-signal stroke-2">
                   <circle cx="24" cy="24" r="22" />
                   <path d="m16 24 6 6 11-12" strokeWidth="3" />
                 </svg>
@@ -200,7 +200,7 @@ function Phone({
                 <button
                   type="button"
                   onClick={() => onOpen(null)}
-                  className="mt-5 h-10 rounded-lg border border-accent px-5 text-sm font-semibold"
+                  className="mt-5 h-10 rounded-lg border border-signal px-5 text-sm font-semibold"
                 >
                   Fazer outro pedido
                 </button>

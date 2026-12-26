@@ -4,7 +4,8 @@ import { FlowDemo } from "./FlowDemo";
 
 export function Hero() {
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-20 pt-12 sm:px-6 sm:pt-16">
+    <section className="site-hero">
+      <div className="mx-auto max-w-6xl px-4 pb-20 pt-12 sm:px-6 sm:pt-16">
       <h1 className="max-w-4xl text-[2.6rem] font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
         <span className="block">Desenhe o fluxo.</span>{" "}
         <span className="block">
@@ -30,6 +31,7 @@ export function Hero() {
         </div>
       </div>
       <FlowDemo />
+      </div>
     </section>
   );
 }

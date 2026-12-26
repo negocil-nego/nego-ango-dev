@@ -1,4 +1,4 @@
-import { Code } from "./Code";
+import { Code } from "../../_site/Code";
 import { SdkCode } from "./SdkCode";
 import { webhookSample } from "./samples";
 
@@ -18,7 +18,7 @@ export function SdkSection() {
         <SdkCode />
       </div>
       <div className="mt-20 grid gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
-        <div className="min-w-0 rounded-xl border border-line bg-surface lg:order-none">
+        <div className="site-dark min-w-0 rounded-xl border border-line bg-paper">
           <p className="border-b border-line px-5 py-3 font-mono text-sm text-muted">
             POST para o endereço que definir
           </p>
