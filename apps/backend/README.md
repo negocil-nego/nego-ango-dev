@@ -94,3 +94,13 @@ O `application.yaml` importa o ficheiro com `spring.config.import` e usa os valo
 | `ANGO_SEED_ENABLED` | `false` para não carregar o seed |
 
 O `Dockerfile` cria a imagem para o Railway ou o Render.
+
+### No Render
+
+O `.env` e o `ca.pem` não vão para o git, por isso o Render precisa de os receber à parte, em **Environment**:
+
+1. Em **Environment Variables**, importe as variáveis do `.env`.
+2. Em **Secret Files**, crie `ca.pem` com o conteúdo do certificado do Aiven.
+3. Mude `KAFKA_CA_FILE` para `/etc/secrets/ca.pem`, que é onde o Render põe o ficheiro.
+
+Sem `KAFKA_SECURITY_PROTOCOL=SASL_SSL`, o cliente Kafka lê a resposta cifrada do Aiven como se fosse o tamanho de uma mensagem, tenta reservar centenas de MB e falha com `OutOfMemoryError`.
