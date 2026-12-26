@@ -1,12 +1,12 @@
-# Valores apenas para o computador de desenvolvimento, iguais aos do docker-compose.yml.
+# Valores para o computador de desenvolvimento, usados quando o .env não os define.
 spring:
   datasource:
-    password: nego
+    password: ${DATABASE_PASSWORD:nego}
 
 ango:
   jwt:
-    secret: segredo-so-para-desenvolvimento-local-0123456789
+    secret: ${ANGO_JWT_SECRET:segredo-so-para-desenvolvimento-local-0123456789}
   seed:
-    admin-password: admin-local-2026
+    admin-password: ${ANGO_ADMIN_PASSWORD:admin-local-2026}
   webhooks:
     allow-insecure: true

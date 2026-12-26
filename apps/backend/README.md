@@ -62,15 +62,45 @@ As rotas de cliente e de admin levam o cabeçalho `Authorization: Bearer <token>
 
 O esquema está em `src/main/resources/db/migration`. O Flyway aplica cada ficheiro uma única vez, por ordem. Para mudar uma tabela, **crie um ficheiro novo** (`V2__...sql`) e não edite um que já correu.
 
-## Configuração em produção
+## Configuração com o `.env`
+
+O backend lê o ficheiro `apps/backend/.env` ao arrancar. Para o criar, copie o exemplo:
+
+```bash
+cp .env.example .env
+```
+
+O `application.yaml` importa o ficheiro com `spring.config.import` e usa os valores em expressões como `${DATABASE_URL:...}`. O que vem depois dos dois pontos é o valor usado quando a variável não está definida.
+
+- Escreva os valores sem aspas, porque as aspas passariam a fazer parte do valor.
+- O endereço da base de dados começa por `jdbc:postgresql://`.
+- No Neon, use a ligação directa, sem `-pooler` no endereço, porque o Flyway precisa dela.
+- No Aiven, use a porta de SASL, que é diferente da porta dos certificados.
+- Uma variável de ambiente do sistema tem prioridade sobre o `.env`.
+- O `.env` não vai para o git nem para a imagem Docker. Em produção, defina as variáveis no Railway ou no Render.
+
+## Variáveis
 
 | Variável | Para que serve |
 | --- | --- |
 | `DATABASE_URL` | Por exemplo, `jdbc:postgresql://servidor:5432/nego_ango` |
 | `DATABASE_USERNAME`, `DATABASE_PASSWORD` | Acesso à base de dados |
 | `KAFKA_BOOTSTRAP_SERVERS` | Endereço do Kafka |
+| `KAFKA_SECURITY_PROTOCOL` | `SASL_SSL` num serviço como o Aiven. Vazio no Kafka local |
+| `KAFKA_USERNAME`, `KAFKA_PASSWORD` | Utilizador do Kafka, com `SCRAM-SHA-256` |
+| `KAFKA_CA_FILE` | Caminho do certificado `ca.pem` do serviço, obrigatório com `SASL_SSL` |
 | `ANGO_JWT_SECRET` | Assina os tokens. Obrigatória, com 32 caracteres ou mais |
 | `ANGO_ADMIN_PASSWORD` | Senha do administrador, lida só no primeiro arranque |
 | `ANGO_SEED_ENABLED` | `false` para não carregar o seed |
 
 O `Dockerfile` cria a imagem para o Railway ou o Render.
+
+### No Render
+
+O `.env` e o `ca.pem` não vão para o git, por isso o Render precisa de os receber à parte, em **Environment**:
+
+1. Em **Environment Variables**, importe as variáveis do `.env`.
+2. Em **Secret Files**, crie `ca.pem` com o conteúdo do certificado do Aiven.
+3. Mude `KAFKA_CA_FILE` para `/etc/secrets/ca.pem`, que é onde o Render põe o ficheiro.
+
+Sem `KAFKA_SECURITY_PROTOCOL=SASL_SSL`, o cliente Kafka lê a resposta cifrada do Aiven como se fosse o tamanho de uma mensagem, tenta reservar centenas de MB e falha com `OutOfMemoryError`.

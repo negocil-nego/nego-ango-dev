@@ -9,7 +9,8 @@ RUN sh ./mvnw -q package -DskipTests
 
 FROM eclipse-temurin:25-jre
 WORKDIR /app
-RUN useradd --system app
+# O Render só deixa ler os Secret Files (/etc/secrets) a quem pertence ao grupo 1000.
+RUN useradd --system --groups 1000 app
 COPY --from=build /app/target/*.jar app.jar
 USER app
 EXPOSE 8080
