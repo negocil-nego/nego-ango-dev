@@ -28,21 +28,9 @@ class ApplicationTests extends IntegrationTest {
 	@Test
 	void documentsOnlyRoutesWithoutLogin() {
 		JsonNode paths = call(HttpMethod.GET, "/v3/api-docs", (String) null, null, 200).get("paths");
-		assertThat(paths.propertyNames()).containsExactlyInAnyOrder("/api/auth/login", "/api/auth/register",
-				"/api/public/projects/{projectId}", "/api/public/projects/{projectId}/submissions");
-	}
-
-	@Test
-	void rejectsDuplicateAccountsAndWrongPasswords() {
-		Map<String, String> account = Map.of("name", "Ana", "username", "ana", "email", "ana@example.com", "password",
-				"senha-comprida");
-		call(HttpMethod.POST, "/api/auth/register", (String) null, account, 201);
-		JsonNode error = call(HttpMethod.POST, "/api/auth/register", (String) null, account, 422);
-		assertThat(error.get("fieldErrors").propertyNames()).containsExactlyInAnyOrder("email", "username");
-		call(HttpMethod.POST, "/api/auth/login", (String) null,
-				Map.of("email", "ANA@example.com", "password", "senha-comprida"), 200);
-		call(HttpMethod.POST, "/api/auth/login", (String) null,
-				Map.of("email", "ana@example.com", "password", "outra-senha"), 401);
+		assertThat(paths.propertyNames()).containsExactlyInAnyOrder("/api/auth/login", "/api/auth/firebase",
+				"/api/public/projects/{projectId}",
+				"/api/public/projects/{projectId}/submissions");
 	}
 
 	@Test

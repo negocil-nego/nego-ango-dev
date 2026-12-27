@@ -71,8 +71,8 @@ class SdkFlowTests extends IntegrationTest {
 	@Test
 	void theSdkReadsTheFlowAndTheWebhookArrivesSigned() throws Exception {
 		String token = newClientToken();
-		JsonNode ende = catalogService(token, "Ende");
-		PublishedProject project = publishProject(token, ende, webhookUrl);
+		JsonNode ande = catalogService(token, "Ande");
+		PublishedProject project = publishProject(token, ande, webhookUrl);
 
 		JsonNode flow = call(HttpMethod.GET, project.sdkPath(), project.credentials(), null, 200);
 		JsonNode field = flow.at("/groups/0/services/0/forms/0/fields/0");
@@ -80,12 +80,12 @@ class SdkFlowTests extends IntegrationTest {
 		assertThat(field.get("type").asString()).isEqualTo("text");
 
 		String id = call(HttpMethod.POST, project.sdkPath() + "/submissions", project.headers("envio-1"),
-				submission(ende, Map.of("entity", " 00123 ", "reference", "999", "extra", "ignorado")), 201)
+				submission(ande, Map.of("entity", " 00123 ", "reference", "999", "extra", "ignorado")), 201)
 			.get("submissionId")
 			.asString();
 		// Repetir o mesmo envio não cria outra submissão.
 		assertThat(call(HttpMethod.POST, project.sdkPath() + "/submissions", project.headers("envio-1"),
-				submission(ende, Map.of("entity", "00123", "reference", "999")), 201)
+				submission(ande, Map.of("entity", "00123", "reference", "999")), 201)
 			.get("submissionId")
 			.asString()).isEqualTo(id);
 
@@ -106,10 +106,10 @@ class SdkFlowTests extends IntegrationTest {
 	void aFailedWebhookIsRetried() {
 		failures.set(2);
 		String token = newClientToken();
-		JsonNode ende = catalogService(token, "Ende");
-		PublishedProject project = publishProject(token, ende, webhookUrl);
+		JsonNode ande = catalogService(token, "Ande");
+		PublishedProject project = publishProject(token, ande, webhookUrl);
 		call(HttpMethod.POST, project.sdkPath() + "/submissions", project.headers("a"),
-				submission(ende, Map.of("entity", "1", "reference", "2")), 201);
+				submission(ande, Map.of("entity", "1", "reference", "2")), 201);
 		awaitStatus(token, project, "DELIVERED");
 		assertThat(firstRow(token, project).get("webhookAttempts").asInt()).isEqualTo(3);
 	}
@@ -119,10 +119,10 @@ class SdkFlowTests extends IntegrationTest {
 		failures.set(3);
 		String token = newClientToken();
 		String admin = adminToken();
-		JsonNode ende = catalogService(token, "Ende");
-		PublishedProject project = publishProject(token, ende, webhookUrl);
+		JsonNode ande = catalogService(token, "Ande");
+		PublishedProject project = publishProject(token, ande, webhookUrl);
 		call(HttpMethod.POST, project.sdkPath() + "/submissions", project.headers("a"),
-				submission(ende, Map.of("entity", "1", "reference", "2")), 201);
+				submission(ande, Map.of("entity", "1", "reference", "2")), 201);
 		awaitStatus(token, project, "DEAD");
 
 		JsonNode dead = call(HttpMethod.GET, "/api/admin/deliveries", admin, null, 200).get("items").get(0);
@@ -134,19 +134,19 @@ class SdkFlowTests extends IntegrationTest {
 	@Test
 	void withoutAWebhookTheSubmissionIsOnlyStored() {
 		String token = newClientToken();
-		JsonNode ende = catalogService(token, "Ende");
-		PublishedProject project = publishProject(token, ende, null);
+		JsonNode ande = catalogService(token, "Ande");
+		PublishedProject project = publishProject(token, ande, null);
 		call(HttpMethod.POST, project.sdkPath() + "/submissions", project.headers("a"),
-				submission(ende, Map.of("entity", "1", "reference", "2")), 201);
+				submission(ande, Map.of("entity", "1", "reference", "2")), 201);
 		awaitStatus(token, project, "SKIPPED");
 	}
 
 	@Test
 	void rejectsBadCredentialsAndInvalidValues() {
 		String token = newClientToken();
-		JsonNode ende = catalogService(token, "Ende");
-		PublishedProject project = publishProject(token, ende, null);
-		PublishedProject other = publishProject(token, ende, null);
+		JsonNode ande = catalogService(token, "Ande");
+		PublishedProject project = publishProject(token, ande, null);
+		PublishedProject other = publishProject(token, ande, null);
 
 		Map<String, String> wrong = new HashMap<>(project.credentials());
 		wrong.put("X-Api-Password", "errada");
@@ -155,7 +155,7 @@ class SdkFlowTests extends IntegrationTest {
 		call(HttpMethod.GET, project.sdkPath(), Map.of(), null, 400);
 
 		JsonNode error = call(HttpMethod.POST, project.sdkPath() + "/submissions", project.headers("a"),
-				submission(ende, Map.of("entity", "1")), 422);
+				submission(ande, Map.of("entity", "1")), 422);
 		assertThat(error.get("fieldErrors").propertyNames()).containsExactly("reference");
 	}
 
@@ -163,14 +163,14 @@ class SdkFlowTests extends IntegrationTest {
 	void revokingACredentialAndSuspendingAServiceTakeEffectAtOnce() {
 		String token = newClientToken();
 		String admin = adminToken();
-		JsonNode epal = catalogService(token, "Epal");
-		PublishedProject project = publishProject(token, epal, null);
+		JsonNode epril = catalogService(token, "Epril");
+		PublishedProject project = publishProject(token, epril, null);
 
-		call(HttpMethod.POST, "/api/admin/services/" + epal.get("id").asString() + "/suspend", admin, null, 200);
+		call(HttpMethod.POST, "/api/admin/services/" + epril.get("id").asString() + "/suspend", admin, null, 200);
 		assertThat(call(HttpMethod.GET, project.sdkPath(), project.credentials(), null, 200).get("groups")).isEmpty();
 		call(HttpMethod.POST, project.sdkPath() + "/submissions", project.headers("a"),
-				submission(epal, Map.of("entity", "1", "reference", "2")), 422);
-		call(HttpMethod.POST, "/api/admin/services/" + epal.get("id").asString() + "/resume", admin, null, 200);
+				submission(epril, Map.of("entity", "1", "reference", "2")), 422);
+		call(HttpMethod.POST, "/api/admin/services/" + epril.get("id").asString() + "/resume", admin, null, 200);
 
 		JsonNode credential = call(HttpMethod.GET, project.clientPath() + "/credentials", token, null, 200).get(0);
 		assertThat(credential.get("apiPassword").isNull()).isTrue();
@@ -182,13 +182,13 @@ class SdkFlowTests extends IntegrationTest {
 	@Test
 	void draftsDoNotReachTheSdkAndStaleSavesAreRefused() {
 		String token = newClientToken();
-		PublishedProject project = publishProject(token, catalogService(token, "Ende"), null);
-		Map<String, Object> draft = Map.of("graph", graph(catalogService(token, "ZAP")), "revision", 1);
+		PublishedProject project = publishProject(token, catalogService(token, "Ande"), null);
+		Map<String, Object> draft = Map.of("graph", graph(catalogService(token, "Angoplay")), "revision", 1);
 		assertThat(call(HttpMethod.PUT, project.clientPath() + "/draft", token, draft, 200).get("unpublishedChanges")
 			.asBoolean()).isTrue();
 		assertThat(call(HttpMethod.GET, project.sdkPath(), project.credentials(), null, 200)
 			.at("/groups/0/services/0/name")
-			.asString()).isEqualTo("Ende");
+			.asString()).isEqualTo("Ande");
 		call(HttpMethod.PUT, project.clientPath() + "/draft", token, draft, 409);
 		call(HttpMethod.GET, project.clientPath(), newClientToken(), null, 404);
 	}

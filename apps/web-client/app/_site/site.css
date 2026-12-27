@@ -125,9 +125,20 @@ html:has(.site[data-theme="dark"]) {
   border-radius: 0.75rem;
 }
 
+.auth-dialog .auth-google {
+  height: 3rem;
+  border-radius: 0.75rem;
+  background: var(--paper);
+}
+
 .auth-headline {
-  background: linear-gradient(#f8f9fb 20%, #6b7280);
-  background-clip: text;
-  color: transparent;
   font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.auth-edge {
+  fill: none;
+  stroke: #141518;
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
 }

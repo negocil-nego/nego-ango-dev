@@ -8,6 +8,10 @@ export function Catalog() {
         <h2 className="max-w-2xl text-3xl font-semibold leading-tight sm:text-5xl">
           Comece com os serviços do catálogo
         </h2>
+        <p className="mt-5 max-w-2xl text-lg text-muted">
+          As empresas desta lista são inventadas, para mostrar como fica. Ainda não há integrações
+          com empresas reais.
+        </p>
         <dl className="mt-12 border-b border-line">
           {allGroups.map((group) => (
             <div

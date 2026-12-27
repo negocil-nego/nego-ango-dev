@@ -15,8 +15,8 @@ const project: Project = {
       name: "Serviços públicos",
       services: [
         {
-          id: "ende",
-          name: "Ende",
+          id: "ande",
+          name: "Ande",
           forms: [
             {
               id: "ref",
@@ -29,8 +29,8 @@ const project: Project = {
           ],
         },
         {
-          id: "epal",
-          name: "Epal",
+          id: "epril",
+          name: "Epril",
           forms: [
             { id: "a", name: "Por referência", fields: [] },
             { id: "b", name: "Por RUPE", fields: [] },
@@ -62,7 +62,7 @@ const headers = (call: number) => fetchMock.mock.calls[call]![1]!.headers as Rec
 async function openEnde(props: Partial<NegoAngoFlowProps> = {}) {
   fetchMock.mockResolvedValueOnce(json(project));
   show(props);
-  fireEvent.click(await screen.findByRole("button", { name: "Ende" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Ande" }));
 }
 
 describe("NegoAngoFlow", () => {
@@ -108,7 +108,7 @@ describe("NegoAngoFlow", () => {
     await screen.findByText("Pedido enviado.");
     expect(fetchMock.mock.calls[1]![0]).toBe("https://api.test/api/public/projects/p1/submissions");
     expect(JSON.parse(fetchMock.mock.calls[1]![1]!.body as string)).toEqual({
-      serviceId: "ende",
+      serviceId: "ande",
       formId: "ref",
       values: { entity: "00123", amount: "1500.50" },
       metadata: { pedido: "42" },
@@ -167,14 +167,14 @@ describe("NegoAngoFlow", () => {
   it("deixa escolher quando o serviço tem vários formulários", async () => {
     fetchMock.mockResolvedValueOnce(json(project));
     show();
-    fireEvent.click(await screen.findByRole("button", { name: "Epal" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Epril" }));
     click("Por RUPE");
-    expect(screen.getByRole("heading", { name: "Epal" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Epril" })).toBeTruthy();
     expect(screen.getByText("Por RUPE")).toBeTruthy();
     click("Voltar");
     expect(screen.getByRole("button", { name: "Por referência" })).toBeTruthy();
     click("Voltar");
-    expect(screen.getByRole("button", { name: "Ende" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Ande" })).toBeTruthy();
   });
 
   it("avisa das credenciais inválidas e permite tentar de novo", async () => {
@@ -185,13 +185,13 @@ describe("NegoAngoFlow", () => {
     expect(onError).toHaveBeenCalledWith(expect.objectContaining({ code: "invalid_credentials" }));
     fetchMock.mockResolvedValueOnce(json(project));
     click("Tentar novamente");
-    await screen.findByRole("button", { name: "Ende" });
+    await screen.findByRole("button", { name: "Ande" });
   });
 
   it("volta a carregar quando o projecto muda, mas não quando muda um callback", async () => {
     fetchMock.mockImplementation(async () => json(project));
     const { rerender } = show();
-    await screen.findByRole("button", { name: "Ende" });
+    await screen.findByRole("button", { name: "Ande" });
     rerender(<NegoAngoFlow {...base} onError={() => {}} />);
     expect(fetchMock).toHaveBeenCalledTimes(1);
     rerender(<NegoAngoFlow {...base} projectId="p2" />);
@@ -206,7 +206,7 @@ describe("NegoAngoFlow", () => {
         <NegoAngoFlow {...base} />
       </StrictMode>,
     );
-    expect(await screen.findAllByRole("button", { name: "Ende" })).toHaveLength(1);
+    expect(await screen.findAllByRole("button", { name: "Ande" })).toHaveLength(1);
   });
 });
 

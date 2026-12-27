@@ -1,0 +1,39 @@
+name: Publicar SDK React
+
+on:
+  push:
+    branches: [deploy/lib-react]
+
+permissions:
+  contents: read
+  id-token: write # identifica este workflow perante o npm
+
+concurrency:
+  group: ${{ github.workflow }}
+
+defaults:
+  run:
+    working-directory: libs/react_sdk
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Confirmar que a versão é nova
+        run: |
+          PACOTE=$(node -p "require('./package.json').name")
+          VERSAO=$(node -p "require('./package.json').version")
+          if [ -n "$(npm view "$PACOTE@$VERSAO" version 2>/dev/null)" ]; then
+            echo "::error::$PACOTE $VERSAO já está no npm. Suba a versão no package.json."
+            exit 1
+          fi
+      - run: npm install -g pnpm@10.32.1
+      - run: pnpm install --frozen-lockfile --filter @nego-ango/react
+      - name: Testar, compilar e publicar
+        run: npm publish

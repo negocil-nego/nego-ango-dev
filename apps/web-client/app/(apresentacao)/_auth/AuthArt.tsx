@@ -1,68 +1,76 @@
-/** Lado direito da janela. É só decoração: esconde-se em ecrãs pequenos e dos leitores de ecrã. */
+import { payments, publicServices } from "../_landing/catalog-data";
+import { Logo } from "../_landing/Logo";
+
+/** Do nó "Início" até ao telemóvel. O telemóvel tapa o fim das linhas. */
+const edges = ["M96 60 C96 130 40 150 40 230 S90 330 160 330", "M96 60 C96 120 200 90 240 170"];
+
+/**
+ * Lado direito da janela: o fluxo ligado ao telemóvel onde os serviços aparecem. É só decoração:
+ * esconde-se em ecrãs pequenos e dos leitores de ecrã. As cores são fixas, iguais nos dois modos.
+ */
 export function AuthArt() {
   return (
     <div
       aria-hidden
-      className="site-dark relative hidden flex-col overflow-hidden border-l border-line bg-gradient-to-b from-[#08090b] to-[#1b1a12] lg:flex"
+      className="relative hidden flex-col overflow-hidden bg-[#f5c400] text-[#141518] lg:flex"
     >
-      <p className="auth-headline px-8 pt-24 text-center text-4xl font-semibold leading-tight">
-        Desenhe o fluxo.
-        <br />O SDK faz as telas.
+      {/* Meio círculo mais claro, atrás do telemóvel. */}
+      <div className="absolute -bottom-40 left-1/2 size-[34rem] -translate-x-1/2 rounded-full bg-[#ffd83d]" />
+      <p className="auth-headline relative px-10 pt-16 text-4xl font-semibold leading-tight">
+        Os seus serviços,
+        <br />
+        na sua aplicação.
       </p>
-      <div className="relative ml-auto mr-20 mt-5 w-fit">
-        <svg viewBox="0 0 16 16" className="absolute -left-4 -top-3 size-4 fill-accent">
-          <path d="M1 1l14 5.5-6 2.5-2.5 6z" />
+      <div className="relative mx-auto mt-8 h-[30rem] w-[26rem] shrink-0">
+        <svg viewBox="0 0 416 480" className="absolute inset-0 size-full">
+          {edges.map((path) => (
+            <path key={path} d={path} className="auth-edge" />
+          ))}
         </svg>
-        <span className="block rounded-lg bg-accent px-3 py-1.5 text-sm font-medium text-accent-ink">
-          Publicar
+        <span className="absolute left-10 top-9 rounded-full bg-[#141518] px-5 py-2.5 text-sm font-semibold text-white">
+          Início
         </span>
+        <Phone />
+        <div className="absolute -left-2 top-[15.5rem] flex items-center gap-2.5 rounded-xl bg-white py-3 pl-3 pr-4 text-sm font-medium shadow-xl">
+          <span className="flex size-6 items-center justify-center rounded-full bg-[#f5c400]">
+            <svg viewBox="0 0 16 16" className="size-3.5 fill-none stroke-[#141518] stroke-2">
+              <path d="m3 8.5 3.2 3L13 4.5" />
+            </svg>
+          </span>
+          Pedido enviado
+        </div>
       </div>
-      <svg viewBox="0 0 480 400" className="mt-auto w-full">
-        <defs>
-          <linearGradient id="auth-top" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#3d4048" />
-            <stop offset="1" stopColor="#24272d" />
-          </linearGradient>
-          <linearGradient id="auth-orbit" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#f5c400" stopOpacity="0" />
-            <stop offset="0.6" stopColor="#f5c400" />
-          </linearGradient>
-        </defs>
-        <text
-          x="240"
-          y="200"
-          textAnchor="middle"
-          className="fill-[#1c1d20] text-[190px] font-semibold tracking-tighter"
-        >
-          SDK
-        </text>
-        {/* Parte de trás da órbita, tapada pelo bloco. */}
-        <ellipse cx="240" cy="255" rx="190" ry="34" fill="none" stroke="url(#auth-orbit)" strokeWidth="1.5" />
-        {/* O bloco: face esquerda, face direita e topo. */}
-        <path d="M160 160 L240 200 V400 H160 Z" fill="#131417" />
-        <path d="M320 160 L240 200 V400 H320 Z" fill="#1d1f24" />
-        <path
-          d="M240 120 L320 160 L240 200 L160 160 Z"
-          fill="url(#auth-top)"
-          stroke="url(#auth-top)"
-          strokeWidth="10"
-          strokeLinejoin="round"
-        />
-        {/* O contorno do fluxo à volta do bloco, com um nó em cada canto. */}
-        <g fill="none" stroke="#6b7280" strokeWidth="1.5">
-          <path d="M240 98 L352 158 L240 218 L128 158 Z" strokeDasharray="6 6" />
-          <path d="M128 158 V400 M240 218 V400 M352 158 V400" strokeOpacity="0.5" />
-        </g>
-        <g fill="#a7abb3">
-          <circle cx="240" cy="98" r="5" />
-          <circle cx="352" cy="158" r="5" />
-          <circle cx="240" cy="218" r="5" />
-          <circle cx="128" cy="158" r="5" />
-        </g>
-        {/* Parte da frente da órbita, por cima do bloco. */}
-        <path d="M50 255 A190 34 0 0 0 430 255" fill="none" stroke="#f5c400" strokeWidth="1.5" />
-        <path d="M232 276 L258 289 L232 302 Z" fill="#f5c400" />
-      </svg>
+    </div>
+  );
+}
+
+/** O que o SDK mostra num telemóvel: os serviços por grupo, numa folha que sobe do fundo. */
+function Phone() {
+  return (
+    <div className="absolute left-[8.5rem] top-20 h-[34rem] w-64 rotate-6 rounded-[2.5rem] bg-[#141518] p-2.5 shadow-2xl">
+      <div className="flex h-full flex-col overflow-hidden rounded-[2rem] bg-[#565d69]">
+        <div className="mx-auto mt-2.5 h-5 w-20 rounded-full bg-[#141518]" />
+        <div className="mt-8 flex-1 rounded-t-3xl bg-white px-4 pt-3">
+          <div className="mx-auto h-1 w-10 rounded-full bg-[#d9dee7]" />
+          <p className="mt-4 font-semibold">Serviços</p>
+          {[payments, publicServices].map((group) => (
+            <div key={group.name} className="mt-4">
+              <p className="text-xs text-[#565d69]">{group.name}</p>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                {group.services.map((service) => (
+                  <div
+                    key={service.name}
+                    className="flex flex-col items-center gap-2 rounded-xl border border-[#d9dee7] px-1 py-3 text-xs font-medium"
+                  >
+                    <Logo service={service} className="h-9 w-14" />
+                    {service.name}
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

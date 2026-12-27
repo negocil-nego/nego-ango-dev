@@ -10,7 +10,7 @@ const graph: FlowGraph = {
       connected: true,
       x: 260,
       y: 0,
-      services: [{ id: "n1", serviceId: "ende", forms: [] }],
+      services: [{ id: "n1", serviceId: "ande", forms: [] }],
     },
     { id: "g2", name: "TV", connected: false, x: 260, y: 200, services: [] },
   ],

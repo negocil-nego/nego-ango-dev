@@ -69,7 +69,19 @@ A partir da 1.0.0, o que obriga a mudar o código de quem usa pede `major`.
 - O que mudou.
 ```
 
-**3. Repetir os passos 2 a 6** da primeira publicação, com o número novo na mensagem do commit.
+**3. Guardar e publicar.** O último comando envia o `main` para o branch `deploy/lib-flutter`, e o GitHub Actions testa e publica. Troque o número pelo da versão nova.
+
+```bash
+cd ~/Documents/projectos/nego-ango-dev
+git add libs/flutter_sdk
+git commit -m "release: nego_ango_flutter 0.1.1"
+git push origin main
+git push origin main:deploy/lib-flutter
+```
+
+**4. Confirmar.** Acompanhe em https://github.com/negocil-nego/nego-ango-dev/actions.
+
+Na primeira vez, é preciso [autorizar o repositório](../../.github/workflows/README.md#autorizar-uma-só-vez). Para publicar à mão, sem o GitHub Actions, repita os passos 2 a 6 da primeira publicação.
 
 ## Se algo falhar
 

@@ -42,10 +42,11 @@ export function AuthDialog({
         event.preventDefault();
         close();
       }}
-      className="auth-dialog m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-5xl overflow-y-auto rounded-3xl border border-line bg-paper text-ink backdrop:bg-black/70"
+      className="auth-dialog m-auto w-[calc(100%-2rem)] max-w-5xl overflow-hidden rounded-3xl border border-line bg-paper text-ink backdrop:bg-black/70"
     >
-      <div className="grid lg:min-h-[42rem] lg:grid-cols-2">
-        <div className="flex flex-col px-6 pb-10 pt-6 sm:px-8">
+      {/* Só o formulário desliza. Se deslizasse a janela toda, a barra tapava os cantos. */}
+      <div className="grid max-h-[calc(100dvh-2rem)] lg:h-[46rem] lg:grid-cols-2">
+        <div className="flex min-h-0 flex-col overflow-y-auto px-6 pb-8 pt-6 [scrollbar-width:thin] sm:px-8">
           <p className="text-lg font-semibold tracking-tight">Nego Ango</p>
           <div className="mx-auto my-auto w-full max-w-sm pt-8">
             <h2 id={titleId} className="text-3xl font-semibold">
@@ -73,7 +74,7 @@ export function AuthDialog({
         type="button"
         aria-label="Fechar"
         onClick={close}
-        className="absolute right-4 top-4 flex size-10 items-center justify-center rounded-full text-muted hover:bg-accent-soft hover:text-ink lg:text-[#a7abb3] lg:hover:bg-[#23262c] lg:hover:text-white"
+        className="absolute right-4 top-4 flex size-10 items-center justify-center rounded-full text-muted hover:bg-accent-soft hover:text-ink lg:text-[#141518] lg:hover:bg-black/10 lg:hover:text-[#141518]"
       >
         <svg aria-hidden viewBox="0 0 16 16" className="size-4 stroke-current stroke-2">
           <path d="m3 3 10 10M13 3 3 13" />

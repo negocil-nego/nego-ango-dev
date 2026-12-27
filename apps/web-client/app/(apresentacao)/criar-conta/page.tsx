@@ -5,7 +5,7 @@ export default function SignUpPage() {
   return (
     <AuthDialog
       title="Criar conta"
-      description="Crie o primeiro projecto logo a seguir."
+      description="Só precisa de um email e de uma senha."
       question="Já tem conta?"
       other={{ href: "/entrar", label: "Entrar" }}
     >

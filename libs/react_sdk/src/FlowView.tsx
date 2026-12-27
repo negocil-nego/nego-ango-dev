@@ -19,7 +19,7 @@ import { normalizeValue, validateField } from "./validation.js";
 
 export interface FlowViewProps extends ThemeProps {
   project: Project;
-  /** Completa os logótipos com caminho relativo, como "/logos/ende.png". */
+  /** Completa os logótipos com caminho relativo, como "/logos/ande.png". */
   baseUrl?: string;
   onSubmit: (input: SubmissionInput, idempotencyKey: string) => Promise<Submission>;
   onSubmitted?: (submission: Submission) => void;

@@ -70,13 +70,9 @@ export function signIn(email: string, password: string) {
   return request<void>("/api/session", "POST", { email, password });
 }
 
-export function signUp(account: {
-  name: string;
-  username: string;
-  email: string;
-  password: string;
-}) {
-  return request<void>("/api/session", "PUT", account);
+/** `idToken` é o token que o Firebase devolve depois de a pessoa entrar ou criar conta. */
+export function signInWithFirebase(idToken: string) {
+  return request<void>("/api/session/firebase", "POST", { idToken });
 }
 
 export async function signOut() {

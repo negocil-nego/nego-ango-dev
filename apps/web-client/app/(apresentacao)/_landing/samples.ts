@@ -61,7 +61,7 @@ export const webhookSample = `{
   "type": "submission.created",
   "createdAt": "2026-12-26T10:42:07Z",
   "data": {
-    "serviceName": "ZAP",
+    "serviceName": "Angoplay",
     "formName": "Pagamento por referência",
     "values": {
       "entity": "00123",

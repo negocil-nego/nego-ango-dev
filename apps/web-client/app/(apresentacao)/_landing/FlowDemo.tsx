@@ -9,7 +9,7 @@ const groups: DemoGroup[] = [
   payments,
   publicServices,
   // Dois serviços por grupo, para os três terem a mesma altura e as ligações acertarem.
-  { ...television, services: television.services.filter(({ name }) => name !== "TVCabo") },
+  { ...television, services: television.services.filter(({ name }) => name !== "Cilcabo") },
 ];
 
 /** Curvas do início (à esquerda) até ao meio de cada um dos três grupos. */

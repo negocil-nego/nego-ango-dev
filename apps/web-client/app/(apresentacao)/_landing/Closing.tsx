@@ -25,7 +25,7 @@ export function SiteFooter() {
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted sm:flex-row sm:justify-between sm:px-6">
         <p>Nego Ango</p>
-        <p>Os nomes e logótipos dos serviços pertencem aos respectivos donos.</p>
+        <p>As empresas mostradas são inventadas e servem só de exemplo.</p>
       </div>
     </footer>
   );

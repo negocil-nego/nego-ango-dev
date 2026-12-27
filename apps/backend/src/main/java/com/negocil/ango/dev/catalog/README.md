@@ -28,3 +28,7 @@ As regras de cada passagem estão nos métodos de `ServiceVersion` (`submit`, `a
 `FormTemplate` é um formulário base. Ao ser usado num serviço é copiado, por isso alterá-lo não muda os serviços existentes.
 
 `FormRules` verifica as definições e, mais tarde, os valores que os clientes finais submetem.
+
+## Empresas inventadas
+
+Os serviços do `nego-seed.json` e os logótipos em `static/logos` são inventados, porque ainda não há integração com nenhuma empresa. A migração `V4__nomes_inventados.sql` troca os nomes reais que uma base de dados mais antiga ainda tenha, também nos fluxos já publicados e nos pedidos recebidos.

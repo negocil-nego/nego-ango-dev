@@ -24,8 +24,8 @@ final project = {
       'name': 'Serviços públicos',
       'services': [
         {
-          'id': 'ende',
-          'name': 'Ende',
+          'id': 'ande',
+          'name': 'Ande',
           'forms': [
             {
               'id': 'ref',
@@ -110,7 +110,7 @@ void main() {
       await tester.pumpAndSettle();
     }, () => MockClient((_) async => json(project)));
 
-    await tester.tap(find.text('Ende'));
+    await tester.tap(find.text('Ande'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, '999');
     expect(tester.getTopLeft(find.byType(NegoAngoFlow)).dy, closeTo(54, 1));
@@ -145,7 +145,7 @@ void main() {
     );
     expect(requests.single.headers, containsPair('X-Api-Password', 'senha'));
 
-    await tester.tap(find.text('Ende'));
+    await tester.tap(find.text('Ande'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).first, '999');
     await tester.enterText(find.byType(TextField).last, '1500,50');
@@ -155,7 +155,7 @@ void main() {
     expect(find.text('Pedido enviado'), findsOneWidget);
     expect(submission?.submissionId, 's1');
     expect(jsonDecode(requests.last.body), {
-      'serviceId': 'ende',
+      'serviceId': 'ande',
       'formId': 'ref',
       'values': {'Referência': '999', 'Valor': '1500.50'},
       'metadata': <String, String>{},
@@ -168,7 +168,7 @@ void main() {
       if (request.method == 'POST') posts++;
       return json(project);
     });
-    await tester.tap(find.text('Ende'));
+    await tester.tap(find.text('Ande'));
     await tester.pumpAndSettle();
     expect(find.byType(TextField), findsNWidgets(2));
 
@@ -192,7 +192,7 @@ void main() {
       keys.add(request.headers['Idempotency-Key']);
       return json({}, 503);
     });
-    await tester.tap(find.text('Ende'));
+    await tester.tap(find.text('Ande'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Por RUPE'));
     await tester.pumpAndSettle();
@@ -229,7 +229,7 @@ void main() {
     status = 200;
     await tester.tap(find.text('Tentar novamente'));
     await tester.pumpAndSettle();
-    expect(find.text('Ende'), findsOneWidget);
+    expect(find.text('Ande'), findsOneWidget);
   });
 
   testWidgets('é claro por omissão e aceita outros temas', (tester) async {
@@ -254,7 +254,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      return Theme.of(tester.element(find.text('Ende')));
+      return Theme.of(tester.element(find.text('Ande')));
     }
 
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
@@ -266,7 +266,7 @@ void main() {
     // O tema de uma aplicação, sem nada próprio do SDK.
     final app = ThemeData(colorSchemeSeed: Colors.teal);
     expect((await themeOf(theme: app)).colorScheme, app.colorScheme);
-    await tester.tap(find.text('Ende'));
+    await tester.tap(find.text('Ande'));
     await tester.pumpAndSettle();
     expect(find.text('Enviar'), findsOneWidget);
   });

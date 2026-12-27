@@ -27,9 +27,9 @@ const project = {
       name: 'Serviços públicos',
       services: [
         {
-          id: 'ende',
-          name: 'Ende',
-          logo: '/logos/ende.png',
+          id: 'ande',
+          name: 'Ande',
+          logo: '/logos/ande.png',
           forms: [
             {
               id: 'ref',
@@ -84,7 +84,7 @@ it('mostra os serviços por grupo e envia o formulário', async () => {
   const onSubmitted = jest.fn();
   await show({ onSubmitted });
 
-  await fireEvent.press(await screen.findByText('Ende'));
+  await fireEvent.press(await screen.findByText('Ande'));
   expect(fetchMock.mock.calls[0]?.[0]).toBe(
     'https://api.test/api/public/projects/p1'
   );
@@ -95,7 +95,7 @@ it('mostra os serviços por grupo e envia o formulário', async () => {
   await screen.findByText('Pedido enviado');
   expect(onSubmitted).toHaveBeenCalledWith({ submissionId: 's1' });
   expect(JSON.parse(String(posts()[0]?.[1]?.body))).toEqual({
-    serviceId: 'ende',
+    serviceId: 'ande',
     formId: 'ref',
     values: { Referência: '999', Valor: '1500.50' },
   });
@@ -107,7 +107,7 @@ it('esconde os grupos vazios, troca de formulário e valida', async () => {
   await screen.findByText('Serviços públicos');
   expect(screen.queryByText('Vazio')).toBeNull();
 
-  await fireEvent.press(screen.getByText('Ende'));
+  await fireEvent.press(screen.getByText('Ande'));
   await fireEvent.press(screen.getByText('Por RUPE'));
   expect(screen.queryByLabelText('Valor')).toBeNull();
   await fireEvent.press(screen.getByText('Enviar'));
@@ -123,7 +123,7 @@ it('repetir um envio falhado usa a mesma chave', async () => {
     init?.method === 'POST' ? reply({}, 503) : reply(project)
   );
   await show();
-  await fireEvent.press(await screen.findByText('Ende'));
+  await fireEvent.press(await screen.findByText('Ande'));
   await fireEvent.press(screen.getByText('Por RUPE'));
   await fireEvent.changeText(screen.getByLabelText('RUPE'), '1');
   for (let i = 1; i <= 2; i++) {
@@ -148,7 +148,7 @@ it('mostra o erro das credenciais e deixa tentar de novo', async () => {
     expect.objectContaining({ code: 'invalid_credentials' })
   );
   await fireEvent.press(screen.getByText('Tentar novamente'));
-  await screen.findByText('Ende');
+  await screen.findByText('Ande');
 });
 
 it('é claro por omissão e aceita outros temas', async () => {

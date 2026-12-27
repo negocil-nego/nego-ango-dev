@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * Um serviço do catálogo, como a ENDE ou a ZAP. O nome, o logótipo e os formulários estão
+ * Um serviço do catálogo, como a Ande ou a Angoplay. O nome, o logótipo e os formulários estão
  * nas versões; aqui fica o que é comum a todas.
  */
 @Entity

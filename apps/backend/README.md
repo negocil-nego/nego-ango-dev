@@ -92,6 +92,7 @@ O `application.yaml` importa o ficheiro com `spring.config.import` e usa os valo
 | `ANGO_JWT_SECRET` | Assina os tokens. Obrigatória, com 32 caracteres ou mais |
 | `ANGO_ADMIN_PASSWORD` | Senha do administrador, lida só no primeiro arranque |
 | `ANGO_SEED_ENABLED` | `false` para não carregar o seed |
+| `FIREBASE_PROJECT_ID` | Projecto do Firebase das contas dos clientes. Por omissão, `nego-ango-dev` |
 
 O `Dockerfile` cria a imagem para o Railway ou o Render.
 

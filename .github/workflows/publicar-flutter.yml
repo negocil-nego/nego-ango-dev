@@ -1,0 +1,44 @@
+name: Publicar SDK Flutter
+
+on:
+  push:
+    branches: [deploy/lib-flutter]
+
+permissions:
+  contents: write # criar a tag
+  actions: write # iniciar o segundo workflow
+
+concurrency:
+  group: ${{ github.workflow }}
+
+defaults:
+  run:
+    working-directory: libs/flutter_sdk
+
+jobs:
+  testar-e-marcar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Confirmar que a versão é nova
+        run: |
+          VERSAO=$(sed -n 's/^version: *//p' pubspec.yaml)
+          if curl -sf "https://pub.dev/api/packages/nego_ango_flutter/versions/$VERSAO" > /dev/null; then
+            echo "::error::A versão $VERSAO já está no pub.dev. Suba a versão no pubspec.yaml."
+            exit 1
+          fi
+          echo "TAG=nego_ango_flutter-v$VERSAO" >> "$GITHUB_ENV"
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter pub publish --dry-run
+      - name: Criar a tag e iniciar a publicação
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git tag "$TAG"
+          git push origin "$TAG"
+          gh workflow run flutter-pubdev.yml --ref "$TAG"

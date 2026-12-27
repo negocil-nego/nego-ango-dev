@@ -72,13 +72,17 @@ function createSession(options: SessionOptions, backendPath: string) {
 export function sessionHandlers(options: SessionOptions) {
   return {
     POST: createSession(options, "login"),
-    PUT: createSession(options, "register"),
     DELETE: async () => {
       const response = new NextResponse(null, { status: 204 });
       response.cookies.delete(options.cookieName);
       return response;
     },
   };
+}
+
+/** Para app/api/session/firebase/route.ts. À parte, porque o web-admin só aceita senhas do backend. */
+export function firebaseSessionHandler(options: SessionOptions) {
+  return createSession(options, "firebase");
 }
 
 /** Para app/api/backend/[...path]/route.ts. */

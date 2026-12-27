@@ -1,7 +1,10 @@
 package com.negocil.ango.dev;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.BDDMockito.given;
 
+import com.negocil.ango.dev.auth.FirebaseTokenVerifier;
+import com.negocil.ango.dev.auth.FirebaseTokenVerifier.FirebaseAccount;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -13,6 +16,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import org.springframework.test.web.servlet.assertj.MvcTestResult;
 import tools.jackson.databind.JsonNode;
@@ -30,6 +34,10 @@ abstract class IntegrationTest {
 
 	@Autowired
 	private JsonMapper jsonMapper;
+
+	/** O Firebase não é chamado nos testes. A confirmação do token está no FirebaseTokenVerifierTests. */
+	@MockitoBean
+	private FirebaseTokenVerifier firebaseTokens;
 
 	JsonNode call(HttpMethod method, String path, String token, Object body, int expectedStatus) {
 		return call(method, path, (token != null) ? Map.of("Authorization", "Bearer " + token) : Map.of(), body,
@@ -58,10 +66,14 @@ abstract class IntegrationTest {
 
 	String newClientToken() {
 		String username = "cliente-" + UUID.randomUUID().toString().substring(0, 8);
-		return call(HttpMethod.POST, "/api/auth/register", (String) null, Map.of("name", "Cliente", "username",
-				username, "email", username + "@example.com", "password", "senha-comprida"), 201)
-			.get("token")
-			.asString();
+		return signIn(new FirebaseAccount(username, username + "@example.com", "Cliente"), 200).get("token").asString();
+	}
+
+	/** Entra como se o Firebase tivesse confirmado esta conta. */
+	JsonNode signIn(FirebaseAccount account, int expectedStatus) {
+		given(firebaseTokens.verify(account.id())).willReturn(account);
+		return call(HttpMethod.POST, "/api/auth/firebase", (String) null, Map.of("idToken", account.id()),
+				expectedStatus);
 	}
 
 	JsonNode catalogService(String token, String name) {
