@@ -9,7 +9,7 @@ export function AuthPage({ title, children }: { title: string; children: ReactNo
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-6 px-4 py-12">
       <div>
-        <p className="text-sm font-medium text-accent">Nego Ango</p>
+        <p className="text-sm font-medium text-link">Nego Ango</p>
         <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
       </div>
       {children}

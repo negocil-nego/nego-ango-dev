@@ -7,14 +7,14 @@ Contas de utilizador e início de sessão. Há duas portas de entrada, e as duas
 | `POST /api/auth/firebase` | Clientes, com o Google ou com email e senha. Na primeira vez, cria a conta |
 | `POST /api/auth/login` | Administradores e contas criadas antes do Firebase, cuja senha está no backend |
 
-Nos pedidos seguintes, o Spring Security confirma a assinatura do token e o `CurrentUserConverter` lê o utilizador na base de dados. Custa uma leitura por pedido, mas permite que desactivar uma conta tenha efeito imediato.
+O `AuthService` recebe as duas entradas e o `SessionTokens` cria o token. Nos pedidos seguintes, o Spring Security confirma a assinatura do token e o `CurrentUserConverter` lê o utilizador na base de dados. Custa uma leitura por pedido, mas permite que desactivar uma conta tenha efeito imediato.
 
 ## Entrar com o Firebase
 
 1. O browser cria a conta ou entra no Firebase e recebe um token, o `idToken`. A senha nunca passa pelo backend.
 2. O `AuthController` recebe o token.
 3. O `FirebaseTokenVerifier` confirma a assinatura com as chaves públicas da Google. Confirma também que o token é do projecto `FIREBASE_PROJECT_ID`, que não expirou e que **o email está confirmado**.
-4. O `AuthService` procura a conta pela coluna `firebase_uid`. Se não existir, procura pelo email. Se também não existir, cria-a com um nome de utilizador tirado do email.
+4. O `FirebaseAccounts` procura a conta pela coluna `firebase_uid`. Se não existir, procura pelo email. Se também não existir, cria-a com um nome de utilizador tirado do email.
 
 A chave privada da conta de serviço (`...firebase-adminsdk....json`) **não é precisa**, porque confirmar uma assinatura só exige a chave pública. Não a ponha no git, na Vercel nem no Render.
 

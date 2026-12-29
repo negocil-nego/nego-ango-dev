@@ -1,7 +1,7 @@
 package com.negocil.ango.dev.catalog;
 
+import com.negocil.ango.dev.auth.OwnedEntity;
 import com.negocil.ango.dev.auth.User;
-import com.negocil.ango.dev.common.BaseEntity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -11,7 +11,6 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -22,16 +21,11 @@ import java.util.UUID;
  */
 @Entity
 @Table(name = "services")
-public class CatalogService extends BaseEntity {
+public class CatalogService extends OwnedEntity {
 
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "group_id")
 	private ServiceGroup group;
-
-	/** Vazio quando o serviço pertence à plataforma. */
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "owner_id")
-	private User owner;
 
 	@OneToMany(mappedBy = "service", cascade = CascadeType.ALL, orphanRemoval = true)
 	@OrderBy("number")
@@ -43,15 +37,12 @@ public class CatalogService extends BaseEntity {
 
 	private boolean suspended;
 
-	private Instant createdAt = Instant.now();
-
 	protected CatalogService() {
 	}
 
 	public CatalogService(UUID uuid, ServiceGroup group, User owner) {
-		super(uuid);
+		super(uuid, owner);
 		this.group = group;
-		this.owner = owner;
 	}
 
 	/** Altera a versão em curso, ou abre uma nova se a última já foi aprovada. */
@@ -85,16 +76,8 @@ public class CatalogService extends BaseEntity {
 		return approvedVersion != null && !suspended;
 	}
 
-	public boolean isOwnedBy(User user) {
-		return owner != null && owner.getId().equals(user.getId());
-	}
-
 	public ServiceGroup getGroup() {
 		return group;
-	}
-
-	public User getOwner() {
-		return owner;
 	}
 
 	public ServiceVersion getApprovedVersion() {

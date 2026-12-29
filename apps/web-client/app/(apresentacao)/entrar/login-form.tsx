@@ -44,7 +44,7 @@ export function LoginForm() {
       } else {
         // As contas criadas antes do Firebase têm a senha no backend.
         await signIn(email, password);
-        window.location.replace("/projectos");
+        window.location.replace("/painel");
       }
     } catch (reason) {
       setError(authErrorMessage(reason));

@@ -1,0 +1,255 @@
+{
+    "services": [
+        {
+            "id": 12,
+            "uuid": "01a2c155-4c56-7bdd-b7b3-eeb23e7a9492",
+            "name": "ZAP",
+            "logo": "https://nalogoo.com/api/logo/184/Principal.png",
+            "is_active": true,
+            "value": "ZAP",
+            "groupId": 1,
+            "formIds": []
+        }
+    ],
+    "forms": [
+        {
+            "id": "auto",
+            "uuid": "01a2c104-e80c-7949-a579-e88ec10e2800",
+            "name": "ZAP"
+        }
+    ],
+    "forms-input": [
+        {
+            "id": 14,
+            "uuid": "01a2c155-4c57-730c-b936-3400449d7bee",
+            "formId": 12,
+            "name": "Serviços",
+            "key": "service",
+            "order": 1,
+            "type": "select",
+            "required": true,
+            "options": [
+                {
+                    "id": "auto",
+                    "uuid": "01a2c155-4c58-7a30-91ef-1d6f25add539",
+                    "name": "ZAP FIBRA",
+                    "value": "ZAP_FIBRA"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c155-4c59-7190-94a8-12aeeeb9d24a",
+                    "name": "ZAP EMPRESAS",
+                    "value": "ZAP_EMPRESAS"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c155-4c5a-7d65-82a0-5bd9c8d580bf",
+                    "name": "ZAP LINK",
+                    "value": "ZAP_LINK"
+                }
+            ]
+        },
+        {
+            "id": 15,
+            "uuid": "01a2c155-4c5b-7f6c-a134-083fb3df427c",
+            "formId": 12,
+            "name": "Operação",
+            "key": "operation",
+            "order": 2,
+            "type": "switch",
+            "required": true,
+            "dependenceFormId": "01a2c155-4c57-730c-b936-3400449d7bee",
+            "switch": [
+                {
+                    "optionId": "01a2c155-4c58-7a30-91ef-1d6f25add539",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c155-4c5c-7215-98cf-3ad133b969c4",
+                            "name": "FIBRA 10Mb",
+                            "value": "FIBRA_10MB"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c155-4c5d-76b2-bc0f-759bf9c19612",
+                            "name": "FIBRA 25Mb",
+                            "value": "FIBRA_25MB"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c155-4c5e-7e88-9bae-ee598e4e56ca",
+                            "name": "FIBRA 50Mb",
+                            "value": "FIBRA_50MB"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c155-4c5f-7c7d-b011-9bbf2a60ba02",
+                            "name": "FIBRA 150Mb",
+                            "value": "FIBRA_150MB"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c155-4c60-7f30-94a5-5410dc54a38a",
+                            "name": "FIBRA 300Mb",
+                            "value": "FIBRA_300MB"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c155-4c61-7cb2-a994-065a2fe436b0",
+                            "name": "BOX EXTRA",
+                            "value": "BOX_EXTRA"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c155-4c62-7136-b29e-079fa0a59ed2",
+                            "name": "MESH E IP FIXO",
+                            "value": "MESH_E_IP_FIXO"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c155-4c63-783d-b136-253efc05118d",
+                            "name": "VIDEOCLUBE",
+                            "value": "VIDEOCLUBE"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c155-4c59-7190-94a8-12aeeeb9d24a",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c162-fc2d-7a11-9b92-82fd53c8c5c5",
+                            "name": "FIBRA ON 12Mb",
+                            "value": "FIBRA_ON_12MB"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c162-fc2e-7c06-acb7-860aa12f4c85",
+                            "name": "FIBRA ON 30Mb",
+                            "value": "FIBRA_ON_30MB"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c162-fc2f-75cc-b62e-8b1fcf191ddb",
+                            "name": "FIBRA ON 55Mb",
+                            "value": "FIBRA_ON_55MB"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c162-fc30-72c8-80b8-d96b147f086d",
+                            "name": "FIBRA ON 150Mb",
+                            "value": "FIBRA_ON_150MB"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c162-fc31-7ebc-a3af-76fd2229c737",
+                            "name": "FIBRA ON 300Mb",
+                            "value": "FIBRA_ON_300MB"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c162-fc32-77af-b533-0a21cfc5095b",
+                            "name": "TV ON MINI",
+                            "value": "TV_ON_MINI"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c162-fc33-704f-b563-22a0c9ca2763",
+                            "name": "TV ON MAIS",
+                            "value": "TV_ON_MAIS"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c162-fc34-74aa-96b8-cf5c1cc3c9a0",
+                            "name": "TV ON MAX",
+                            "value": "TV_ON_MAX"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c162-fc35-7d2d-8cc3-421cbb8da253",
+                            "name": "TV ON PREMIUM",
+                            "value": "TV_ON_PREMIUM"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c162-fc36-7d08-899e-212bc64ddff4",
+                            "name": "BOX EXTRA ON",
+                            "value": "BOX_EXTRA_ON"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c162-fc37-70c4-b127-1d930efcacb5",
+                            "name": "VIDEOCLUBE",
+                            "value": "VIDEOCLUBE"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c162-fc38-7add-841f-998f071b5c1e",
+                            "name": "MESH WIFI",
+                            "value": "MESH_WIFI"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c162-fc39-7964-8f4f-60af24eec2ce",
+                            "name": "IP FIXO",
+                            "value": "IP_FIXO"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c155-4c5a-7d65-82a0-5bd9c8d580bf",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c165-ec67-7c1c-9d16-3a1774ab4100",
+                            "name": "ZAP LINK 6Mb",
+                            "value": "ZAP_LINK_6MB"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c165-ec68-7a03-acd3-81a3524e1ea0",
+                            "name": "ZAP LINK 12Mb",
+                            "value": "ZAP_LINK_12MB"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c165-ec69-701e-93b8-b1471a65b404",
+                            "name": "ZAP LINK 25Mb",
+                            "value": "ZAP_LINK_25MB"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c165-ec6a-7b57-b8a4-32bbcbc11bde",
+                            "name": "ZAP LINK 35Mb",
+                            "value": "ZAP_LINK_35MB"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c165-ec6b-70af-9b47-a40f0c070e21",
+                            "name": "ZAP LINK 50Mb",
+                            "value": "ZAP_LINK_50MB"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c165-ec6c-7cbe-a98d-ee9af8dfe9d8",
+                            "name": "ZAP LINK BOOST",
+                            "value": "ZAP_LINK_BOOST"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 16,
+            "uuid": "01a2c155-4c73-70c5-8130-979b97fd2cc2",
+            "formId": 12,
+            "name": "Referência",
+            "key": "reference",
+            "order": 3,
+            "value": "",
+            "type": "text",
+            "required": true,
+            "dependenceFormId": "01a2c155-4c5b-7f6c-a134-083fb3df427c"
+        }
+    ]
+}

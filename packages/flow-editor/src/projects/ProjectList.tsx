@@ -1,24 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
-import type { FormEvent } from "react";
-import type { Project, ProjectSummary } from "@nego-ango/web-core";
+import type { ProjectSummary } from "@nego-ango/web-core";
 import {
   Badge,
   Button,
-  Dialog,
-  EmptyState,
   Loading,
   Notice,
   PageHeader,
-  TextField,
-  api,
   errorMessage,
   formatDate,
   useApi,
 } from "@nego-ango/web-core";
+import { Empty } from "./Empty";
+import { NewProjectDialog } from "./NewProjectDialog";
 
 export function ProjectList({ basePath }: { basePath: string }) {
   const { data: projects, error } = useApi<ProjectSummary[]>("/client/projects");
@@ -30,18 +26,17 @@ export function ProjectList({ basePath }: { basePath: string }) {
         title="Projectos"
         description="Cada projecto tem um fluxo de serviços e as credenciais para o mostrar na sua aplicação."
         actions={
-          <Button variant="primary" onClick={() => setCreating(true)}>
-            Novo projecto
-          </Button>
+          projects &&
+          projects.length > 0 && (
+            <Button variant="primary" onClick={() => setCreating(true)}>
+              Novo projecto
+            </Button>
+          )
         }
       />
       {error && <Notice>{errorMessage(error)}</Notice>}
       {!projects && !error && <Loading />}
-      {projects?.length === 0 && (
-        <EmptyState title="Ainda não tem projectos">
-          Crie o primeiro para desenhar um fluxo de serviços.
-        </EmptyState>
-      )}
+      {projects?.length === 0 && <Empty onCreate={() => setCreating(true)} />}
       <ul className="grid gap-3 sm:grid-cols-2">
         {projects?.map((project) => (
           <li key={project.id}>
@@ -69,45 +64,5 @@ export function ProjectList({ basePath }: { basePath: string }) {
       </ul>
       {creating && <NewProjectDialog basePath={basePath} onClose={() => setCreating(false)} />}
     </>
-  );
-}
-
-function NewProjectDialog({ basePath, onClose }: { basePath: string; onClose: () => void }) {
-  const router = useRouter();
-  const [error, setError] = useState<string>();
-  const [saving, setSaving] = useState(false);
-
-  async function create(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    setSaving(true);
-    try {
-      const project = await api<Project>("/client/projects", "POST", {
-        name: data.get("name"),
-        description: data.get("description") || null,
-      });
-      // O Next.js guarda esta página ao navegar, por isso a janela tem de ser fechada.
-      onClose();
-      router.push(`${basePath}/${project.id}`);
-    } catch (reason) {
-      setError(errorMessage(reason));
-      setSaving(false);
-    }
-  }
-
-  return (
-    <Dialog title="Novo projecto" onClose={onClose}>
-      <form onSubmit={create} className="flex flex-col gap-4">
-        <TextField label="Nome" name="name" required maxLength={120} autoFocus />
-        <TextField label="Descrição" name="description" maxLength={500} hint="Opcional." />
-        {error && <Notice>{error}</Notice>}
-        <div className="flex justify-end gap-2">
-          <Button onClick={onClose}>Cancelar</Button>
-          <Button type="submit" variant="primary" disabled={saving}>
-            Criar projecto
-          </Button>
-        </div>
-      </form>
-    </Dialog>
   );
 }

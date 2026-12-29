@@ -34,7 +34,7 @@ A barra por baixo do cabeçalho alterna entre:
 ## Como o código está organizado
 
 - `app/(painel)/admin-shell.tsx`: cabeçalho e troca de modo.
-- `app/(painel)/<página>/`: o `page.tsx` monta a página e o ficheiro ao lado contém a lista ou o formulário.
+- `app/(painel)/<página>/`: o `page.tsx` monta a página e os ficheiros ao lado contêm a lista, o formulário e as janelas. Cada ficheiro tem no máximo 100 linhas.
 - `app/(painel)/editor/`: páginas do modo editor. Só chamam o [`packages/flow-editor`](../../packages/flow-editor/README.md).
 - `lib/use-action.ts`: corre uma acção, mostra o erro e evita cliques repetidos.
 - `lib/session.ts`: exige o perfil `ADMIN`.

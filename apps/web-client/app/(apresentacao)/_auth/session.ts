@@ -2,11 +2,11 @@ import { errorMessage, signInWithFirebase } from "@nego-ango/web-core";
 import { FirebaseError } from "@firebase/app";
 import type { User } from "@/lib/firebase";
 
-/** Troca o token do Firebase pela sessão do backend e abre os projectos. */
+/** Troca o token do Firebase pela sessão do backend e abre o painel. */
 export async function openSession(user: User) {
   // `true` pede um token novo. O antigo ainda diria que o email não está confirmado.
   await signInWithFirebase(await user.getIdToken(true));
-  window.location.replace("/projectos");
+  window.location.replace("/painel");
 }
 
 const messages: Record<string, string> = {

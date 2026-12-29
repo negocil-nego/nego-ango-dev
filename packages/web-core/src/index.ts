@@ -4,6 +4,7 @@ export * from "./ui";
 export * from "./ui/Shell";
 export * from "./ui/LoginForm";
 export * from "./catalog/forms";
+export * from "./catalog/FieldList";
 export * from "./catalog/FormBuilder";
 export * from "./catalog/ServiceEditor";
 export * from "./catalog/ServiceBadges";

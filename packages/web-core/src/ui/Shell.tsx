@@ -17,11 +17,14 @@ export function Shell({
   product,
   nav,
   home = "/",
+  actions,
   children,
 }: {
   product: string;
   nav: NavItem[];
   home?: string;
+  /** Botões extra, antes do nome da pessoa. */
+  actions?: ReactNode;
   children: ReactNode;
 }) {
   const pathname = usePathname();
@@ -38,18 +41,20 @@ export function Shell({
           <Link href={home} className="font-semibold tracking-tight">
             Nego Ango <span className="font-normal text-muted">{product}</span>
           </Link>
-          <nav aria-label="Principal" className="flex flex-1 gap-1 overflow-x-auto">
+          <nav aria-label="Principal" className="order-last flex basis-full gap-1 overflow-x-auto sm:order-none sm:flex-1 sm:basis-0">
             {nav.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
                 aria-current={active === href ? "page" : undefined}
-                className="whitespace-nowrap rounded-md px-3 py-1.5 text-sm text-muted hover:text-ink aria-[current=page]:bg-accent-soft aria-[current=page]:font-medium aria-[current=page]:text-accent"
+                className="whitespace-nowrap rounded-md px-3 py-1.5 text-sm text-muted hover:text-ink aria-[current=page]:bg-accent-soft aria-[current=page]:font-medium aria-[current=page]:text-link"
               >
                 {label}
               </Link>
             ))}
           </nav>
+          <span className="flex-1 sm:hidden" />
+          {actions}
           <span className="hidden text-sm text-muted sm:inline">{user?.name}</span>
           <Button small variant="ghost" onClick={() => void signOut()}>
             Sair

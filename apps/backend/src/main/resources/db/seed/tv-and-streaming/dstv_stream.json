@@ -1,0 +1,95 @@
+{
+    "services": [
+        {
+            "id": 14,
+            "uuid": "01a2c17c-aecb-7678-bb93-5680412179d4",
+            "name": "DSTV STREAM",
+            "logo": "https://nalogoo.com/api/logo/261/Principal.svg",
+            "is_active": true,
+            "value": "DSTV_STREAM",
+            "groupId": 1,
+            "formIds": []
+        }
+    ],
+    "forms": [
+        {
+            "id": "auto",
+            "uuid": "01a2c17c-aecc-7e75-98cd-09c5217ef902",
+            "name": "DSTV STREAM"
+        }
+    ],
+    "forms-input": [
+        {
+            "id": 19,
+            "uuid": "01a2c17c-aecd-7019-a210-8e28268e7510",
+            "formId": 14,
+            "name": "Serviços",
+            "key": "service",
+            "order": 1,
+            "type": "select",
+            "required": true,
+            "options": [
+                {
+                    "id": "auto",
+                    "uuid": "01a2c17c-aece-7e78-8c39-e0b9d8d1e8cc",
+                    "name": "DSTV STREAM",
+                    "value": "DSTV_STREAM"
+                }
+            ]
+        },
+        {
+            "id": 20,
+            "uuid": "01a2c17c-aecf-7690-a3c9-8b390096dc55",
+            "formId": 10,
+            "name": "Operação",
+            "key": "operation",
+            "order": 2,
+            "type": "switch",
+            "required": true,
+            "dependenceFormId": "01a2c17c-aecd-7019-a210-8e28268e7510",
+            "switch": [
+                {
+                    "optionId": "01a2c17c-aece-7e78-8c39-e0b9d8d1e8cc",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c17d-6879-7f14-96aa-6b5ebe670f96",
+                            "name": "DStv INICIAL",
+                            "value": "DSTV_INICIAL"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c17d-687a-74f0-ae89-b1160086699e",
+                            "name": "DStv SELECT",
+                            "value": "DSTV_SELECT"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c17d-687b-7b7f-94c5-cb5ebb44a8fd",
+                            "name": "DStv DESPORTO",
+                            "value": "DSTV_DESPORTO"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c17d-687c-7b76-b403-97e19f60f5cb",
+                            "name": "DStv ULTRA",
+                            "value": "DSTV_ULTRA"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": 21,
+            "uuid": "01a2c17c-aed0-7933-8d8c-ff180e124026",
+            "formId": 10,
+            "name": "Referência",
+            "key": "reference",
+            "order": 3,
+            "value": "",
+            "type": "text",
+            "required": true,
+            "dependenceFormId": "01a2c17c-aecf-7690-a3c9-8b390096dc55"
+        }
+    ]
+}

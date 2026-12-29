@@ -1,5 +1,7 @@
 import { Loading, Shell } from "@nego-ango/web-core";
 import { Suspense } from "react";
+import { ThemeRoot } from "../_site/ThemeRoot";
+import { ThemeToggle } from "../_site/ThemeToggle";
 
 const nav = [
   { href: "/projectos", label: "Projectos" },
@@ -8,10 +10,12 @@ const nav = [
 
 export default function PanelLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<Loading />}>
-      <Shell product="Projectos" nav={nav} home="/projectos">
-        {children}
-      </Shell>
-    </Suspense>
+    <ThemeRoot className="site-panel min-h-dvh">
+      <Suspense fallback={<Loading />}>
+        <Shell product="Projectos" nav={nav} home="/painel" actions={<ThemeToggle />}>
+          {children}
+        </Shell>
+      </Suspense>
+    </ThemeRoot>
   );
 }

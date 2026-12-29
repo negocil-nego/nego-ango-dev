@@ -1,6 +1,6 @@
 import { buttonClass } from "@nego-ango/web-core/button-class";
 import Link from "next/link";
-import { FlowDemo } from "./FlowDemo";
+import { FlowDemo } from "./flow-demo/FlowDemo";
 
 export function Hero() {
   return (

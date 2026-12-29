@@ -19,7 +19,7 @@ DRAFT ──enviar──> IN_REVIEW ──aprovar──> APPROVED
   └──corrigir── REJECTED <──rejeitar
 ```
 
-As regras de cada passagem estão nos métodos de `ServiceVersion` (`submit`, `approve`, `reject`). O `CatalogManager` verifica quem pode fazer o quê. Os serviços da plataforma não têm dono e ficam logo aprovados.
+As regras de cada passagem estão no `ReviewedEntity`, de que o `ServiceVersion` herda (`submit`, `approve`, `reject`). O `CatalogManager` trata do que os clientes fazem com os seus serviços e o `PlatformCatalog` do que faz a administração. Cada grupo de rotas da administração tem o seu ficheiro: `AdminGroupController`, `AdminFormController` e `AdminServiceController`. Os serviços da plataforma não têm dono e ficam logo aprovados.
 
 ## Formulários
 

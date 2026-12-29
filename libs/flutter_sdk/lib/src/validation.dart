@@ -1,4 +1,4 @@
-import 'models.dart';
+import 'models/models.dart';
 
 final _number = RegExp(r'^-?\d+(\.\d+)?$');
 final _amount = RegExp(r'^\d+(\.\d{1,2})?$');

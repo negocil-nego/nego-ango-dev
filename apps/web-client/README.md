@@ -18,7 +18,9 @@ Os endereços do backend estão no `.env.example`. Só precisa de criar um `.env
 | Endereço | O que faz |
 | --- | --- |
 | `/criar-conta`, `/entrar` | Conta e início de sessão |
-| `/` | Lista de projectos |
+| `/` | Apresentação, para quem não tem sessão |
+| `/painel` | Primeira página depois de entrar. Abre o editor do último projecto usado ou, sem projectos, convida a criar o primeiro |
+| `/projectos` | Lista de projectos |
 | `/projectos/[id]` | Editor do fluxo, com pré-visualização, guardar e publicar |
 | `/projectos/[id]/credenciais` | Id do projecto, chave e senha para os SDKs |
 | `/projectos/[id]/submissoes` | Formulários recebidos e estado do webhook |
@@ -35,8 +37,9 @@ As páginas em `app/` são curtas. Quase tudo vem de dois pacotes partilhados co
 O que é só desta aplicação:
 
 - `app/(painel)/`: páginas com a barra de topo. Os parênteses fazem com que o nome não apareça no endereço.
+- `app/_site/`: cores, letra e botão do modo escuro, iguais no site e no painel. Tem um [README](app/_site/README.md).
 - `app/(painel)/servicos/`: serviços próprios do cliente.
-- `app/criar-conta/`: formulário de registo.
+- `app/(apresentacao)/`: página inicial, entrada e registo.
 - `lib/session.ts`: nome do cookie e rotas do backend que esta aplicação pode chamar.
 - `proxy.ts`: envia para `/entrar` quem não tem sessão.
 - `app/api/session` e `app/api/backend`: a ponte para o backend.

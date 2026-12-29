@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
+import { useEffect } from "react";
+import { rememberProject } from "./last-project";
 
 const tabs = [
   { path: "", label: "Fluxo" },
@@ -16,7 +18,10 @@ export function useProjectId(): string {
 
 export function ProjectNav({ basePath }: { basePath: string }) {
   const pathname = usePathname();
-  const base = `${basePath}/${useProjectId()}`;
+  const id = useProjectId();
+  const base = `${basePath}/${id}`;
+  useEffect(() => rememberProject(id), [id]);
+
   return (
     <nav aria-label="Projecto" className="flex gap-1 overflow-x-auto border-b border-line bg-surface px-3">
       {tabs.map(({ path, label }) => (

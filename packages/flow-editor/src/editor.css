@@ -1,0 +1,17 @@
+/* O React Flow tem cores próprias. Aqui passam a ser as da aplicação, nos dois modos. */
+.react-flow {
+  /* Segue o modo da aplicação. Por si, o React Flow segue o do sistema operativo. */
+  color-scheme: inherit;
+  --xy-background-color: var(--paper);
+  --xy-edge-stroke: var(--signal);
+  --xy-edge-stroke-selected: var(--link);
+  --xy-connectionline-stroke: var(--signal);
+  --xy-handle-border-color: var(--surface);
+  --xy-background-pattern-color: var(--muted);
+  --xy-attribution-background-color: transparent;
+  --xy-controls-button-background-color: var(--surface);
+  --xy-controls-button-background-color-hover: var(--accent-soft);
+  --xy-controls-button-color: var(--ink);
+  --xy-controls-button-color-hover: var(--ink);
+  --xy-controls-button-border-color: var(--line);
+}

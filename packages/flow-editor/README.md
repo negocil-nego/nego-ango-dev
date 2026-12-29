@@ -15,14 +15,23 @@ O rascunho leva um número de revisão. Se o mesmo projecto for alterado noutra 
 
 ## Como o código está organizado
 
+Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa.
+
 | Ficheiro | Papel |
 | --- | --- |
 | `src/graph.ts` | Converte entre o que o backend guarda e o que o React Flow desenha |
-| `src/FlowEditor.tsx` | Estado do editor, guardar, publicar e pré-visualizar |
-| `src/palette.tsx` | Coluna da esquerda e arrastar |
+| `src/FlowEditor.tsx` | Lê o projecto e o catálogo e abre o editor |
+| `src/editor/Editor.tsx` | Junta a barra, a paleta, o quadro e o inspector |
+| `src/editor/useGraph.ts`, `useBoard.ts` e `useDraft.ts` | O desenho, os gestos no quadro, e guardar e publicar |
+| `src/palette/` | Coluna da esquerda e arrastar |
 | `src/nodes.tsx` | Aspecto do início e dos grupos no quadro |
-| `src/inspector.tsx` | Coluna da direita |
+| `src/inspector/` | Coluna da direita |
+| `src/editor.css` | Põe as cores da aplicação no quadro do React Flow |
 | `src/projects/` | Lista de projectos, credenciais, submissões e definições |
+| `src/projects/ProjectHome.tsx` | Primeira página depois de entrar: escolhe o projecto a abrir |
+| `src/projects/Empty.tsx` | O que aparece a quem ainda não tem projectos |
+| `src/projects/NewProjectDialog.tsx` | Janela que cria um projecto e abre o editor |
+| `src/projects/last-project.ts` | Lembra, neste browser, o último projecto aberto |
 
 A pré-visualização usa o `FlowView` do [SDK React](../../libs/react_sdk/README.md), por isso mostra as telas verdadeiras desse SDK.
 

@@ -20,7 +20,7 @@ Quem já tem sessão e abre um destes endereços vai para `/projectos`. Essa reg
 1. `layout.tsx`: junta as secções da página.
 2. `entrar/`, `criar-conta/` e `recuperar-senha/`: em cada pasta, a página e o formulário dessa janela.
 3. `_auth/AuthDialog.tsx`: a janela em duas colunas. Trata de abrir, fechar e trocar.
-4. `_landing/FlowDemo.tsx`: o editor em miniatura. O estado são os grupos ligados, o serviço escolhido e se o pedido foi enviado. O telemóvel é desenhado a partir desse estado.
+4. `_landing/flow-demo/`: o editor em miniatura. Comece no `FlowDemo.tsx`; o `Board.tsx` é o quadro e o `Phone.tsx` o telemóvel. O estado são os grupos ligados, o serviço escolhido e se o pedido foi enviado. O telemóvel é desenhado a partir desse estado.
 5. [`../_site`](../_site/README.md): a barra de topo, as cores e o modo escuro, partilhados com a documentação.
 
 O `_` em `_auth` e `_landing` diz ao Next.js que as pastas não são páginas.
@@ -88,7 +88,7 @@ São usados os pacotes `@firebase/app` e `@firebase/auth`, que são os que o pac
 
 ## Mudar
 
-- **Cores:** estão no [`_site/site.css`](../_site/README.md). As do desenho da janela estão no `AuthArt.tsx`.
+- **Cores:** estão no [`_site/styles/colors.css`](../_site/README.md). As do desenho da janela estão no `AuthArt.tsx`.
 - **Textos:** estão em cada secção.
 - **Nomes e logótipos:** as empresas são inventadas. Não use o nome nem o logótipo de uma empresa real antes de haver uma integração e autorização dela.
 - **Serviços:** são uma cópia do `nego-seed.json`. A página não chama o backend, para abrir mesmo que ele esteja em baixo. Se o catálogo mudar, actualize o `catalog-data.ts`.

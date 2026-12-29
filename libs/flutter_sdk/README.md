@@ -77,15 +77,16 @@ Uma submissão indica que a plataforma recebeu o formulário, não que o pagamen
 
 ## Como o código está organizado
 
-Leia por esta ordem, em `lib/src/`:
+Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. Leia por esta ordem, em `lib/src/`:
 
-1. `models.dart`: a forma dos dados que vêm do backend.
-2. `client.dart`: os dois pedidos HTTP e a tradução dos erros.
+1. `models/`: a forma dos dados que vêm do backend.
+2. `client/`: os dois pedidos HTTP e a tradução dos erros.
 3. `validation.dart`: as regras dos campos.
-4. `flow_view.dart`: carrega o projecto, mostra os serviços e decide que tela aparece.
-5. `form_view.dart`: o formulário e o envio.
-6. `show_flow.dart`: o bottom sheet e o gesto de arrastar para fechar.
-7. `theme.dart` e `widgets.dart`: o `ThemeData` claro e o escuro, e os cartões, cabeçalho e mensagens que o usam.
+4. `theme/`: o `ThemeData` claro e o escuro, com as cores, os botões e os campos em ficheiros separados.
+5. `widgets/`: as peças visuais, como os cartões, o cabeçalho e as mensagens.
+6. `form/`: o formulário. O `form_screen_state.dart` guarda o que está preenchido e faz o envio.
+7. `screens/`: os serviços por grupo, e o `flow_content.dart`, que decide que tela aparece.
+8. `flow/`: o `flow_state.dart` carrega o projecto e o `show_flow.dart` abre o bottom sheet.
 
 O contrato com o backend está no [README do SDK React](https://github.com/negocil-nego/nego-ango-dev/blob/main/libs/react_sdk/README.md#contrato-com-o-backend).
 

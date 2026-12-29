@@ -1,6 +1,6 @@
 "use client";
 
-import useSWR from "swr";
+import useSWR, { mutate } from "swr";
 
 export class ApiError extends Error {
   readonly status: number;
@@ -64,6 +64,11 @@ export function useApi<T>(path: string | null) {
     revalidateOnFocus: false,
     shouldRetryOnError: false,
   });
+}
+
+/** Esquece o que foi lido, para a próxima página não mostrar dados antigos. */
+export function forget(path: string) {
+  return mutate(path, undefined, { revalidate: true });
 }
 
 export function signIn(email: string, password: string) {

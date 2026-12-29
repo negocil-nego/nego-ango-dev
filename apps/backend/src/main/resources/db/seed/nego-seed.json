@@ -1,7 +1,7 @@
 {
     "users": [
         {
-            "id": 1,
+            "id": "auto",
             "uuid": "770ee288-e519-4c88-adb0-4bd9e9ca613d",
             "name": "Nego Ango Dev",
             "username": "nego.ango.dev",
@@ -12,34 +12,34 @@
     ],
     "serviceGroups": [
         {
-            "id": 1,
+            "id": "auto",
             "uuid": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
             "name": "Transporte aéreo"
         },
         {
-            "id": 2,
+            "id": "auto",
             "uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
             "name": "Pagamento electrónico"
         },
         {
-            "id": 3,
+            "id": "auto",
             "uuid": "3b241101-e2bb-4255-8caf-4136c566a962",
             "name": "Serviços públicos"
         },
         {
-            "id": 4,
+            "id": "auto",
             "uuid": "8f14e45f-ceea-467a-8a36-11c48b2f9e01",
             "name": "Telecomunicações"
         },
         {
-            "id": 5,
+            "id": "auto",
             "uuid": "c9bf9e57-1685-4c89-bafb-ff5af830be8a",
             "name": "TV e Streaming"
         }
     ],
     "services": [
         {
-            "id": 1,
+            "id": "auto",
             "uuid": "62338d6e-9198-40e1-a07d-ed2a6dcd05bb",
             "name": "Negofly",
             "logo": "/logos/negofly.png",
@@ -50,7 +50,7 @@
             ]
         },
         {
-            "id": 2,
+            "id": "auto",
             "uuid": "c1c984b0-183a-4560-977e-652145c46164",
             "name": "Cilair",
             "logo": "/logos/cilair.png",
@@ -61,7 +61,7 @@
             ]
         },
         {
-            "id": 3,
+            "id": "auto",
             "uuid": "aef2b7a9-77cd-446a-b2c1-a5ec1bfad87b",
             "name": "Voango",
             "logo": "/logos/voango.png",
@@ -72,7 +72,7 @@
             ]
         },
         {
-            "id": 4,
+            "id": "auto",
             "uuid": "28bf0ce0-7c44-4a4c-a1c0-307a090ae1a6",
             "name": "Negomoney",
             "logo": "/logos/negomoney.png",
@@ -83,7 +83,7 @@
             ]
         },
         {
-            "id": 5,
+            "id": "auto",
             "uuid": "64fcce9e-efe9-48a8-8dd4-b2f0987945f1",
             "name": "Cilmoney",
             "logo": "/logos/cilmoney.png",
@@ -94,7 +94,7 @@
             ]
         },
         {
-            "id": 6,
+            "id": "auto",
             "uuid": "8d3bef19-3773-4d9b-8852-0221f41edcc2",
             "name": "Ande",
             "logo": "/logos/ande.png",
@@ -106,7 +106,7 @@
             ]
         },
         {
-            "id": 7,
+            "id": "auto",
             "uuid": "522a5136-ffeb-4b16-ada4-58061fa13c82",
             "name": "Epril",
             "logo": "/logos/epril.png",
@@ -118,7 +118,7 @@
             ]
         },
         {
-            "id": 8,
+            "id": "auto",
             "uuid": "4647b051-5e85-49b6-a234-ef6ff2d71132",
             "name": "Negocel",
             "logo": "/logos/negocel.png",
@@ -129,7 +129,7 @@
             ]
         },
         {
-            "id": 9,
+            "id": "auto",
             "uuid": "7c24ef92-f6c4-4a55-a988-75e0cf18b50d",
             "name": "Cilnet",
             "logo": "/logos/cilnet.png",
@@ -140,7 +140,7 @@
             ]
         },
         {
-            "id": 10,
+            "id": "auto",
             "uuid": "82af510e-738b-4fa8-a93f-04cff43ed268",
             "name": "Telango",
             "logo": "/logos/telango.png",
@@ -151,7 +151,7 @@
             ]
         },
         {
-            "id": 11,
+            "id": "auto",
             "uuid": "236760a1-f939-43fc-a2a0-07b5e731f2c8",
             "name": "NegoTV",
             "logo": "/logos/negotv.png",
@@ -162,7 +162,7 @@
             ]
         },
         {
-            "id": 12,
+            "id": "auto",
             "uuid": "24217936-9bf5-46c6-bed0-644d33cc73d6",
             "name": "Cilcabo",
             "logo": "/logos/cilcabo.png",
@@ -173,7 +173,7 @@
             ]
         },
         {
-            "id": 13,
+            "id": "auto",
             "uuid": "b1e75b82-1980-4acc-8cc1-a3f2b03e711d",
             "name": "Angoplay",
             "logo": "/logos/angoplay.png",
@@ -186,24 +186,24 @@
     ],
     "forms": [
         {
-            "id": 1,
+            "id": "auto",
             "uuid": "668b0549-362a-446c-a5e3-8c050cac220e",
             "name": "Pagamento por referência"
         },
         {
-            "id": 2,
+            "id": "auto",
             "uuid": "bc02cb60-6432-4b3c-9834-bb3cad45cfa6",
             "name": "Pagamento por RUPE"
         },
         {
-            "id": 3,
+            "id": "auto",
             "uuid": "99ae40a0-299d-49f1-b9eb-7ac18c3f86a6",
             "name": "Transferência bancária"
         }
     ],
     "forms-input": [
         {
-            "id": 1,
+            "id": "auto",
             "uuid": "9a8bde25-f87a-47c8-8b9e-dc1c87cf8ccb",
             "formId": 1,
             "name": "Entidade",
@@ -215,7 +215,7 @@
             "helpText": null
         },
         {
-            "id": 2,
+            "id": "auto",
             "uuid": "85a9822e-8674-401b-b61f-d5a42b08c93a",
             "formId": 1,
             "name": "Referência",
@@ -227,7 +227,7 @@
             "helpText": null
         },
         {
-            "id": 3,
+            "id": "auto",
             "uuid": "f8b0046b-6f8f-4511-9487-59104bc3a2d6",
             "formId": 2,
             "name": "Referência",
@@ -239,7 +239,7 @@
             "helpText": null
         },
         {
-            "id": 4,
+            "id": "auto",
             "uuid": "44b70875-9c48-4b2d-8684-9a83cb343912",
             "formId": 2,
             "name": "Valor",
@@ -251,7 +251,7 @@
             "helpText": null
         },
         {
-            "id": 5,
+            "id": "auto",
             "uuid": "f706015d-0892-41fb-a01f-3e0da0815e3f",
             "formId": 3,
             "name": "IBAN",
@@ -263,7 +263,7 @@
             "helpText": "IBAN da conta de destino"
         },
         {
-            "id": 6,
+            "id": "auto",
             "uuid": "d1a724fe-65a3-497b-9b7b-36e85f07c99d",
             "formId": 3,
             "name": "Beneficiário",
@@ -275,7 +275,7 @@
             "helpText": null
         },
         {
-            "id": 7,
+            "id": "auto",
             "uuid": "f7a68729-fc85-4278-b6e5-cc1d8b496ce8",
             "formId": 3,
             "name": "Valor",

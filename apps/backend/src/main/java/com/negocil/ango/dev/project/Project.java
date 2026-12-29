@@ -1,13 +1,10 @@
 package com.negocil.ango.dev.project;
 
+import com.negocil.ango.dev.auth.OwnedEntity;
 import com.negocil.ango.dev.auth.User;
 import com.negocil.ango.dev.common.ApiException;
-import com.negocil.ango.dev.common.BaseEntity;
 import com.negocil.ango.dev.common.Tokens;
 import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.time.Instant;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -15,11 +12,7 @@ import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "projects")
-public class Project extends BaseEntity {
-
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "owner_id")
-	private User owner;
+public class Project extends OwnedEntity {
 
 	private String name;
 
@@ -34,15 +27,13 @@ public class Project extends BaseEntity {
 
 	private int draftRevision;
 
-	private Instant createdAt = Instant.now();
-
 	private Instant deletedAt;
 
 	protected Project() {
 	}
 
 	public Project(User owner, String name, String description) {
-		this.owner = owner;
+		super(owner);
 		this.name = name;
 		this.description = description;
 	}
@@ -97,10 +88,6 @@ public class Project extends BaseEntity {
 
 	public int getDraftRevision() {
 		return draftRevision;
-	}
-
-	public Instant getCreatedAt() {
-		return createdAt;
 	}
 
 }

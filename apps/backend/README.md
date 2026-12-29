@@ -22,7 +22,7 @@ No primeiro arranque, as tabelas são criadas e o `nego-seed.json` é carregado.
 ./mvnw test
 ```
 
-Os testes criam um PostgreSQL e um Kafka próprios em Docker, por isso não tocam nos seus dados. Leia primeiro o `SdkFlowTests`: mostra o percurso completo, desde publicar um fluxo até o webhook chegar assinado.
+Os testes criam um PostgreSQL e um Kafka próprios em Docker, por isso não tocam nos seus dados. Leia primeiro o `WebhookTests`: mostra o percurso completo, desde publicar um fluxo até o webhook chegar assinado. Os passos que se repetem estão no `IntegrationTest` e no `SubmissionTest`.
 
 ## Como o código está organizado
 

@@ -101,14 +101,18 @@ Cada campo tem `id`, `name`, `key`, `type` (`text`, `number`, `amount` ou `selec
 
 ## Como o código está organizado
 
-Leia por esta ordem:
+Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. Leia por esta ordem, em `src/`:
 
-1. `src/types.ts`: a forma dos dados que vêm do backend.
-2. `src/client.ts`: os dois pedidos HTTP e a tradução dos erros. Não usa React.
-3. `src/validation.ts`: as regras dos campos.
-4. `src/theme.ts` e `src/styles.ts`: o tema, a escolha entre claro e escuro, e os estilos feitos a partir dele.
-5. `src/FlowView.tsx`: as telas. Escolher o serviço, preencher e confirmar.
-6. `src/NegoAngoFlow.tsx`: junta tudo. Carrega o projecto e entrega-o às telas.
+1. `types.ts`: a forma dos dados que vêm do backend.
+2. `client/`: os dois pedidos HTTP e a tradução dos erros. Não usa React.
+3. `validation.ts`: as regras dos campos.
+4. `theme/`: as cores, o `createTheme` e a escolha entre claro e escuro.
+5. `styles/`: os estilos feitos a partir do tema, separados em moldura, botões e campos.
+6. `components/`: as peças que se repetem, como o cabeçalho, um campo e o logótipo.
+7. `hooks/`: o que tem estado. `useProject` carrega o projecto e `useFormSubmission` trata do envio.
+8. `screens/`: as telas. Escolher o serviço, preencher e confirmar. O `Screens.tsx` decide qual aparece.
+9. `FlowView.tsx`: a moldura, o tema e o passo em que a pessoa está.
+10. `NegoAngoFlow.tsx`: junta tudo. Carrega o projecto e entrega-o às telas.
 
 O `FlowView` está separado para o editor do `web-client` mostrar uma pré-visualização igual ao resultado final.
 

@@ -94,14 +94,15 @@ Os temas do SDK são `lightTheme` e `darkTheme`.
 
 ## Como o código está organizado
 
-Leia por esta ordem, em `src/`:
+Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. Leia por esta ordem, em `src/`:
 
-1. `types.ts`, `client.ts` e `validation.ts`: dados, pedidos HTTP e regras dos campos. São iguais aos do [SDK React](../react_sdk/README.md); se mudar um, mude o outro.
-2. `NegoAngoSheet.tsx`: o bottom sheet, a animação e o gesto de arrastar.
-3. `Flow.tsx`: carrega o projecto e decide que tela aparece.
-4. `ServiceList.tsx`: os serviços por grupo.
-5. `FormScreen.tsx`: o formulário e o envio.
-6. `theme.ts` e `components.tsx`: o tema, a escolha entre claro e escuro, os cartões e as mensagens.
+1. `types.ts`, `client/` e `validation.ts`: dados, pedidos HTTP e regras dos campos. São iguais aos do [SDK React](../react_sdk/README.md); se mudar um, mude o outro.
+2. `theme/`: as cores e a escolha entre claro e escuro.
+3. `components/`: as peças visuais, como os cartões, um campo, as mensagens e o painel que sobe.
+4. `hooks/`: o que tem estado. `useProject` carrega o projecto, `useFormSubmission` trata do envio e `useSheetAnimation` da animação e do gesto de arrastar.
+5. `screens/`: os serviços por grupo, o formulário, e o `FlowContent.tsx`, que decide que tela aparece.
+6. `Flow.tsx`: guarda o passo em que a pessoa está.
+7. `NegoAngoSheet.tsx`: junta tudo no bottom sheet.
 
 ## Desenvolvimento
 
