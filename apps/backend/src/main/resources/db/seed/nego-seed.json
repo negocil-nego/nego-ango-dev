@@ -34,7 +34,7 @@
     ],
     "forms": [
         {
-            "id": "auto",
+            "id": 1,
             "uuid": "01a2c250-a907-7189-9c7a-9762f13d45cd",
             "name": "Pagamento Referência",
             "key": "REFERENCE_PAYMENT"
@@ -49,8 +49,7 @@
             "key": "entity",
             "order": 1,
             "type": "text",
-            "required": true,
-            "dependenceFormId": "01a2c250-a907-7189-9c7a-9762f13d45cd"
+            "required": true
         },
         {
             "id": "auto",
@@ -60,8 +59,7 @@
             "key": "reference",
             "order": 2,
             "type": "text",
-            "required": true,
-            "dependenceFormId": "01a2c250-a907-7189-9c7a-9762f13d45cd"
+            "required": true
         },
         {
             "id": "auto",
@@ -71,8 +69,7 @@
             "key": "value",
             "order": 3,
             "type": "number",
-            "required": true,
-            "dependenceFormId": "01a2c250-a907-7189-9c7a-9762f13d45cd"
+            "required": true
         }
     ]
 }
