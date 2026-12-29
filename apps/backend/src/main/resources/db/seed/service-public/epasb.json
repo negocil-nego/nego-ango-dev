@@ -7,7 +7,7 @@
             "logo": "https://firebasestorage.googleapis.com/v0/b/nego-ango-dev.firebasestorage.app/o/logotipo%2FEPASB-EP_logo.svg?alt=media&token=02b964d7-f2d0-42c8-bb29-6faca344773e",
             "is_active": true,
             "value": "EPASB_BENGUELA",
-            "groupId": 3,
+            "groupId": 2,
             "formIds": [
                 1
             ]

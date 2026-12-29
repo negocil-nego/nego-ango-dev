@@ -1,0 +1,264 @@
+{
+    "services": [
+        {
+            "id": "auto",
+            "uuid": "01a2c238-e9af-7003-b8dd-e2c92c819390",
+            "name": "Africell",
+            "logo": "https://nalogoo.com/api/logo/182/principal.svg",
+            "is_active": true,
+            "value": "AFRICELL",
+            "groupId": 3,
+            "formIds": [
+                1
+            ]
+        }
+    ],
+    "forms": [
+        {
+            "id": "auto",
+            "uuid": "01a2c238-e9b0-74e2-8c70-35baf7329bf5",
+            "name": "Africell"
+        }
+    ],
+    "forms-input": [
+        {
+            "id": "auto",
+            "uuid": "01a2c238-e9b1-7069-8b3e-a831af910517",
+            "formId": 1,
+            "name": "Serviços",
+            "key": "service",
+            "order": 1,
+            "type": "select",
+            "required": true,
+            "options": [
+                {
+                    "id": "auto",
+                    "uuid": "01a2c238-e9b2-7a21-8acd-0b84a30f7736",
+                    "name": "OFERTAS ESPECIAIS",
+                    "value": "OFERTAS_ESPECIAIS"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c238-e9b3-7eaf-9600-9227c0964d31",
+                    "name": "RECARGAS",
+                    "value": "RECARGAS"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c238-e9b4-7438-98ab-500cfee2f0fa",
+                    "name": "TUDO e TODOS",
+                    "value": "TUDO_E_TODOS"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c238-e9b5-7028-bb72-ee8e0e949849",
+                    "name": "AFRINET",
+                    "value": "AFRINET"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c238-e9b6-7409-99f6-c9c723a095cd",
+                    "name": "SOCIALIZA",
+                    "value": "SOCIALIZA"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c238-e9b7-7103-84ec-eb1447f3d040",
+                    "name": "FALA COM TODOS",
+                    "value": "FALA_COM_TODOS"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c238-e9b8-75a7-af0b-d9b26b011a99",
+                    "name": "AFRIMIX",
+                    "value": "AFRIMIX"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c238-e9b9-75ec-8d92-f2e0c806fb1e",
+                    "name": "KONEKTA",
+                    "value": "KONEKTA"
+                }
+            ]
+        },
+        {
+            "id": "auto",
+            "uuid": "01a2c238-e9ba-7b16-bcf1-aa90f56a45e0",
+            "formId": 1,
+            "name": "Operação",
+            "key": "operation",
+            "order": 2,
+            "type": "switch",
+            "required": true,
+            "dependenceFormId": "01a2c238-e9b1-7069-8b3e-a831af910517",
+            "switch": [
+                {
+                    "optionId": "01a2c238-e9b2-7a21-8acd-0b84a30f7736",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9bb-7eab-82c4-a9ac827a936c",
+                            "name": "OFERTAS ESPECIA",
+                            "value": "OFERTAS_ESPECIA"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c238-e9b3-7eaf-9600-9227c0964d31",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9bc-7907-8584-87292b89b6d0",
+                            "name": "RECARGAS",
+                            "value": "RECARGAS"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c238-e9b4-7438-98ab-500cfee2f0fa",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9bd-712f-8df4-2d7225c9a6ea",
+                            "name": "TUDO e TODOS 1D",
+                            "value": "TUDO_E_TODOS_1D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9be-7bdd-881b-34d8531c1a6e",
+                            "name": "TUDO e TODOS 3D",
+                            "value": "TUDO_E_TODOS_3D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9bf-76c0-afaa-faec113d58e8",
+                            "name": "TUDO e TODOS 7D",
+                            "value": "TUDO_E_TODOS_7D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9c0-7e40-951b-aadf0e43b57b",
+                            "name": "TUDO e TODOS 30",
+                            "value": "TUDO_E_TODOS_30"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9c1-78bb-858e-b20560c4ae1c",
+                            "name": "TUDO e TODOS 60",
+                            "value": "TUDO_E_TODOS_60"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c238-e9b5-7028-bb72-ee8e0e949849",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9c2-7c18-9149-6c6435cde49f",
+                            "name": "AFRINET 1D",
+                            "value": "AFRINET_1D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9c3-739f-9e16-e9a6daa6e5c8",
+                            "name": "AFRINET 3D",
+                            "value": "AFRINET_3D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9c4-7e0f-ae61-aa2fe178767b",
+                            "name": "AFRINET 7D",
+                            "value": "AFRINET_7D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9c5-7e8c-8266-b79c65febcec",
+                            "name": "AFRINET 30D",
+                            "value": "AFRINET_30D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9c6-7fdf-a0ed-0f5be0e3fdfb",
+                            "name": "AFRINET 60-365D",
+                            "value": "AFRINET_60_365D"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c238-e9b6-7409-99f6-c9c723a095cd",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9c7-7e96-a025-c8236d6c1a82",
+                            "name": "SOCIALIZA",
+                            "value": "SOCIALIZA"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c238-e9b7-7103-84ec-eb1447f3d040",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9c8-7333-9f3a-1398f44e82f3",
+                            "name": "FALA COM TODOS",
+                            "value": "FALA_COM_TODOS"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c238-e9b8-75a7-af0b-d9b26b011a99",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9c9-7d2e-bbf9-d92e5e100795",
+                            "name": "AFRIMIX",
+                            "value": "AFRIMIX"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c238-e9b9-75ec-8d92-f2e0c806fb1e",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9ca-7006-9bce-028a2b57576f",
+                            "name": "KONEKTA 4G 7D",
+                            "value": "KONEKTA_4G_7D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9cb-7375-b94d-a26a088fa931",
+                            "name": "KONEKTA 4G 30D",
+                            "value": "KONEKTA_4G_30D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9cc-76aa-bdd0-1f46cba5b939",
+                            "name": "KONEKTA 5G 7D",
+                            "value": "KONEKTA_5G_7D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9cd-7b59-a77e-be7e6f45c39b",
+                            "name": "KONEKTA 5G 30D",
+                            "value": "KONEKTA_5G_30D"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "auto",
+            "uuid": "01a2c238-e9ce-7eb0-874b-4a0bb78a6f28",
+            "formId": 1,
+            "name": "Referência",
+            "key": "reference",
+            "order": 3,
+            "value": "",
+            "type": "text",
+            "required": true,
+            "dependenceFormId": "01a2c238-e9ba-7b16-bcf1-aa90f56a45e0"
+        }
+    ]
+}

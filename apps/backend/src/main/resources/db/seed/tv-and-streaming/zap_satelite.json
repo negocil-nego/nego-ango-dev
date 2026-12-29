@@ -7,7 +7,7 @@
             "logo": "https://nalogoo.com/api/logo/184/Principal.png",
             "is_active": true,
             "value": "ZAP_SATELITE",
-            "groupId": 5,
+            "groupId": 4,
             "formIds": [
                 1
             ]

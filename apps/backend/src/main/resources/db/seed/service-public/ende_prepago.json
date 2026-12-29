@@ -7,7 +7,7 @@
             "logo": "https://nalogoo.com/api/logo/204/default.svg",
             "is_active": true,
             "value": "ENDE_PREPAGO",
-            "groupId": 3,
+            "groupId": 2,
             "formIds": [
                 1
             ]

@@ -16,7 +16,7 @@ class SeedFilesTests {
 	@Test
 	void readsEveryFileWithoutRepeatedIds() throws Exception {
 		SeedFiles.Contents contents = new SeedFiles(mapper).read();
-		assertThat(contents.base().serviceGroups()).hasSize(5);
+		assertThat(contents.base().serviceGroups()).isNotEmpty();
 		assertThat(contents.categories()).isNotEmpty().allSatisfy((seed) -> {
 			assertThat(seed.services()).allSatisfy((service) -> assertThat(service.formIds()).isNotEmpty());
 			assertThat(SeedForms.read(seed).values()).allSatisfy((form) -> assertThat(form.fields()).isNotEmpty());

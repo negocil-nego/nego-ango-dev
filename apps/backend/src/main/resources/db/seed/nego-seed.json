@@ -13,11 +13,6 @@
     "serviceGroups": [
         {
             "id": "auto",
-            "uuid": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
-            "name": "Transporte aéreo"
-        },
-        {
-            "id": "auto",
             "uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
             "name": "Pagamento electrónico"
         },

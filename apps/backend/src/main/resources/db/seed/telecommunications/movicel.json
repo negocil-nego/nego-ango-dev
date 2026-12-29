@@ -1,0 +1,126 @@
+{
+    "services": [
+        {
+            "id": "auto",
+            "uuid": "01a2c238-e97d-762a-a0f8-e8a58a4bf5ad",
+            "name": "Movicel",
+            "logo": "https://firebasestorage.googleapis.com/v0/b/nego-ango-dev.firebasestorage.app/o/logotipo%2Fmovicel_logo.svg?alt=media&token=48cd5d8f-05c0-4a63-9cfe-e74968f8cc43",
+            "is_active": true,
+            "value": "MOVICEL",
+            "groupId": 3,
+            "formIds": [
+                1
+            ]
+        }
+    ],
+    "forms": [
+        {
+            "id": "auto",
+            "uuid": "01a2c238-e97e-74d5-a402-1b7d718d0246",
+            "name": "Movicel"
+        }
+    ],
+    "forms-input": [
+        {
+            "id": "auto",
+            "uuid": "01a2c238-e97f-7493-9608-b70564808349",
+            "formId": 1,
+            "name": "Serviços",
+            "key": "service",
+            "order": 1,
+            "type": "select",
+            "required": true,
+            "options": [
+                {
+                    "id": "auto",
+                    "uuid": "01a2c238-e980-7995-a0c5-d8f098107044",
+                    "name": "CARREGAMENTO DIRECTO",
+                    "value": "CARREGAMENTO_DIRECTO"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c238-e981-7d62-a389-490191e966ef",
+                    "name": "ACTIVAÇÃO/RENOVAÇÃO DE PLANOS",
+                    "value": "ACTIVACAO_RENOVACAO_DE_PLANOS"
+                }
+            ]
+        },
+        {
+            "id": "auto",
+            "uuid": "01a2c238-e982-74aa-81f4-96f9b95c3f60",
+            "formId": 1,
+            "name": "Operação",
+            "key": "operation",
+            "order": 2,
+            "type": "switch",
+            "required": true,
+            "dependenceFormId": "01a2c238-e97f-7493-9608-b70564808349",
+            "switch": [
+                {
+                    "optionId": "01a2c238-e980-7995-a0c5-d8f098107044",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e983-7d38-a33a-f34e1d54ffee",
+                            "name": "CARREG. DIRECTO",
+                            "value": "CARREG_DIRECTO"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e984-7dc9-8fd9-54071696e053",
+                            "name": "CONTA EMPRESA",
+                            "value": "CONTA_EMPRESA"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e985-7b41-8943-114208ad79ff",
+                            "name": "CARREGAMENTO",
+                            "value": "CARREGAMENTO"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c238-e981-7d62-a389-490191e966ef",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e986-7845-9f87-b8a3dd786f13",
+                            "name": "Kargas,Kuia e T",
+                            "value": "KARGAS_KUIA_E_T"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e987-7535-8a54-2c9a895ce13c",
+                            "name": "Planos Movinet",
+                            "value": "PLANOS_MOVINET"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e988-7359-9bd7-96af46e130d0",
+                            "name": "Movinet Top",
+                            "value": "MOVINET_TOP"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e989-715f-93fa-0269faf79873",
+                            "name": "Planos Empresa",
+                            "value": "PLANOS_EMPRESA"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "auto",
+            "uuid": "01a2c238-e98a-736a-832d-5d72890fbbd8",
+            "formId": 1,
+            "name": "Referência",
+            "key": "reference",
+            "order": 3,
+            "value": "",
+            "type": "text",
+            "required": true,
+            "dependenceFormId": "01a2c238-e982-74aa-81f4-96f9b95c3f60"
+        }
+    ]
+}

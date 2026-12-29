@@ -46,7 +46,7 @@ class SeedLoaderTests {
 		loader.run(new DefaultApplicationArguments());
 
 		verify(users, times(1)).save(any());
-		verify(groups, times(5)).save(any());
+		verify(groups, times(files.read().base().serviceGroups().size())).save(any());
 		verify(forms, times(services)).save(any());
 
 		ArgumentCaptor<ServiceRequest> requests = ArgumentCaptor.forClass(ServiceRequest.class);
