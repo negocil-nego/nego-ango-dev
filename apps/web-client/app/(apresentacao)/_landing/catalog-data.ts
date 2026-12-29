@@ -1,25 +1,27 @@
 import type { StaticImageData } from "next/image";
-import ande from "./logos/ande.svg";
-import angoplay from "./logos/angoplay.svg";
-import cilair from "./logos/cilair.svg";
-import cilcabo from "./logos/cilcabo.svg";
-import cilmoney from "./logos/cilmoney.svg";
-import cilnet from "./logos/cilnet.svg";
-import epril from "./logos/epril.svg";
-import negocel from "./logos/negocel.svg";
-import negofly from "./logos/negofly.svg";
-import negomoney from "./logos/negomoney.svg";
-import negotv from "./logos/negotv.svg";
-import telango from "./logos/telango.svg";
-import voango from "./logos/voango.svg";
+import africellMoney from "./logos/africell-money.webp";
+import africell from "./logos/africell.webp";
+import dstv from "./logos/dstv.webp";
+import eKwanza from "./logos/e-kwanza.webp";
+import ende from "./logos/ende.webp";
+import epal from "./logos/epal.webp";
+import epasb from "./logos/epasb.webp";
+import movicel from "./logos/movicel.svg";
+import tvcabo from "./logos/tvcabo.webp";
+import unitelMoney from "./logos/unitel-money.webp";
+import unitel from "./logos/unitel.webp";
+import zap from "./logos/zap.webp";
 
 /**
- * Cópia do nego-seed.json do backend. As empresas são inventadas: ainda não há integrações reais. A apresentação não chama o backend, para abrir
- * depressa e continuar a funcionar se ele estiver em baixo.
+ * Cópia dos seeders do backend (db/seed), com os mesmos nomes e grupos. A apresentação não chama o
+ * backend, para abrir depressa e continuar a funcionar se ele estiver em baixo.
  */
 export interface DemoService {
   name: string;
-  logo: StaticImageData;
+  /** Sem logótipo, mostra-se a inicial do nome. */
+  logo?: StaticImageData;
+  /** As opções do campo "Serviços" do formulário. Vazio nos pagamentos electrónicos. */
+  options?: string[];
 }
 
 export interface DemoGroup {
@@ -27,47 +29,42 @@ export interface DemoGroup {
   services: DemoService[];
 }
 
-export const airTransport: DemoGroup = {
-  name: "Transporte aéreo",
-  services: [
-    { name: "Negofly", logo: negofly },
-    { name: "Cilair", logo: cilair },
-    { name: "Voango", logo: voango },
-  ],
-};
-
 export const payments: DemoGroup = {
   name: "Pagamento electrónico",
   services: [
-    { name: "Negomoney", logo: negomoney },
-    { name: "Cilmoney", logo: cilmoney },
+    { name: "Unitel Money", logo: unitelMoney },
+    { name: "Africell Money", logo: africellMoney },
+    { name: "E kwanza", logo: eKwanza },
   ],
 };
 
 export const publicServices: DemoGroup = {
   name: "Serviços públicos",
   services: [
-    { name: "Ande", logo: ande },
-    { name: "Epril", logo: epril },
+    { name: "ENDE PRÉ-PAGO", logo: ende, options: ["PAGAMENTO"] },
+    { name: "EPAL", logo: epal, options: ["PAGAMENTO FACTURAS"] },
+    { name: "EPASB - EP", logo: epasb, options: ["PAGAMENTO FACTURAS"] },
   ],
 };
 
 export const telecom: DemoGroup = {
   name: "Telecomunicações",
   services: [
-    { name: "Negocel", logo: negocel },
-    { name: "Cilnet", logo: cilnet },
-    { name: "Telango", logo: telango },
+    { name: "Unitel", logo: unitel },
+    { name: "Africell", logo: africell },
+    { name: "Movicel", logo: movicel },
   ],
 };
 
 export const television: DemoGroup = {
   name: "TV e Streaming",
   services: [
-    { name: "NegoTV", logo: negotv },
-    { name: "Cilcabo", logo: cilcabo },
-    { name: "Angoplay", logo: angoplay },
+    { name: "DSTV", logo: dstv, options: ["NORMAL", "HDPVR", "FRENCH TOUCH", "BOX OFFICE"] },
+    { name: "ZAP", logo: zap, options: ["ZAP FIBRA", "ZAP EMPRESAS", "ZAP LINK"] },
+    { name: "TVCABO", logo: tvcabo },
+    { name: "DSTV STREAM", logo: dstv },
+    { name: "ZAP SATELITE", logo: zap },
   ],
 };
 
-export const allGroups = [airTransport, payments, publicServices, telecom, television];
+export const allGroups = [payments, publicServices, telecom, television];

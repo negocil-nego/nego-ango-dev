@@ -25,7 +25,7 @@ class SeedFilesTests {
 
 	@Test
 	void refusesTheSameUuidInTwoFiles() {
-		Seed.SeedForm form = new Seed.SeedForm(null, UUID.randomUUID(), "A");
+		Seed.SeedForm form = new Seed.SeedForm(null, UUID.randomUUID(), "A", null, null);
 		Seed seed = new Seed(null, null, null, List.of(form), null);
 		SeedUuids uuids = new SeedUuids();
 		uuids.add("a.json", seed);
@@ -34,9 +34,27 @@ class SeedFilesTests {
 
 	@Test
 	void refusesRepeatedNumbers() {
-		List<Seed.SeedForm> forms = List.of(new Seed.SeedForm(mapper.readTree("2"), UUID.randomUUID(), "A"),
-				new Seed.SeedForm(mapper.readTree("2"), UUID.randomUUID(), "B"));
+		List<Seed.SeedForm> forms = List.of(new Seed.SeedForm(mapper.readTree("2"), UUID.randomUUID(), "A", null, null),
+				new Seed.SeedForm(mapper.readTree("2"), UUID.randomUUID(), "B", null, null));
 		assertThatThrownBy(() -> SeedNumbers.number(forms, Seed.SeedForm::id)).hasMessageContaining("repetido");
+	}
+
+	@Test
+	void servicesReuseTheSharedForm() throws Exception {
+		SeedFiles.Contents contents = new SeedFiles(mapper).read();
+		Seed.SeedForm shared = contents.base().forms().getFirst();
+		assertThat(contents.categories()).filteredOn((seed) -> seed.forms().getFirst().uuid().equals(shared.uuid()))
+			.hasSizeGreaterThanOrEqualTo(3)
+			.allSatisfy((seed) -> assertThat(SeedForms.read(seed).get(1).fields()).extracting("key")
+				.containsExactly("entity", "reference", "value"));
+	}
+
+	@Test
+	void refusesAnUnknownFormKey() {
+		Seed base = new Seed(null, null, null, null, null);
+		Seed.SeedForm form = new Seed.SeedForm(null, null, null, null, "OTHER");
+		Seed seed = new Seed(null, null, null, List.of(form), null);
+		assertThatThrownBy(() -> new SharedForms(base).expand(seed)).hasMessageContaining("OTHER");
 	}
 
 }

@@ -57,7 +57,7 @@ function Phone() {
             <div key={group.name} className="mt-4">
               <p className="text-xs text-[#565d69]">{group.name}</p>
               <div className="mt-2 grid grid-cols-2 gap-2">
-                {group.services.map((service) => (
+                {group.services.slice(0, 2).map((service) => (
                   <div
                     key={service.name}
                     className="flex flex-col items-center gap-2 rounded-xl border border-[#d9dee7] px-1 py-3 text-xs font-medium"

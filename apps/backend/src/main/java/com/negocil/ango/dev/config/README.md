@@ -4,4 +4,4 @@
 - **`AngoProperties`**: lê a secção `ango` do `application.yaml`.
 - **`OpenApiConfig`**: título e descrição da documentação. As rotas que aparecem escolhem-se em `springdoc.paths-to-match`.
 - **`SeedLoader`**: carrega os [ficheiros de seed](../../../../../../resources/db/seed/README.md) ao arrancar. Cria os administradores, só quando ainda não há utilizadores, e deixa o catálogo ao `CatalogSeeder`.
-- **`SeedFiles`**: lê e verifica os ficheiros. O `Seed` tem a forma de um ficheiro, o `SeedForms` junta os campos aos formulários, o `SeedNumbers` trata dos `id` e o `SeedUuids` recusa uuids repetidos.
+- **`SeedFiles`**: lê e verifica os ficheiros. O `Seed` tem a forma de um ficheiro, o `SeedForms` junta os campos aos formulários, o `SeedNumbers` trata dos `id`, o `SeedUuids` recusa uuids repetidos e o `SharedForms` troca cada `formKey` pelo formulário partilhado do `nego-seed.json`.

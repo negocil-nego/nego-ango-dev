@@ -24,7 +24,8 @@ final class SeedUuids {
 	private static Stream<UUID> uuids(Seed seed) {
 		return Stream.of(seed.users().stream().map(Seed.SeedUser::uuid),
 				seed.serviceGroups().stream().map(Seed.SeedGroup::uuid),
-				seed.services().stream().map(Seed.SeedService::uuid), seed.forms().stream().map(Seed.SeedForm::uuid),
+				seed.services().stream().map(Seed.SeedService::uuid),
+				seed.forms().stream().filter((form) -> form.formKey() == null).map(Seed.SeedForm::uuid),
 				seed.inputs().stream().flatMap(SeedUuids::uuids))
 			.flatMap((stream) -> stream);
 	}

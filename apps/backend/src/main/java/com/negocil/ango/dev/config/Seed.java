@@ -34,7 +34,13 @@ record Seed(List<SeedUser> users, List<SeedGroup> serviceGroups, List<SeedServic
 
 	}
 
-	record SeedForm(JsonNode id, UUID uuid, String name) {
+	/** Com key, é um formulário partilhado do nego-seed.json. Com formKey, reutiliza o que tem essa key. */
+	record SeedForm(JsonNode id, UUID uuid, String name, String key, String formKey) {
+
+		SeedForm withId(JsonNode newId) {
+			return new SeedForm(newId, uuid, name, key, null);
+		}
+
 	}
 
 	record SeedInput(UUID uuid, int formId, String name, String key, int order, String value, FieldType type,
@@ -44,6 +50,11 @@ record Seed(List<SeedUser> users, List<SeedGroup> serviceGroups, List<SeedServic
 		SeedInput {
 			options = orEmpty(options);
 			cases = orEmpty(cases);
+		}
+
+		SeedInput withFormId(int newFormId) {
+			return new SeedInput(uuid, newFormId, name, key, order, value, type, required, helpText, dependenceFormId,
+					options, cases);
 		}
 
 	}

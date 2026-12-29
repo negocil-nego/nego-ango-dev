@@ -40,7 +40,7 @@ O `_` em `_auth` e `_landing` diz ao Next.js que as pastas não são páginas.
 | `Steps.tsx` | Os três passos |
 | `SdkSection.tsx`, `SdkCode.tsx` | Exemplos de código e separadores |
 | `Catalog.tsx`, `Closing.tsx` | Serviços do catálogo, chamada final e rodapé |
-| `catalog-data.ts`, `logos/` | Grupos, serviços e logótipos, todos inventados |
+| `catalog-data.ts`, `logos/` | Grupos, serviços e logótipos, iguais aos dos seeders do backend |
 | `samples.ts` | Texto dos exemplos de código |
 
 ## Contas
@@ -90,6 +90,6 @@ São usados os pacotes `@firebase/app` e `@firebase/auth`, que são os que o pac
 
 - **Cores:** estão no [`_site/styles/colors.css`](../_site/README.md). As do desenho da janela estão no `AuthArt.tsx`.
 - **Textos:** estão em cada secção.
-- **Nomes e logótipos:** as empresas são inventadas. Não use o nome nem o logótipo de uma empresa real antes de haver uma integração e autorização dela.
-- **Serviços:** são uma cópia do `nego-seed.json`. A página não chama o backend, para abrir mesmo que ele esteja em baixo. Se o catálogo mudar, actualize o `catalog-data.ts`.
+- **Nomes e logótipos:** são os das empresas reais que estão nos seeders. Ainda não há integração directa com elas, e a secção do catálogo diz isso. Mude esse texto quando houver.
+- **Serviços:** são uma cópia dos ficheiros de [`db/seed`](../../../backend/src/main/resources/db/seed/README.md). A página não chama o backend, para abrir mesmo que ele esteja em baixo. Se o catálogo mudar, actualize o `catalog-data.ts` e ponha o logótipo em `_landing/logos`. Um serviço sem logótipo mostra a inicial do nome.
 - **Exemplos de código:** seguem os README dos SDKs. Se um SDK mudar, actualize o `samples.ts`.

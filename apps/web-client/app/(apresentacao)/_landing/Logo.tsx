@@ -5,7 +5,13 @@ import type { DemoService } from "./catalog-data";
 export function Logo({ service, className }: { service: DemoService; className: string }) {
   return (
     <span className={`flex shrink-0 items-center justify-center rounded bg-white p-1 ${className}`}>
-      <Image src={service.logo} alt="" className="max-h-full w-auto max-w-full object-contain" />
+      {service.logo ? (
+        <Image src={service.logo} alt="" className="max-h-full w-auto max-w-full object-contain" />
+      ) : (
+        <span aria-hidden className="font-semibold text-[#141518]">
+          {service.name[0]}
+        </span>
+      )}
     </span>
   );
 }

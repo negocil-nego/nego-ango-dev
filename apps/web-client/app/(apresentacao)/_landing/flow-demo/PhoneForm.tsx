@@ -1,16 +1,17 @@
 "use client";
 
-import { payments } from "../catalog-data";
 import type { DemoService } from "../catalog-data";
 import { Logo } from "../Logo";
 
-const referenceFields = ["Entidade", "Referência"];
-const transferFields = ["IBAN", "Beneficiário", "Valor"];
+const controlClass =
+  "h-10 rounded-lg border border-line bg-transparent px-3 text-sm font-normal";
 
-/** Segunda tela do telemóvel: o formulário do serviço. Não envia nada. */
+/**
+ * Segunda tela do telemóvel: uma versão curta do formulário que está no seeder do serviço. Não
+ * envia nada.
+ */
 export function PhoneForm({ service, onSend }: { service: DemoService; onSend: () => void }) {
-  const isTransfer = payments.services.includes(service);
-  const fields = isTransfer ? transferFields : referenceFields;
+  const fields = service.options ? ["Referência"] : ["Entidade", "Referência", "Valor"];
 
   return (
     <form
@@ -25,18 +26,23 @@ export function PhoneForm({ service, onSend }: { service: DemoService; onSend: (
         <Logo service={service} className="h-10 w-14" />
         <div>
           <p className="font-semibold">{service.name}</p>
-          <p className="text-xs text-muted">
-            {isTransfer ? "Transferência bancária" : "Pagamento por referência"}
-          </p>
+          <p className="text-xs text-muted">Pagamento por referência</p>
         </div>
       </div>
+      {service.options && (
+        <label className="flex flex-col gap-1.5 text-xs font-medium">
+          Serviços
+          <select className={controlClass}>
+            {service.options.map((option) => (
+              <option key={option}>{option}</option>
+            ))}
+          </select>
+        </label>
+      )}
       {fields.map((field) => (
         <label key={field} className="flex flex-col gap-1.5 text-xs font-medium">
           {field}
-          <input
-            autoComplete="off"
-            className="h-10 rounded-lg border border-line bg-transparent px-3 text-sm font-normal"
-          />
+          <input autoComplete="off" className={controlClass} />
         </label>
       ))}
       <button

@@ -33,14 +33,15 @@ class SeedFiles {
 	Contents read() throws IOException {
 		PathMatchingResourcePatternResolver resolver = new PathMatchingResourcePatternResolver();
 		SeedUuids uuids = new SeedUuids();
-		Seed base = read(resolver.getResource(BASE), uuids, null);
+		Seed base = read(resolver.getResource(BASE), uuids, null, null);
+		SharedForms shared = new SharedForms(base);
 		Map<Integer, Seed.SeedGroup> groups = groups(base);
 
 		Resource[] resources = resolver.getResources(CATEGORIES);
 		Arrays.sort(resources, Comparator.comparing(Resource::getDescription));
 		List<Seed> categories = new ArrayList<>();
 		for (Resource resource : resources) {
-			categories.add(read(resource, uuids, groups));
+			categories.add(read(resource, uuids, groups, shared));
 		}
 		return new Contents(base, categories);
 	}
@@ -49,10 +50,11 @@ class SeedFiles {
 		return SeedNumbers.number(base.serviceGroups(), Seed.SeedGroup::id);
 	}
 
-	private Seed read(Resource resource, SeedUuids uuids, Map<Integer, Seed.SeedGroup> groups) {
+	private Seed read(Resource resource, SeedUuids uuids, Map<Integer, Seed.SeedGroup> groups, SharedForms shared) {
 		try (InputStream input = resource.getInputStream()) {
 			Seed seed = jsonMapper.readValue(input, Seed.class);
 			uuids.add(resource.getFilename(), seed);
+			seed = ((shared != null) ? shared : new SharedForms(seed)).expand(seed);
 			check(seed, (groups != null) ? groups : groups(seed));
 			return seed;
 		}

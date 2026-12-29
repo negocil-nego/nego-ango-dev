@@ -28,7 +28,7 @@ export function SiteFooter() {
         <p className="text-ink">
           <Brand />
         </p>
-        <p>As empresas mostradas são inventadas e servem só de exemplo.</p>
+        <p>Os nomes e os logótipos pertencem às respectivas empresas.</p>
       </div>
     </footer>
   );

@@ -1,9 +1,8 @@
 import { payments, publicServices, television } from "../catalog-data";
 import type { DemoGroup } from "../catalog-data";
 
-export const groups: DemoGroup[] = [
-  payments,
-  publicServices,
-  // Dois serviços por grupo, para os três terem a mesma altura e as ligações acertarem.
-  { ...television, services: television.services.filter(({ name }) => name !== "Cilcabo") },
-];
+/** Dois serviços por grupo, para os três terem a mesma altura e as ligações acertarem. */
+export const groups: DemoGroup[] = [payments, publicServices, television].map((group) => ({
+  ...group,
+  services: group.services.slice(0, 2),
+}));

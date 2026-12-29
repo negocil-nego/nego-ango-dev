@@ -15,6 +15,7 @@ class ApplicationTests extends IntegrationTest {
 		assertThat(catalog.get("groups")).hasSizeGreaterThanOrEqualTo(4);
 		assertThat(catalog.get("services")).hasSizeGreaterThanOrEqualTo(11);
 		assertThat(catalog.get("forms")).hasSizeGreaterThanOrEqualTo(11).allSatisfy((form) -> assertThat(form.get("fields")).isNotEmpty());
+		assertThat(catalog.get("forms")).filteredOn((form) -> form.get("name").asString().equals("Pagamento Referência")).hasSize(1);
 	}
 
 	@Test
