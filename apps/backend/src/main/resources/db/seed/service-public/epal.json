@@ -1,0 +1,79 @@
+{
+    "services": [
+        {
+            "id": "auto",
+            "uuid": "01a2c20f-99bb-7edc-bff6-3d1e8aba130f",
+            "name": "PAGEMENTO",
+            "logo": "https://nalogoo.com/api/logo/206/principal.png",
+            "is_active": true,
+            "value": "PAGEMENTO_FACTURAS",
+            "groupId": 3,
+            "formIds": [
+                1
+            ]
+        }
+    ],
+    "forms": [
+        {
+            "id": "auto",
+            "uuid": "01a2c20f-99bc-7d3f-921f-ad8d7f91cab1",
+            "name": "EPAL"
+        }
+    ],
+    "forms-input": [
+        {
+            "id": "auto",
+            "uuid": "01a2c20f-99bd-7813-a067-cf32a7508721",
+            "formId": 1,
+            "name": "Serviços",
+            "key": "service",
+            "order": 1,
+            "type": "select",
+            "required": true,
+            "options": [
+                {
+                    "id": "auto",
+                    "uuid": "01a2c20f-99be-7eab-acd7-4eb08ce9b6bc",
+                    "name": "PAGAMENTO FACTURAS",
+                    "value": "PAGEMENTO_FACTURAS"
+                }
+            ]
+        },
+        {
+            "id": "auto",
+            "uuid": "01a2c20f-99bf-7700-8f3f-d7eada454b42",
+            "formId": 1,
+            "name": "Operação",
+            "key": "operation",
+            "order": 2,
+            "type": "switch",
+            "required": true,
+            "dependenceFormId": "01a2c20f-99bd-7813-a067-cf32a7508721",
+            "switch": [
+                {
+                    "optionId": "01a2c20f-99be-7eab-acd7-4eb08ce9b6bc",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c20f-99c0-70e6-b75f-dcd198b61759",
+                            "name": "PAGAMENTO FACTURAS",
+                            "value": "PAGEMENTO_FACTURAS"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "auto",
+            "uuid": "01a2c20f-99c1-750d-8436-033daa7c3419",
+            "formId": 1,
+            "name": "Referência",
+            "key": "reference",
+            "order": 3,
+            "value": "",
+            "type": "text",
+            "required": true,
+            "dependenceFormId": "01a2c20f-99bf-7700-8f3f-d7eada454b42"
+        }
+    ]
+}

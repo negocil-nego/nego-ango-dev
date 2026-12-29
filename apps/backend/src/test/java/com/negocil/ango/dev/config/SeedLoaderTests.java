@@ -39,17 +39,18 @@ class SeedLoaderTests {
 		given(encoder.encode("admin-local-2026")).willReturn("hash");
 		given(groups.findByUuid(any())).willReturn(Optional.of(mock(ServiceGroup.class)));
 
+		SeedFiles files = new SeedFiles(JsonMapper.builder().build());
+		int services = files.read().categories().stream().mapToInt((seed) -> seed.services().size()).sum();
 		SeedLoader loader = new SeedLoader(properties, users, new CatalogSeeder(groups, forms, catalog),
-				encoder, new SeedFiles(JsonMapper.builder().build()));
+				encoder, files);
 		loader.run(new DefaultApplicationArguments());
 
 		verify(users, times(1)).save(any());
 		verify(groups, times(5)).save(any());
-		// O teste não guarda nada, por isso cada serviço volta a gravar os seus formulários.
-		verify(forms, times(20)).save(any());
+		verify(forms, times(services)).save(any());
 
 		ArgumentCaptor<ServiceRequest> requests = ArgumentCaptor.forClass(ServiceRequest.class);
-		verify(catalog, times(18)).create(any(), requests.capture());
+		verify(catalog, times(services)).create(any(), requests.capture());
 		assertThat(requests.getAllValues()).allSatisfy((request) -> {
 			assertThat(request.groupId()).isNotNull();
 			assertThat(request.forms()).isNotEmpty();

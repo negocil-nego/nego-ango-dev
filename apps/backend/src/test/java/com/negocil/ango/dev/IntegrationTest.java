@@ -41,6 +41,21 @@ abstract class IntegrationTest extends ApiTest {
 		throw new AssertionError("Serviço " + name + " não está no catálogo");
 	}
 
+	/** Cria um serviço da plataforma que pede uma entidade e uma referência, as duas obrigatórias. */
+	JsonNode referenceService(String name) {
+		String admin = adminToken();
+		Object group = call(HttpMethod.GET, "/api/admin/groups", admin, null, 200).get(0).get("id");
+		return call(HttpMethod.POST, "/api/admin/services", admin,
+				Map.of("groupId", group, "name", name, "forms",
+						List.of(Map.of("id", "formulario", "name", "Referência", "fields",
+								List.of(textField("entity"), textField("reference"))))),
+				201);
+	}
+
+	private static Map<String, Object> textField(String key) {
+		return Map.of("id", "campo-" + key, "name", key, "key", key, "type", "text", "required", true);
+	}
+
 	/** Um fluxo com um só grupo ligado, que contém o serviço indicado. */
 	static Map<String, Object> graph(JsonNode service) {
 		return Map.of("groups",

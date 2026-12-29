@@ -1,7 +1,7 @@
 # Dados iniciais (seed)
 
-- `nego-seed.json`: administradores, grupos e serviços base. Só é lido com a base de dados vazia.
-- Uma pasta por categoria, como `tv-and-streaming/`, com um ficheiro `.json` por serviço. O backend lê todas as pastas em cada arranque e cria os serviços que ainda não existem. Um serviço que já existe não é alterado, para não apagar o que foi mudado no `web-admin`.
+- `nego-seed.json`: administradores e grupos. Só é gravado com a base de dados vazia. Os serviços de exemplo que tinha (Negofly, Ande, Angoplay, etc.) foram retirados, e a migração `V7` elimina-os das bases de dados que já os tinham.
+- Uma pasta por categoria, como `tv-and-streaming/` e `service-public/`, com um ficheiro `.json` por serviço. O backend lê todas as pastas em cada arranque e cria os serviços que ainda não existem. Um serviço que já existe não é alterado, para não apagar o que foi mudado no `web-admin`.
 
 Para acrescentar um serviço, basta criar um ficheiro novo. Não é preciso mexer em código.
 
@@ -9,11 +9,11 @@ Para acrescentar um serviço, basta criar um ficheiro novo. Não é preciso mexe
 
 | Campo | O que pôr |
 | --- | --- |
-| `uuid` | Um valor novo. Nunca se repete, nem noutro ficheiro |
+| `uuid` | Um valor novo. Nunca se repete, nem noutro ficheiro. Ao copiar um ficheiro para criar outro, troque todos |
 | `id` | `"auto"`. O primeiro da lista fica com o número 1, o segundo com o 2 |
 | `formId`, `formIds` | O número do formulário **dentro do mesmo ficheiro**. Com um só formulário, é sempre 1 |
-| `groupId` | O número do grupo no `nego-seed.json`. TV e Streaming é o 5 |
-| `dependenceFormId` | O `uuid` do campo que tem de estar preenchido antes. Esse campo tem de ter um `order` menor |
+| `groupId` | O número do grupo no `nego-seed.json`. 1 Transporte aéreo, 2 Pagamento electrónico, 3 Serviços públicos, 4 Telecomunicações, 5 TV e Streaming |
+| `dependenceFormId` | O `uuid` do campo que tem de estar preenchido antes, e não o de uma das suas opções. Esse campo tem de ter um `order` menor |
 | `optionId` | O `uuid` de uma opção do campo de que o switch depende |
 
 Como os números só valem dentro do ficheiro, dois ficheiros nunca entram em conflito.

@@ -27,8 +27,8 @@ class WebhookTests extends SubmissionTest {
 	@Test
 	void theSdkReadsTheFlowAndTheWebhookArrivesSigned() throws Exception {
 		String token = newClientToken();
-		JsonNode ande = catalogService(token, "Ande");
-		PublishedProject project = publishProject(token, ande, clientSystem.webhookUrl());
+		JsonNode service = referenceService("Pagamento");
+		PublishedProject project = publishProject(token, service, clientSystem.webhookUrl());
 
 		JsonNode flow = call(HttpMethod.GET, project.sdkPath(), project.credentials(), null, 200);
 		JsonNode field = flow.at("/groups/0/services/0/forms/0/fields/0");
@@ -36,12 +36,12 @@ class WebhookTests extends SubmissionTest {
 		assertThat(field.get("type").asString()).isEqualTo("text");
 
 		String id = call(HttpMethod.POST, project.sdkPath() + "/submissions", project.headers("envio-1"),
-				submission(ande, Map.of("entity", " 00123 ", "reference", "999", "extra", "ignorado")), 201)
+				submission(service, Map.of("entity", " 00123 ", "reference", "999", "extra", "ignorado")), 201)
 			.get("submissionId")
 			.asString();
 		// Repetir o mesmo envio não cria outra submissão.
 		assertThat(call(HttpMethod.POST, project.sdkPath() + "/submissions", project.headers("envio-1"),
-				submission(ande, Map.of("entity", "00123", "reference", "999")), 201)
+				submission(service, Map.of("entity", "00123", "reference", "999")), 201)
 			.get("submissionId")
 			.asString()).isEqualTo(id);
 
@@ -58,10 +58,10 @@ class WebhookTests extends SubmissionTest {
 	void aFailedWebhookIsRetried() {
 		clientSystem.failures.set(2);
 		String token = newClientToken();
-		JsonNode ande = catalogService(token, "Ande");
-		PublishedProject project = publishProject(token, ande, clientSystem.webhookUrl());
+		JsonNode service = referenceService("Pagamento");
+		PublishedProject project = publishProject(token, service, clientSystem.webhookUrl());
 		call(HttpMethod.POST, project.sdkPath() + "/submissions", project.headers("a"),
-				submission(ande, Map.of("entity", "1", "reference", "2")), 201);
+				submission(service, Map.of("entity", "1", "reference", "2")), 201);
 		awaitStatus(token, project, "DELIVERED");
 		assertThat(firstRow(token, project).get("webhookAttempts").asInt()).isEqualTo(3);
 	}
@@ -71,10 +71,10 @@ class WebhookTests extends SubmissionTest {
 		clientSystem.failures.set(3);
 		String token = newClientToken();
 		String admin = adminToken();
-		JsonNode ande = catalogService(token, "Ande");
-		PublishedProject project = publishProject(token, ande, clientSystem.webhookUrl());
+		JsonNode service = referenceService("Pagamento");
+		PublishedProject project = publishProject(token, service, clientSystem.webhookUrl());
 		call(HttpMethod.POST, project.sdkPath() + "/submissions", project.headers("a"),
-				submission(ande, Map.of("entity", "1", "reference", "2")), 201);
+				submission(service, Map.of("entity", "1", "reference", "2")), 201);
 		awaitStatus(token, project, "DEAD");
 
 		JsonNode dead = call(HttpMethod.GET, "/api/admin/deliveries", admin, null, 200).get("items").get(0);
@@ -86,10 +86,10 @@ class WebhookTests extends SubmissionTest {
 	@Test
 	void withoutAWebhookTheSubmissionIsOnlyStored() {
 		String token = newClientToken();
-		JsonNode ande = catalogService(token, "Ande");
-		PublishedProject project = publishProject(token, ande, null);
+		JsonNode service = referenceService("Pagamento");
+		PublishedProject project = publishProject(token, service, null);
 		call(HttpMethod.POST, project.sdkPath() + "/submissions", project.headers("a"),
-				submission(ande, Map.of("entity", "1", "reference", "2")), 201);
+				submission(service, Map.of("entity", "1", "reference", "2")), 201);
 		awaitStatus(token, project, "SKIPPED");
 	}
 
