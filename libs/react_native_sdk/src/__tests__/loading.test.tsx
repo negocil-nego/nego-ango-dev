@@ -13,6 +13,7 @@ it('mostra o erro das credenciais e deixa tentar de novo', async () => {
   fetchMock.mockImplementation(() => reply(project));
   const onError = jest.fn();
   await show({ onError });
+  expect(screen.getByText('Ovikele')).toBeTruthy();
   await screen.findByText('As credenciais do projecto não são válidas.');
   expect(onError).toHaveBeenCalledWith(
     expect.objectContaining({ code: 'invalid_credentials' })

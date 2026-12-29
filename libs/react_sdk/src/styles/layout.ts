@@ -3,7 +3,16 @@ import type { NegoAngoTheme } from "../theme/index.js";
 import { outline } from "./shared.js";
 
 type LayoutStyle =
-  "root" | "heading" | "title" | "subtitle" | "group" | "groupName" | "grid" | "message" | "symbol";
+  | "root"
+  | "heading"
+  | "title"
+  | "subtitle"
+  | "group"
+  | "groupName"
+  | "grid"
+  | "message"
+  | "symbol"
+  | "brand";
 
 /** Painel, títulos, grupos e mensagens. */
 export function layoutStyles({
@@ -53,6 +62,16 @@ export function layoutStyles({
       fill: "none",
       stroke: colors.secondary,
       strokeWidth: 2,
+    },
+    brand: {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 8,
+      margin: "28px 0 0",
+      fontSize: "0.8125em",
+      fontWeight: 600,
+      color: colors.onSurfaceVariant,
     },
   };
 }

@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { GestureResponderHandlers } from 'react-native';
 import { useTheme } from '../theme';
+import { Brand } from './Brand';
 
 interface SheetHeaderProps {
   title: string;
@@ -11,7 +12,7 @@ interface SheetHeaderProps {
   dragHandlers: GestureResponderHandlers;
 }
 
-/** Cabeçalho do bottom sheet: pega, voltar, nome do projecto e fechar. */
+/** Cabeçalho do bottom sheet: pega, voltar, nome do projecto, marca e fechar. */
 export function SheetHeader({
   title,
   onBack,
@@ -33,9 +34,14 @@ export function SheetHeader({
             </Pressable>
           )}
         </View>
-        <Text style={[styles.title, foreground]} numberOfLines={1}>
-          {title}
-        </Text>
+        <View style={styles.center}>
+          {title !== '' && (
+            <Text style={[styles.title, foreground]} numberOfLines={1}>
+              {title}
+            </Text>
+          )}
+          <Brand />
+        </View>
         <View style={[styles.side, styles.end]}>
           <Pressable
             accessibilityRole="button"
@@ -70,7 +76,8 @@ const styles = StyleSheet.create({
   side: { flex: 1, alignItems: 'flex-start' },
   end: { alignItems: 'flex-end' },
   headerText: { fontSize: 16 },
-  title: { maxWidth: '55%', fontSize: 16, fontWeight: '600' },
+  center: { maxWidth: '55%', alignItems: 'center', gap: 4 },
+  title: { fontSize: 16, fontWeight: '600' },
   layer: {
     height: 10,
     marginHorizontal: 28,

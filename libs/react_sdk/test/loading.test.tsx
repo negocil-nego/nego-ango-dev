@@ -43,6 +43,7 @@ describe("carregar o projecto", () => {
 
   it("funciona em SSR e em StrictMode", async () => {
     fetchMock.mockImplementation(async () => json(project));
+    expect(renderToString(<NegoAngoFlow {...base} />)).toContain("Ovikele");
     expect(renderToString(<NegoAngoFlow {...base} />)).toContain("A carregar");
     render(
       <StrictMode>

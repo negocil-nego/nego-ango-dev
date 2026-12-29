@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Cabeçalho do bottom sheet: pega, voltar, nome do projecto e fechar.
+import 'brand.dart';
+
+/// Cabeçalho do bottom sheet: pega, voltar, nome do projecto, marca e fechar.
 class FlowHeader extends StatelessWidget {
   const FlowHeader({
     super.key,
@@ -42,14 +44,23 @@ class FlowHeader extends StatelessWidget {
                     icon: const Icon(Icons.chevron_left),
                     label: const Text('Voltar'),
                   ),
-            middle: Text(
-              title,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: color,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
+            middle: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (title.isNotEmpty)
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: color,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                const SizedBox(height: 4),
+                Brand(color: color),
+              ],
             ),
             trailing: onClose == null
                 ? null

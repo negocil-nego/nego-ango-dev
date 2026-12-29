@@ -81,6 +81,8 @@ const escuro = createTheme({
 
 Os temas do SDK são `lightTheme` e `darkTheme`.
 
+No fundo do painel aparece sempre o logótipo e o nome da plataforma, **Ovikele**, com a cor `onSurfaceVariant`. O nome do pacote e dos componentes continua o mesmo.
+
 Para uma interface própria, use `createClient` e chame `getProject` e `submit`.
 
 ## Contrato com o backend
@@ -115,7 +117,7 @@ Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. Leia por esta 
 3. `dependence.ts` e `validation.ts`: que campos já se podem preencher, com que opções, e as regras de cada valor.
 4. `theme/`: as cores, o `createTheme` e a escolha entre claro e escuro.
 5. `styles/`: os estilos feitos a partir do tema, separados em moldura, botões e campos.
-6. `components/`: as peças que se repetem, como o cabeçalho, um campo e o logótipo.
+6. `components/`: as peças que se repetem, como o cabeçalho, um campo, o logótipo do serviço e a marca (`Brand.tsx`).
 7. `hooks/`: o que tem estado. `useProject` carrega o projecto e `useFormSubmission` trata do envio.
 8. `screens/`: as telas. Escolher o serviço, preencher e confirmar. O `Screens.tsx` decide qual aparece.
 9. `FlowView.tsx`: a moldura, o tema e o passo em que a pessoa está.

@@ -44,5 +44,6 @@ void main() {
     await tester.tap(find.text('Ande'));
     await tester.pumpAndSettle();
     expect(find.text('Enviar'), findsOneWidget);
+    expect(find.text('Ovikele'), findsOneWidget);
   });
 }

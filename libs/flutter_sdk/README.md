@@ -69,6 +69,8 @@ showNegoAngoFlow(
 
 O `ThemeData` é o do pacote `material_ui`, que substitui o `flutter/material.dart`. Os dois tipos não se misturam. Instale-o com `flutter pub add material_ui` e, se a aplicação ainda usa o antigo, importe-o com `as mui`.
 
+O cabeçalho mostra sempre o logótipo e o nome da plataforma, **Ovikele**, por baixo do nome do projecto. A cor do texto é a do `appBarTheme`. O nome do pacote e das classes continua o mesmo.
+
 ## Segurança
 
 É possível extrair a chave e a senha de uma aplicação publicada. Por isso, `apiPassword` é uma senha gerada para o projecto, **nunca a senha da sua conta**. Só permite ler os serviços publicados e submeter formulários.
@@ -83,7 +85,7 @@ Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. Leia por esta 
 2. `client/`: os dois pedidos HTTP e a tradução dos erros.
 3. `dependence.dart` e `validation.dart`: que campos já se podem preencher, com que opções, e as regras de cada valor.
 4. `theme/`: o `ThemeData` claro e o escuro, com as cores, os botões e os campos em ficheiros separados.
-5. `widgets/`: as peças visuais, como os cartões, o cabeçalho e as mensagens.
+5. `widgets/`: as peças visuais, como os cartões, o cabeçalho, a marca (`brand.dart`) e as mensagens.
 6. `form/`: o formulário. O `form_screen_state.dart` guarda o que está preenchido e faz o envio.
 7. `screens/`: os serviços por grupo, e o `flow_content.dart`, que decide que tela aparece.
 8. `flow/`: o `flow_state.dart` carrega o projecto e o `show_flow.dart` abre o bottom sheet.

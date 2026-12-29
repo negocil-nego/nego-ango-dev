@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { useStyles } from "../styles/index.js";
 import { ThemeContext, useSelectedTheme } from "../theme/index.js";
 import type { ThemeProps } from "../theme/index.js";
+import { Brand } from "./Brand.js";
 
 interface FlowPanelProps extends ThemeProps {
   className?: string;
@@ -26,6 +27,7 @@ function Panel({ className, style, children }: Omit<FlowPanelProps, keyof ThemeP
   return (
     <div className={className} style={{ ...styles.root, ...style }}>
       {children}
+      <Brand />
     </div>
   );
 }

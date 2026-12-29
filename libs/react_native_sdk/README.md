@@ -86,6 +86,8 @@ const escuro = createTheme({
 
 Os temas do SDK são `lightTheme` e `darkTheme`.
 
+O cabeçalho mostra sempre o logótipo e o nome da plataforma, **Ovikele**, por baixo do nome do projecto. A cor do texto é a `onInverseSurface`. O nome do pacote e dos componentes continua o mesmo.
+
 ## Segurança
 
 É possível extrair a chave e a senha de uma aplicação publicada. Por isso, `apiPassword` é uma senha gerada para o projecto, **nunca a senha da sua conta**. Só permite ler os serviços publicados e submeter formulários.
@@ -98,7 +100,7 @@ Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. Leia por esta 
 
 1. `types.ts`, `client/`, `dependence.ts` e `validation.ts`: dados, pedidos HTTP, campos dependentes e regras dos campos. São iguais aos do [SDK React](../react_sdk/README.md); se mudar um, mude o outro.
 2. `theme/`: as cores e a escolha entre claro e escuro.
-3. `components/`: as peças visuais, como os cartões, um campo, as mensagens e o painel que sobe.
+3. `components/`: as peças visuais, como a marca (`Brand.tsx`), os cartões, um campo, as mensagens e o painel que sobe.
 4. `hooks/`: o que tem estado. `useProject` carrega o projecto, `useFormSubmission` trata do envio e `useSheetAnimation` da animação e do gesto de arrastar.
 5. `screens/`: os serviços por grupo, o formulário, e o `FlowContent.tsx`, que decide que tela aparece.
 6. `Flow.tsx`: guarda o passo em que a pessoa está.
