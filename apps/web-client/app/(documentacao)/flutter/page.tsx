@@ -8,7 +8,7 @@ import * as samples from "./samples";
 import { ComponentsTable, OptionsTable } from "./tables";
 
 export const metadata: Metadata = {
-  title: "SDK Flutter · Nego Ango",
+  title: "SDK Flutter · Ovikele",
   description: "Instalar o SDK Flutter e mudar o tema com ThemeData.",
 };
 

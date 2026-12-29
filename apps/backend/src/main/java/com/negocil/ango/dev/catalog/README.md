@@ -23,11 +23,18 @@ As regras de cada passagem estão no `ReviewedEntity`, de que o `ServiceVersion`
 
 ## Formulários
 
-`FormDefinition` é um formulário e `FormField` um campo, com tipo `text`, `number`, `amount` ou `select`. São guardados em JSON, porque se lêem e gravam sempre por inteiro.
+`FormDefinition` é um formulário e `FormField` um campo, com tipo `text`, `number`, `amount`, `select` ou `switch`. São guardados em JSON, porque se lêem e gravam sempre por inteiro.
 
 `FormTemplate` é um formulário base. Ao ser usado num serviço é copiado, por isso alterá-lo não muda os serviços existentes.
 
-`FormRules` verifica as definições e, mais tarde, os valores que os clientes finais submetem.
+`FormRules` verifica as definições e, mais tarde, os valores que os clientes finais submetem. O `FieldRules` trata das listas, das dependências e dos identificadores repetidos.
+
+### Campos dependentes
+
+- `dependenceFormId` é o id de um campo **anterior**. Enquanto esse não estiver preenchido, este não se pode preencher, e o backend ignora o que vier nele.
+- Um `switch` é uma lista que muda com o campo de que depende. Em `switch` há uma entrada por cada opção desse campo: `optionId` é a opção escolhida e `options` o que se mostra. Não pode faltar nenhuma.
+
+O `DependentFieldsTests` mostra cada regra com um exemplo curto.
 
 ## Empresas inventadas
 

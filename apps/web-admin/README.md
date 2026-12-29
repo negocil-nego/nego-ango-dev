@@ -23,13 +23,25 @@ A barra por baixo do cabeçalho alterna entre:
 | Endereço | O que faz |
 | --- | --- |
 | `/` | Serviços de clientes por aprovar ou rejeitar |
-| `/servicos` | Criar, alterar, suspender e repor serviços |
-| `/grupos` | Grupos da paleta e a sua ordem |
-| `/formularios` | Formulários base, que se copiam para os serviços |
-| `/utilizadores` | Mudar o perfil ou desactivar contas |
-| `/entregas` | Webhooks que falharam todas as tentativas, com reenvio |
-| `/auditoria` | O que cada administrador alterou |
+| `/services` | Criar, alterar, suspender e repor serviços |
+| `/groups` | Grupos da paleta e a sua ordem |
+| `/forms` | Formulários base, que se copiam para os serviços |
+| `/users` | Mudar o perfil ou desactivar contas |
+| `/deliveries` | Webhooks que falharam todas as tentativas, com reenvio |
+| `/audit` | O que cada administrador alterou |
 | `/editor` | Modo editor |
+
+## Criar um formulário com campos dependentes
+
+Em `/forms`, ou dentro de um serviço em `/services`:
+
+1. Acrescente um campo do tipo **Lista de opções**, como “Serviços”. O valor de cada opção é criado a partir do nome. Pode colar uma lista inteira, com uma opção por linha.
+2. Acrescente um campo do tipo **Lista que muda com outro campo** (`switch`), como “Operação”. Escolha o campo com que muda e preencha as opções de cada caso.
+3. Em qualquer campo, **Só se preenche depois de** define o `dependenceFormId`.
+4. As setas mudam a ordem. Um campo não passa para antes daquele de que depende.
+5. **Experimentar** abre o formulário no SDK React, antes de guardar.
+
+É a mesma estrutura dos [ficheiros de seed](../backend/src/main/resources/db/seed/README.md). O **Código** do serviço corresponde ao `value`.
 
 ## Como o código está organizado
 
@@ -40,6 +52,10 @@ A barra por baixo do cabeçalho alterna entre:
 - `lib/session.ts`: exige o perfil `ADMIN`.
 
 Os componentes visuais e a sessão vêm do [`packages/web-core`](../../packages/web-core/README.md) e funcionam como está explicado no [README do web-client](../web-client/README.md).
+
+## Nome e logótipo
+
+A plataforma chama-se **Ovikele**. O logótipo está em `public/logo.svg` e aparece através do componente `Brand` do [`web-core`](../../packages/web-core/README.md). Os ícones do browser são o `app/favicon.ico`, só com o quadrado central para se ler em tamanho pequeno, e o `app/apple-icon.png`. Os nomes técnicos, como `@nego-ango/react`, não mudaram.
 
 ## Publicar na Vercel
 

@@ -1,21 +1,18 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import type { ProjectSummary } from "@nego-ango/web-core";
 import { Loading, Notice, errorMessage, useApi } from "@nego-ango/web-core";
-import { Empty } from "./Empty";
-import { NewProjectDialog } from "./NewProjectDialog";
 import { lastProject } from "./last-project";
 
 /**
  * Primeira página depois de entrar. Abre o editor do último projecto usado neste browser ou,
- * na falta dele, do mais recente. Sem projectos, convida a criar o primeiro.
+ * na falta dele, do mais recente. Quem não tem projectos fica no ProjectGate.
  */
 export function ProjectHome({ basePath }: { basePath: string }) {
   const router = useRouter();
   const { data: projects, error } = useApi<ProjectSummary[]>("/client/projects");
-  const [creating, setCreating] = useState(false);
 
   useEffect(() => {
     if (!projects) return;
@@ -25,19 +22,10 @@ export function ProjectHome({ basePath }: { basePath: string }) {
     if (project) router.replace(`${basePath}/${project.id}`);
   }, [projects, basePath, router]);
 
-  if (error) {
-    return (
-      <div className="p-6">
-        <Notice>{errorMessage(error)}</Notice>
-      </div>
-    );
-  }
-  if (projects?.length !== 0) return <Loading />;
-
+  if (!error) return <Loading />;
   return (
-    <main className="flex flex-1 items-center">
-      <Empty onCreate={() => setCreating(true)} />
-      {creating && <NewProjectDialog basePath={basePath} onClose={() => setCreating(false)} />}
-    </main>
+    <div className="p-6">
+      <Notice>{errorMessage(error)}</Notice>
+    </div>
   );
 }

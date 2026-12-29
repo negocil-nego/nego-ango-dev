@@ -1,9 +1,8 @@
 "use client";
 
+import { FormPreview } from "@nego-ango/flow-editor";
 import type { FormDefinition, Service } from "@nego-ango/web-core";
-import { Button, Panel, ServiceLogo, formatDate } from "@nego-ango/web-core";
-
-const typeLabels = { text: "texto", number: "número", amount: "valor", select: "lista" };
+import { Button, Panel, ServiceLogo, formatDate, typeLabels } from "@nego-ango/web-core";
 
 interface ReviewCardProps {
   service: Service;
@@ -38,6 +37,7 @@ export function ReviewCard({ service, busy, onApprove, onReject }: ReviewCardPro
         </Button>
       </div>
       <ReviewForms forms={service.forms} />
+      <FormPreview name={service.name} logo={service.logo} forms={service.forms} />
     </Panel>
   );
 }
@@ -53,7 +53,7 @@ function ReviewForms({ forms }: { forms: FormDefinition[] }) {
               <li key={field.id}>
                 {field.name}{" "}
                 <span className="text-muted">
-                  ({typeLabels[field.type]}
+                  ({typeLabels[field.type].toLowerCase()}
                   {!field.required && ", opcional"})
                 </span>
               </li>

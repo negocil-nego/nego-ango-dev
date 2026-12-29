@@ -7,7 +7,7 @@ import type { DragItem } from "./drag";
 import { LogoTile } from "./LogoTile";
 
 const itemClass =
-  "flex w-full cursor-grab items-center gap-2 rounded-md border border-line bg-surface px-2.5 py-2 text-left text-sm hover:border-accent active:cursor-grabbing";
+  "flex w-full cursor-grab items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent-soft active:cursor-grabbing";
 
 type AddItem = (item: DragItem) => void;
 

@@ -25,7 +25,7 @@ function useEditor(): EditorContextValue {
   return value;
 }
 
-function StartNode() {
+export function StartNode() {
   return (
     <div className="rounded-full border-2 border-signal bg-surface px-5 py-2.5 text-sm font-semibold">
       Início

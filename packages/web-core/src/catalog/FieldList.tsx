@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { FormField } from "../api/types";
 import { Button } from "../ui";
+import { canMove, tidyFields } from "./dependence";
 import { FieldEditor } from "./FieldEditor";
 import { FieldRow } from "./FieldRow";
 import { move, newField } from "./forms";
@@ -18,6 +19,8 @@ export function FieldList({
   // Um formulário novo traz um campo por preencher, que aparece logo aberto.
   const [open, setOpen] = useState(() => fields.find(({ name }) => !name)?.id ?? null);
 
+  const change = (next: FormField[]) => onChange(tidyFields(next));
+
   return (
     <div className="flex flex-col gap-2">
       <ol className="flex flex-col gap-2">
@@ -26,17 +29,19 @@ export function FieldList({
             <FieldRow
               field={field}
               open={open === field.id}
-              first={index === 0}
-              last={index === fields.length - 1}
+              dependsOn={fields.find(({ id }) => id === field.dependenceFormId)?.name}
+              canMoveUp={canMove(fields, index, -1)}
+              canMoveDown={canMove(fields, index, 1)}
               onToggle={() => setOpen(open === field.id ? null : field.id)}
-              onMove={(step) => onChange(move(fields, index, step))}
-              onRemove={() => onChange(fields.filter(({ id }) => id !== field.id))}
+              onMove={(step) => change(move(fields, index, step))}
+              onRemove={() => change(fields.filter(({ id }) => id !== field.id))}
             />
             {open === field.id && (
               <FieldEditor
                 field={field}
+                previous={fields.slice(0, index)}
                 onChange={(next) =>
-                  onChange(fields.map((current) => (current.id === field.id ? next : current)))
+                  change(fields.map((current) => (current.id === field.id ? next : current)))
                 }
               />
             )}
@@ -48,7 +53,7 @@ export function FieldList({
         className="self-start"
         onClick={() => {
           const field = newField();
-          onChange([...fields, field]);
+          change([...fields, field]);
           setOpen(field.id);
         }}
       >

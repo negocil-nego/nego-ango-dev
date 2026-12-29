@@ -14,9 +14,13 @@ Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. Sugestão de o
 | `theme.css` | Cores, para os modos claro e escuro |
 | `src/ui/` | Botões, campos, avisos, janelas e paginação, um ficheiro por tipo |
 | `src/ui/button-class.ts` | Aspecto dos botões, também para páginas do servidor |
-| `src/ui/Shell.tsx` | Barra de topo |
+| `src/ui/Brand.tsx` | Logótipo e nome Ovikele. O desenho está no `public/logo.svg` de cada aplicação |
+| `src/ui/Shell.tsx` | Barra de topo do `web-admin` |
+| `src/ui/Menu.tsx` | Botão que abre uma lista de opções |
 | `src/ui/LoginForm.tsx` | Formulário de entrada |
-| `src/catalog/FormBuilder.tsx` | Construtor de formulários. É feito de `FormCard`, `FieldList`, `FieldRow`, `FieldEditor` e `OptionsField` |
+| `src/catalog/FormBuilder.tsx` | Construtor de formulários. É feito de `FormCard`, `FieldList`, `FieldRow`, `FieldEditor`, `DependenceField`, `OptionsField` e `SwitchField` |
+| `src/catalog/dependence.ts` | Regras dos campos dependentes: acertar as ligações, ordenar e copiar |
+| `src/catalog/options.ts` | Opções das listas e o valor criado a partir do nome |
 | `src/catalog/ServiceEditor.tsx` | Criar e alterar um serviço |
 | `src/catalog/forms.ts` | Funções sobre formulários, sem React |
 

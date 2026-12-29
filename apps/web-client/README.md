@@ -17,15 +17,20 @@ Os endereços do backend estão no `.env.example`. Só precisa de criar um `.env
 
 | Endereço | O que faz |
 | --- | --- |
-| `/criar-conta`, `/entrar` | Conta e início de sessão |
+| `/sign-up`, `/sign-in` | Conta e início de sessão |
 | `/` | Apresentação, para quem não tem sessão |
-| `/painel` | Primeira página depois de entrar. Abre o editor do último projecto usado ou, sem projectos, convida a criar o primeiro |
-| `/projectos` | Lista de projectos |
-| `/projectos/[id]` | Editor do fluxo, com pré-visualização, guardar e publicar |
-| `/projectos/[id]/credenciais` | Id do projecto, chave e senha para os SDKs |
-| `/projectos/[id]/submissoes` | Formulários recebidos e estado do webhook |
-| `/projectos/[id]/definicoes` | Nome, endereço e segredo do webhook, eliminar |
-| `/servicos` | Serviços próprios e envio para aprovação |
+| `/dashboard` | Primeira página depois de entrar. Abre o editor do último projecto usado ou, na falta dele, do mais recente |
+| `/projects/[id]` | A página principal: o quadro onde se ligam serviços ao fluxo |
+| `/projects/[id]/credentials` | Id do projecto, chave e senha para os SDKs |
+| `/projects/[id]/submissions` | Formulários recebidos e estado do webhook |
+| `/projects/[id]/settings` | Nome, endereço e segredo do webhook, eliminar |
+| `/services` | Serviços próprios e envio para aprovação |
+
+Depois de entrar há só o quadro, de um lado ao outro do ecrã. A barra de serviços flutua à esquerda e pode ser minimizada. Aqui os utilizadores só ligam e desligam serviços; alterá-los é trabalho do `web-admin`.
+
+Não existe uma lista de projectos: troca-se de projecto, ou cria-se outro, no selector do canto esquerdo. Credenciais, submissões, definições e serviços próprios ficam escondidos no menu ao lado dele, e têm um botão para voltar ao quadro. O endereço `/projects` leva também ao quadro.
+
+Quem ainda não tem projectos não consegue usar o painel. Em qualquer endereço aparece o ecrã que cria o primeiro.
 
 ## Como o código está organizado
 
@@ -36,12 +41,13 @@ As páginas em `app/` são curtas. Quase tudo vem de dois pacotes partilhados co
 
 O que é só desta aplicação:
 
-- `app/(painel)/`: páginas com a barra de topo. Os parênteses fazem com que o nome não apareça no endereço.
+- `app/(painel)/`: o quadro e as páginas do menu. Os parênteses fazem com que o nome não apareça no endereço.
+- `app/(painel)/_panel/`: o menu (`PanelMenu`), a conta (`AccountMenu`), a moldura das outras páginas (`DetailPage`) e a barra de quem não tem projectos (`AccountBar`).
 - `app/_site/`: cores, letra e botão do modo escuro, iguais no site e no painel. Tem um [README](app/_site/README.md).
-- `app/(painel)/servicos/`: serviços próprios do cliente.
+- `app/(painel)/services/`: serviços próprios do cliente.
 - `app/(apresentacao)/`: página inicial, entrada e registo.
 - `lib/session.ts`: nome do cookie e rotas do backend que esta aplicação pode chamar.
-- `proxy.ts`: envia para `/entrar` quem não tem sessão.
+- `proxy.ts`: envia para `/sign-in` quem não tem sessão.
 - `app/api/session` e `app/api/backend`: a ponte para o backend.
 
 ## Como a sessão funciona
@@ -51,6 +57,10 @@ O que é só desta aplicação:
 3. As páginas chamam `/api/backend/client/...`. O Next.js junta o token e reencaminha o pedido.
 
 Quem decide o acesso aos dados é sempre o backend. O `proxy.ts` só evita mostrar páginas vazias.
+
+## Nome e logótipo
+
+A plataforma chama-se **Ovikele**. O logótipo está em `public/logo.svg` e aparece através do componente `Brand` do [`web-core`](../../packages/web-core/README.md). Os ícones do browser são o `app/favicon.ico`, só com o quadrado central para se ler em tamanho pequeno, e o `app/apple-icon.png`. Os nomes técnicos, como `@nego-ango/react`, não mudaram.
 
 ## Publicar na Vercel
 

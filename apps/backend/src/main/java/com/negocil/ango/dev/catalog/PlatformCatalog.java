@@ -34,6 +34,11 @@ public class PlatformCatalog {
 			.toList();
 	}
 
+	@Transactional(readOnly = true)
+	public boolean exists(UUID id) {
+		return services.findByUuid(id).isPresent();
+	}
+
 	/** Os serviços da plataforma ficam logo aprovados. */
 	public ServiceResponse create(UUID id, ServiceRequest request) {
 		return publish(new CatalogService(id, lookup.group(request.groupId()), null), request);
@@ -49,10 +54,11 @@ public class PlatformCatalog {
 
 	private ServiceResponse publish(CatalogService service, ServiceRequest request) {
 		FormRules.checkDefinitions(request.forms());
-		ServiceVersion version = service.edit(lookup.group(request.groupId()), request.name().strip(), request.logo(),
-				request.forms());
-		// Grava primeiro a versão, porque o serviço passa a apontar para ela.
+		service.edit(lookup.group(request.groupId()), request);
+		// Grava primeiro a versão, porque o serviço passa a apontar para ela. Depois de gravar, é preciso
+		// voltar a lê-la do serviço: num serviço que já existia, o JPA guarda uma cópia do objecto.
 		services.saveAndFlush(service);
+		ServiceVersion version = service.latestVersion();
 		version.approveDirectly();
 		service.markApproved(version);
 		return ServiceResponse.latest(service);

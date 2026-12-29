@@ -51,7 +51,7 @@ export function Board({ flow, onDropItem, onClearSelection }: BoardProps) {
       </ReactFlow>
       {nodes.length === 1 && (
         <p className="pointer-events-none absolute inset-x-0 bottom-10 text-center text-sm text-muted">
-          Arraste um serviço para aqui para começar.
+          Arraste um serviço para aqui, ou clique nele, para começar.
         </p>
       )}
     </div>

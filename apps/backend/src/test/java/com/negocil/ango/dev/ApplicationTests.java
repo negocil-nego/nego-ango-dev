@@ -13,8 +13,8 @@ class ApplicationTests extends IntegrationTest {
 	void loadsTheSeed() {
 		JsonNode catalog = call(HttpMethod.GET, "/api/client/catalog", newClientToken(), null, 200);
 		assertThat(catalog.get("groups")).hasSizeGreaterThanOrEqualTo(5);
-		assertThat(catalog.get("services")).hasSizeGreaterThanOrEqualTo(13);
-		assertThat(catalog.get("forms")).hasSize(3).allSatisfy((form) -> assertThat(form.get("fields")).isNotEmpty());
+		assertThat(catalog.get("services")).hasSizeGreaterThanOrEqualTo(18);
+		assertThat(catalog.get("forms")).hasSize(8).allSatisfy((form) -> assertThat(form.get("fields")).isNotEmpty());
 	}
 
 	@Test

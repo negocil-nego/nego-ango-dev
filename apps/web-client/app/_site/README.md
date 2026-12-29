@@ -1,6 +1,6 @@
 # Partes comuns do site e do painel
 
-O que a página inicial, a documentação e o painel partilham: letra, cores e modo escuro. O painel tem a sua própria barra de topo, o `Shell` do `web-core`.
+O que a página inicial, a documentação e o painel partilham: letra, cores e modo escuro. O painel não usa a barra do site, e muda de modo no menu da conta, `app/(painel)/_panel/AccountMenu.tsx`.
 
 | Ficheiro | Papel |
 | --- | --- |

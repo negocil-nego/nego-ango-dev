@@ -3,15 +3,21 @@
 import type { FieldType, FormField } from "../api/types";
 import { SelectField, TextField } from "../ui";
 import { typeLabels } from "./field-types";
+import { DependenceField } from "./DependenceField";
 import { keyFromName } from "./forms";
+import { isChoice } from "./options";
 import { OptionsField } from "./OptionsField";
+import { SwitchField } from "./SwitchField";
 
 /** As definições de um campo: nome, chave, tipo, ajuda e se é obrigatório. */
 export function FieldEditor({
   field,
+  previous,
   onChange,
 }: {
   field: FormField;
+  /** Os campos que estão antes deste, de que ele pode depender. */
+  previous: FormField[];
   onChange: (field: FormField) => void;
 }) {
   function rename(name: string) {
@@ -20,7 +26,14 @@ export function FieldEditor({
     onChange({ ...field, name, key: automatic ? keyFromName(name) : field.key });
   }
 
-  const options = field.options ?? [];
+  const parent = previous.find(({ id }) => id === field.dependenceFormId);
+
+  function changeType(type: FieldType) {
+    // Um switch precisa de um campo com opções. Sugere o mais próximo.
+    const suggested = parent && isChoice(parent) ? parent : previous.findLast(isChoice);
+    const dependenceFormId = type === "switch" ? suggested?.id : field.dependenceFormId;
+    onChange({ ...field, type, dependenceFormId });
+  }
 
   return (
     <div className="flex flex-col gap-3 border-t border-line px-3 py-3">
@@ -40,7 +53,7 @@ export function FieldEditor({
       <SelectField
         label="Tipo"
         value={field.type}
-        onChange={(event) => onChange({ ...field, type: event.target.value as FieldType })}
+        onChange={(event) => changeType(event.target.value as FieldType)}
       >
         {Object.entries(typeLabels).map(([type, label]) => (
           <option key={type} value={type}>
@@ -50,13 +63,12 @@ export function FieldEditor({
       </SelectField>
       {field.type === "select" && (
         <OptionsField
-          key={field.id}
-          initial={options.map(({ label }) => label).join("\n")}
-          onChange={(labels) =>
-            onChange({ ...field, options: labels.map((label) => ({ label, value: label })) })
-          }
+          options={field.options ?? []}
+          onChange={(options) => onChange({ ...field, options })}
         />
       )}
+      <DependenceField field={field} previous={previous} onChange={onChange} />
+      {field.type === "switch" && <SwitchField field={field} parent={parent} onChange={onChange} />}
       <TextField
         label="Texto de ajuda"
         value={field.helpText ?? ""}

@@ -83,7 +83,7 @@ export function signInWithFirebase(idToken: string) {
 export async function signOut() {
   await request<void>("/api/session", "DELETE").catch(() => undefined);
   // Recarrega a página para não ficar nada da sessão anterior na memória.
-  window.location.assign("/entrar");
+  window.location.assign("/sign-in");
 }
 
 export function errorMessage(error: unknown): string {

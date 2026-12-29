@@ -64,7 +64,7 @@ export async function signInWithPassword(email: string, password: string): Promi
 }
 
 /** Depois de abrir a ligação do email, a pessoa volta à página de entrada. */
-const comeBack = () => ({ url: `${window.location.origin}/entrar` });
+const comeBack = () => ({ url: `${window.location.origin}/sign-in` });
 
 export function sendConfirmation(user: User): Promise<void> {
   return sendEmailVerification(user, comeBack());

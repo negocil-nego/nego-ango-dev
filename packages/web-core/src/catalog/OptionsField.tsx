@@ -1,30 +1,51 @@
 "use client";
 
-import { useState } from "react";
+import type { FieldOption } from "../api/types";
+import { Button } from "../ui";
+import { move } from "./forms";
+import { OptionRow } from "./OptionRow";
+import { newOption } from "./options";
 
-/** As opções de um campo do tipo lista, uma por linha. */
+/** As opções de uma lista, com os botões para acrescentar, ordenar e remover. */
 export function OptionsField({
-  initial,
+  options,
   onChange,
 }: {
-  initial: string;
-  onChange: (labels: string[]) => void;
+  options: FieldOption[];
+  onChange: (options: FieldOption[]) => void;
 }) {
-  // O texto fica aqui, para não perder as linhas vazias enquanto se escreve.
-  const [text, setText] = useState(initial);
   return (
-    <label className="flex flex-col gap-1.5 text-sm font-medium">
-      Opções, uma por linha
-      <textarea
-        rows={4}
-        value={text}
-        className="rounded-md border border-line bg-surface px-3 py-2 font-normal"
-        onChange={(event) => {
-          setText(event.target.value);
-          const labels = event.target.value.split("\n").map((label) => label.trim());
-          onChange([...new Set(labels.filter(Boolean))]);
-        }}
-      />
-    </label>
+    <div className="flex flex-col gap-1.5">
+      <ol className="flex flex-col gap-1.5">
+        {options.map((option, index) => (
+          <OptionRow
+            key={option.id ?? index}
+            option={option}
+            first={index === 0}
+            last={index === options.length - 1}
+            onChange={(next) => onChange(options.with(index, next))}
+            onMove={(step) => onChange(move(options, index, step))}
+            onRemove={() => onChange(options.toSpliced(index, 1))}
+            onPasteLines={(lines) =>
+              onChange(
+                options.toSpliced(
+                  index,
+                  option.label ? 0 : 1,
+                  ...lines.map((line) => newOption(line)),
+                ),
+              )
+            }
+          />
+        ))}
+      </ol>
+      <Button
+        small
+        className="self-start"
+        title="Também pode colar uma lista no nome, com uma opção por linha."
+        onClick={() => onChange([...options, newOption()])}
+      >
+        Adicionar opção
+      </Button>
+    </div>
   );
 }

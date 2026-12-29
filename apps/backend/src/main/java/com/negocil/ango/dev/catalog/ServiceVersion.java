@@ -25,23 +25,27 @@ public class ServiceVersion extends ReviewedEntity {
 
 	private String logo;
 
+	/** Código do serviço para as integrações, como "ZAP_SATELITE". */
+	private String value;
+
 	@JdbcTypeCode(SqlTypes.JSON)
 	private List<FormDefinition> forms;
 
 	protected ServiceVersion() {
 	}
 
-	ServiceVersion(CatalogService service, int number, String name, String logo, List<FormDefinition> forms) {
+	ServiceVersion(CatalogService service, int number, ServiceRequest content) {
 		this.service = service;
 		this.number = number;
-		edit(name, logo, forms);
+		edit(content);
 	}
 
-	final void edit(String name, String logo, List<FormDefinition> forms) {
+	final void edit(ServiceRequest content) {
 		reopen();
-		this.name = name;
-		this.logo = logo;
-		this.forms = forms;
+		name = content.name().strip();
+		logo = content.logo();
+		value = content.value();
+		forms = content.forms();
 	}
 
 	void submit() {
@@ -66,6 +70,10 @@ public class ServiceVersion extends ReviewedEntity {
 
 	public String getLogo() {
 		return logo;
+	}
+
+	public String getValue() {
+		return value;
 	}
 
 	public List<FormDefinition> getForms() {

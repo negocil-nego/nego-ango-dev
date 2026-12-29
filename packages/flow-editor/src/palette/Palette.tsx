@@ -6,7 +6,7 @@ import type { DragItem } from "./drag";
 import { GroupItem, ServiceItem } from "./PaletteItem";
 import { PaletteSection } from "./PaletteSection";
 
-/** Coluna da esquerda: os grupos e os serviços que se podem juntar ao fluxo. */
+/** Coluna da esquerda: os serviços que se podem juntar ao fluxo, por grupo. Largar um serviço no quadro cria o grupo dele. */
 export function Palette({ catalog, onAdd }: { catalog: Catalog; onAdd: (item: DragItem) => void }) {
   const [search, setSearch] = useState("");
   const matches = ({ name }: { name: string }) =>
@@ -17,19 +17,13 @@ export function Palette({ catalog, onAdd }: { catalog: Catalog; onAdd: (item: Dr
 
   return (
     <aside aria-label="Elementos" className="flex flex-col gap-5 overflow-y-auto p-4">
-      <p className="text-xs text-muted">Arraste para o quadro, ou clique para adicionar.</p>
-      <PaletteSection title="Grupos">
-        {[...catalog.groups.map(({ name }) => name), "Grupo vazio"].map((name) => (
-          <GroupItem key={name} name={name} onAdd={onAdd} />
-        ))}
-      </PaletteSection>
       <input
         type="search"
         aria-label="Procurar serviço"
         placeholder="Procurar serviço"
         value={search}
         onChange={(event) => setSearch(event.target.value)}
-        className="h-9 rounded-md border border-line bg-surface px-3 text-sm"
+        className="h-9 shrink-0 rounded-md border border-line bg-surface px-3 text-sm"
       />
       {catalog.groups.map((group) => {
         const services = available.filter(({ groupId }) => groupId === group.id);
@@ -48,6 +42,7 @@ export function Palette({ catalog, onAdd }: { catalog: Catalog; onAdd: (item: Dr
           ))}
         </PaletteSection>
       )}
+      <GroupItem name="Grupo vazio" onAdd={onAdd} />
     </aside>
   );
 }

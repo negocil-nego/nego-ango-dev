@@ -46,14 +46,14 @@ public class CatalogService extends OwnedEntity {
 	}
 
 	/** Altera a versão em curso, ou abre uma nova se a última já foi aprovada. */
-	public ServiceVersion edit(ServiceGroup group, String name, String logo, List<FormDefinition> forms) {
+	public ServiceVersion edit(ServiceGroup group, ServiceRequest content) {
 		ServiceVersion latest = latestVersion();
 		if (latest == null || latest.getStatus() == VersionStatus.APPROVED) {
-			latest = new ServiceVersion(this, versions.size() + 1, name, logo, forms);
+			latest = new ServiceVersion(this, versions.size() + 1, content);
 			versions.add(latest);
 		}
 		else {
-			latest.edit(name, logo, forms);
+			latest.edit(content);
 		}
 		this.group = group;
 		return latest;

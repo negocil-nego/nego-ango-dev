@@ -37,7 +37,7 @@ public class CatalogManager {
 	public ServiceResponse create(User owner, ServiceRequest request) {
 		FormRules.checkDefinitions(request.forms());
 		CatalogService service = new CatalogService(UUID.randomUUID(), lookup.group(request.groupId()), owner);
-		service.edit(service.getGroup(), request.name().strip(), request.logo(), request.forms());
+		service.edit(service.getGroup(), request);
 		services.save(service);
 		return ServiceResponse.latest(service);
 	}
@@ -45,7 +45,7 @@ public class CatalogManager {
 	public ServiceResponse update(User owner, UUID id, ServiceRequest request) {
 		FormRules.checkDefinitions(request.forms());
 		CatalogService service = lookup.owned(owner, id);
-		service.edit(lookup.group(request.groupId()), request.name().strip(), request.logo(), request.forms());
+		service.edit(lookup.group(request.groupId()), request);
 		services.flush();
 		return ServiceResponse.latest(service);
 	}

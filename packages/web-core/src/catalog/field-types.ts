@@ -5,4 +5,5 @@ export const typeLabels: Record<FieldType, string> = {
   number: "Número",
   amount: "Valor em dinheiro",
   select: "Lista de opções",
+  switch: "Lista que muda com outro campo",
 };

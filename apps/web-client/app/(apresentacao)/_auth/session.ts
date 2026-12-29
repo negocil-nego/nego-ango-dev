@@ -6,7 +6,7 @@ import type { User } from "@/lib/firebase";
 export async function openSession(user: User) {
   // `true` pede um token novo. O antigo ainda diria que o email não está confirmado.
   await signInWithFirebase(await user.getIdToken(true));
-  window.location.replace("/painel");
+  window.location.replace("/dashboard");
 }
 
 const messages: Record<string, string> = {

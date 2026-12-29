@@ -2,15 +2,16 @@
 
 import { useState } from "react";
 import type { Catalog, Project } from "@nego-ango/web-core";
-import { Notice } from "@nego-ango/web-core";
 import { Inspector } from "../inspector/Inspector";
 import { EditorContext } from "../nodes";
 import { Palette } from "../palette/Palette";
 import { Board } from "./Board";
 import { PreviewDialog } from "./PreviewDialog";
+import { ResultToast } from "./ResultToast";
 import { Toolbar } from "./Toolbar";
 import { useBoard } from "./useBoard";
 import { useDraft } from "./useDraft";
+import { useKeepVisible } from "./useKeepVisible";
 
 interface EditorProps {
   project: Project;
@@ -24,6 +25,7 @@ export function Editor({ project, catalog, onProjectChange }: EditorProps) {
   const draft = useDraft(project, board.graph, onProjectChange);
   const [preview, setPreview] = useState(false);
   const { group } = board;
+  useKeepVisible(group?.id);
 
   return (
     <EditorContext value={board.context}>
@@ -35,12 +37,10 @@ export function Editor({ project, catalog, onProjectChange }: EditorProps) {
         onSave={() => void draft.save()}
         onPublish={() => void draft.publish()}
       />
-      {draft.result && (
-        <div className="px-4 pt-3">
-          <Notice tone={draft.result.tone}>{draft.result.text}</Notice>
-        </div>
-      )}
-      <div className="grid flex-1 grid-cols-1 lg:min-h-0 lg:basis-0 lg:grid-cols-[16rem_1fr_20rem] lg:grid-rows-[minmax(0,1fr)]">
+      <ResultToast result={draft.result} />
+      <div
+        className={`grid flex-1 grid-cols-1 lg:min-h-0 lg:basis-0 lg:grid-rows-[minmax(0,1fr)] ${group ? "lg:grid-cols-[15rem_1fr_20rem]" : "lg:grid-cols-[15rem_1fr]"}`}
+      >
         <div className="max-h-72 overflow-y-auto border-b border-line lg:max-h-none lg:border-r lg:border-b-0">
           <Palette catalog={catalog} onAdd={board.addFromClick} />
         </div>
@@ -49,11 +49,11 @@ export function Editor({ project, catalog, onProjectChange }: EditorProps) {
           onDropItem={board.addGroup}
           onClearSelection={() => board.setSelectedService(null)}
         />
-        <aside
-          aria-label="Detalhes"
-          className="overflow-y-auto border-t border-line bg-surface lg:border-t-0 lg:border-l"
-        >
-          {group ? (
+        {group && (
+          <aside
+            aria-label="Detalhes"
+            className="overflow-y-auto border-t border-line bg-surface lg:border-t-0 lg:border-l"
+          >
             <Inspector
               key={group.id}
               group={group}
@@ -64,12 +64,8 @@ export function Editor({ project, catalog, onProjectChange }: EditorProps) {
               onRemoveGroup={() => board.removeGroup(group.id)}
               onSelectService={board.setSelectedService}
             />
-          ) : (
-            <p className="p-4 text-sm text-muted">
-              Clique num grupo ou num serviço do quadro para o alterar.
-            </p>
-          )}
-        </aside>
+          </aside>
+        )}
       </div>
       {preview && (
         <PreviewDialog

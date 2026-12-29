@@ -5,26 +5,21 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { signOut, useApi } from "../api/client";
 import type { User } from "../api/types";
-import { Button } from "./index";
+import { Brand, Button } from "./index";
 
 export interface NavItem {
   href: string;
   label: string;
 }
 
-/** Barra de topo e área de conteúdo, iguais nas duas aplicações. */
+/** Barra de topo e área de conteúdo, do web-admin. */
 export function Shell({
   product,
   nav,
-  home = "/",
-  actions,
   children,
 }: {
   product: string;
   nav: NavItem[];
-  home?: string;
-  /** Botões extra, antes do nome da pessoa. */
-  actions?: ReactNode;
   children: ReactNode;
 }) {
   const pathname = usePathname();
@@ -38,8 +33,11 @@ export function Shell({
     <div className="flex min-h-dvh flex-col">
       <header className="border-b border-line bg-surface">
         <div className="flex min-h-14 flex-wrap items-center gap-x-6 gap-y-1 px-4 py-2 sm:px-6">
-          <Link href={home} className="font-semibold tracking-tight">
-            Nego Ango <span className="font-normal text-muted">{product}</span>
+          <Link href="/" className="flex">
+            <Brand>
+              {" "}
+              <span className="font-normal text-muted">{product}</span>
+            </Brand>
           </Link>
           <nav aria-label="Principal" className="order-last flex basis-full gap-1 overflow-x-auto sm:order-none sm:flex-1 sm:basis-0">
             {nav.map(({ href, label }) => (
@@ -54,7 +52,6 @@ export function Shell({
             ))}
           </nav>
           <span className="flex-1 sm:hidden" />
-          {actions}
           <span className="hidden text-sm text-muted sm:inline">{user?.name}</span>
           <Button small variant="ghost" onClick={() => void signOut()}>
             Sair

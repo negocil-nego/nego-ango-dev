@@ -8,7 +8,7 @@ import * as samples from "./samples";
 import { ComponentsTable, OptionsTable } from "./tables";
 
 export const metadata: Metadata = {
-  title: "SDK React Native · Nego Ango",
+  title: "SDK React Native · Ovikele",
   description: "Instalar o SDK React Native e mudar o tema com createTheme.",
 };
 

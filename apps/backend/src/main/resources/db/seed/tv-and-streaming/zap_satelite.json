@@ -1,14 +1,16 @@
 {
     "services": [
         {
-            "id": 13,
+            "id": "auto",
             "uuid": "01a2c16b-c886-7dbd-a395-8ab10ba4b8ac",
             "name": "ZAP SATELITE",
             "logo": "https://nalogoo.com/api/logo/184/Principal.png",
             "is_active": true,
             "value": "ZAP_SATELITE",
-            "groupId": 1,
-            "formIds": []
+            "groupId": 5,
+            "formIds": [
+                1
+            ]
         }
     ],
     "forms": [
@@ -20,9 +22,9 @@
     ],
     "forms-input": [
         {
-            "id": 17,
+            "id": "auto",
             "uuid": "01a2c16b-c887-7304-bca4-1b232c9fdc5b",
-            "formId": 13,
+            "formId": 1,
             "name": "Serviços",
             "key": "service",
             "order": 1,
@@ -68,16 +70,16 @@
             ]
         },
         {
-            "id": 18,
-            "uuid": "01a2c149-6bb8-7ed6-929e-42d22905ba7a",
-            "formId": 13,
+            "id": "auto",
+            "uuid": "01a2c16b-c88e-7b41-9d2f-3c5a7e90b164",
+            "formId": 1,
             "name": "Referência",
             "key": "reference",
-            "order": 3,
+            "order": 2,
             "value": "",
             "type": "text",
             "required": true,
-            "dependenceFormId": "01a2c12d-cfef-78f8-a015-93f69d3e8cc7"
+            "dependenceFormId": "01a2c16b-c887-7304-bca4-1b232c9fdc5b"
         }
     ]
 }

@@ -4,18 +4,19 @@ import com.negocil.ango.dev.auth.Role;
 import com.negocil.ango.dev.auth.User;
 import com.negocil.ango.dev.auth.UserRepository;
 import java.io.IOException;
-import java.io.InputStream;
+import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
-import org.springframework.core.io.ClassPathResource;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
-import tools.jackson.databind.json.JsonMapper;
 
-/** Carrega o nego-seed.json na primeira vez que o backend arranca com a base de dados vazia. */
+/**
+ * Carrega os ficheiros de db/seed ao arrancar. O nego-seed.json só entra com a base de dados vazia. Os serviços
+ * das categorias entram sempre que ainda não existam.
+ */
 @Component
 public class SeedLoader implements ApplicationRunner {
 
@@ -29,31 +30,37 @@ public class SeedLoader implements ApplicationRunner {
 
 	private final PasswordEncoder passwordEncoder;
 
-	private final JsonMapper jsonMapper;
+	private final SeedFiles files;
 
 	public SeedLoader(AngoProperties properties, UserRepository users, CatalogSeeder catalog,
-			PasswordEncoder passwordEncoder, JsonMapper jsonMapper) {
+			PasswordEncoder passwordEncoder, SeedFiles files) {
 		this.properties = properties;
 		this.users = users;
 		this.catalog = catalog;
 		this.passwordEncoder = passwordEncoder;
-		this.jsonMapper = jsonMapper;
+		this.files = files;
 	}
 
 	@Override
 	@Transactional
 	public void run(ApplicationArguments args) throws IOException {
-		if (!properties.seed().enabled() || users.count() > 0) {
+		if (!properties.seed().enabled()) {
 			return;
 		}
-		Seed seed;
-		try (InputStream input = new ClassPathResource("db/seed/nego-seed.json").getInputStream()) {
-			seed = jsonMapper.readValue(input, Seed.class);
+		SeedFiles.Contents contents = files.read();
+		Map<Integer, Seed.SeedGroup> groups = SeedFiles.groups(contents.base());
+		int created = 0;
+		if (users.count() == 0) {
+			createAdmins(contents.base());
+			catalog.createGroups(groups);
+			created += catalog.createMissing(contents.base(), groups);
 		}
-		createAdmins(seed);
-		catalog.create(seed);
-		log.info("Dados iniciais carregados: {} grupos, {} serviços e {} formulários.", seed.serviceGroups().size(),
-				seed.services().size(), seed.forms().size());
+		for (Seed category : contents.categories()) {
+			created += catalog.createMissing(category, groups);
+		}
+		if (created > 0) {
+			log.info("Dados iniciais carregados: {} serviços novos.", created);
+		}
 	}
 
 	private void createAdmins(Seed seed) {

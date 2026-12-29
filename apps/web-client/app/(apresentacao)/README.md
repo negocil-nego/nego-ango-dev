@@ -7,18 +7,18 @@ A página inicial do `web-client`, para quem ainda não tem sessão, com a entra
 | Endereço | O que aparece |
 | --- | --- |
 | `/` | A apresentação |
-| `/entrar` | A apresentação, com a janela de entrada por cima |
-| `/criar-conta` | A apresentação, com a janela de registo por cima |
-| `/recuperar-senha` | A apresentação, com a janela para recuperar a senha |
+| `/sign-in` | A apresentação, com a janela de entrada por cima |
+| `/sign-up` | A apresentação, com a janela de registo por cima |
+| `/reset-password` | A apresentação, com a janela para recuperar a senha |
 
 A apresentação está no `layout.tsx`. No Next.js, o layout continua no ecrã quando se muda entre páginas da mesma pasta, por isso só a janela muda. Como cada janela tem um endereço, o botão de voltar fecha-a e pode enviar-se uma ligação directa para o registo.
 
-Quem já tem sessão e abre um destes endereços vai para `/projectos`. Essa regra está no `proxy.ts`.
+Quem já tem sessão e abre um destes endereços vai para `/projects`. Essa regra está no `proxy.ts`.
 
 ## Ordem de estudo
 
 1. `layout.tsx`: junta as secções da página.
-2. `entrar/`, `criar-conta/` e `recuperar-senha/`: em cada pasta, a página e o formulário dessa janela.
+2. `sign-in/`, `sign-up/` e `reset-password/`: em cada pasta, a página e o formulário dessa janela.
 3. `_auth/AuthDialog.tsx`: a janela em duas colunas. Trata de abrir, fechar e trocar.
 4. `_landing/flow-demo/`: o editor em miniatura. Comece no `FlowDemo.tsx`; o `Board.tsx` é o quadro e o `Phone.tsx` o telemóvel. O estado são os grupos ligados, o serviço escolhido e se o pedido foi enviado. O telemóvel é desenhado a partir desse estado.
 5. [`../_site`](../_site/README.md): a barra de topo, as cores e o modo escuro, partilhados com a documentação.

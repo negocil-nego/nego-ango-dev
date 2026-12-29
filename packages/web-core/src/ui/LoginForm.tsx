@@ -3,14 +3,16 @@
 import { useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { errorMessage, signIn } from "../api/client";
-import { Button, Notice, TextField } from "./index";
+import { Brand, Button, Notice, TextField } from "./index";
 
 export function AuthPage({ title, children }: { title: string; children: ReactNode }) {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-6 px-4 py-12">
       <div>
-        <p className="text-sm font-medium text-link">Nego Ango</p>
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        <p className="text-lg">
+          <Brand size={56} />
+        </p>
+        <h1 className="mt-6 text-2xl font-semibold tracking-tight">{title}</h1>
       </div>
       {children}
     </main>

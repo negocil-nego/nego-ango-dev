@@ -1,14 +1,16 @@
 {
     "services": [
         {
-            "id": 11,
+            "id": "auto",
             "uuid": "01a2c149-6bb5-7f46-9227-b2abb8eb378b",
             "name": "TVCABO",
             "logo": "https://nalogoo.com/api/logo/261/Principal.svg",
             "is_active": true,
             "value": "TVCABO",
-            "groupId": 1,
-            "formIds": []
+            "groupId": 5,
+            "formIds": [
+                1
+            ]
         }
     ],
     "forms": [
@@ -20,9 +22,9 @@
     ],
     "forms-input": [
         {
-            "id": 13,
+            "id": "auto",
             "uuid": "01a2c149-6bb6-76b9-bb5e-5908488a23a7",
-            "formId": 11,
+            "formId": 1,
             "name": "Serviços",
             "key": "service",
             "order": 1,
@@ -38,16 +40,16 @@
             ]
         },
         {
-            "id": 14,
+            "id": "auto",
             "uuid": "01a2c149-6bb8-7ed6-929e-42d22905ba7a",
-            "formId": 11,
+            "formId": 1,
             "name": "Referência",
             "key": "reference",
-            "order": 3,
+            "order": 2,
             "value": "",
             "type": "text",
             "required": true,
-            "dependenceFormId": "01a2c12d-cfef-78f8-a015-93f69d3e8cc7"
+            "dependenceFormId": "01a2c149-6bb6-76b9-bb5e-5908488a23a7"
         }
     ]
 }

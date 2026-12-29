@@ -7,7 +7,7 @@ import { ColorTable, CredentialsStep, SecuritySection, WebhookStep } from "../_d
 import * as samples from "./samples";
 
 export const metadata: Metadata = {
-  title: "SDK React · Nego Ango",
+  title: "SDK React · Ovikele",
   description: "Instalar o SDK React e mudar o tema com createTheme.",
 };
 

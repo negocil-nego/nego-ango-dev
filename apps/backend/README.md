@@ -11,7 +11,7 @@ docker compose up -d       # PostgreSQL e Kafka
 ./mvnw spring-boot:run     # API em http://localhost:8080
 ```
 
-No primeiro arranque, as tabelas são criadas e o `nego-seed.json` é carregado. O administrador local entra com `yango.owner.seed@example.com` e a senha `admin-local-2026`, definida em `application-dev.yaml`.
+No primeiro arranque, as tabelas são criadas e o `nego-seed.json` é carregado. Os serviços das pastas de `db/seed`, como `tv-and-streaming`, entram em qualquer arranque em que ainda não existam. O [README do seed](src/main/resources/db/seed/README.md) explica como acrescentar um. O administrador local entra com `yango.owner.seed@example.com` e a senha `admin-local-2026`, definida em `application-dev.yaml`.
 
 - Documentação da API: http://localhost:8080/swagger-ui.html (só as rotas que não exigem início de sessão)
 - Estado: http://localhost:8080/actuator/health

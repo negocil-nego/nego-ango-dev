@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import type { DemoGroup, DemoService } from "../catalog-data";
+import ovikele from "../logos/ovikele.svg";
 import { PhoneForm } from "./PhoneForm";
 import { PhoneSent } from "./PhoneSent";
 import { PhoneServices } from "./PhoneServices";
@@ -35,7 +37,13 @@ export function Phone({
             ) : (
               <span />
             )}
-            <span className="font-semibold">Loja da Ana</span>
+            <span className="flex flex-col items-center gap-1 font-semibold">
+              Loja da Ana
+              <span className="flex items-center gap-1.5 text-xs text-white/80">
+                <Image src={ovikele} alt="" className="size-4" />
+                Ovikele
+              </span>
+            </span>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto rounded-t-3xl bg-paper px-4 py-5">
             {!selected && <PhoneServices groups={groups} onOpen={onOpen} />}

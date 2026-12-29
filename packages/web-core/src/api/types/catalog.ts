@@ -15,6 +15,8 @@ export interface Service {
   ownerName: string | null;
   name: string;
   logo: string | null;
+  /** Código para as integrações, como "ZAP_SATELITE". */
+  value: string | null;
   forms: FormDefinition[];
   version: number;
   status: ServiceStatus;
@@ -29,6 +31,8 @@ export interface ServiceInput {
   groupId: string;
   name: string;
   logo: string | null;
+  /** Código para as integrações, como "ZAP_SATELITE". */
+  value: string | null;
   forms: FormDefinition[];
 }
 

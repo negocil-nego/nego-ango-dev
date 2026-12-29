@@ -1,5 +1,6 @@
 "use client";
 
+import { Brand } from "@nego-ango/web-core/brand";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef } from "react";
@@ -47,7 +48,9 @@ export function AuthDialog({
       {/* Só o formulário desliza. Se deslizasse a janela toda, a barra tapava os cantos. */}
       <div className="grid max-h-[calc(100dvh-2rem)] lg:h-[46rem] lg:grid-cols-2">
         <div className="flex min-h-0 flex-col overflow-y-auto px-6 pb-8 pt-6 [scrollbar-width:thin] sm:px-8">
-          <p className="text-lg font-semibold tracking-tight">Nego Ango</p>
+          <p className="text-lg">
+            <Brand size={44} />
+          </p>
           <div className="mx-auto my-auto w-full max-w-sm pt-8">
             <h2 id={titleId} className="text-3xl font-semibold">
               {title}

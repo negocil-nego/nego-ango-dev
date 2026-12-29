@@ -2,6 +2,7 @@ package com.negocil.ango.dev.catalog;
 
 import com.negocil.ango.dev.common.ApiException;
 import java.math.BigDecimal;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -34,25 +35,37 @@ public final class FormRules {
 				throw ApiException
 					.invalid("O formulário \"%s\" repete a chave \"%s\".".formatted(formName, field.key()));
 			}
-			if (field.type() == FieldType.SELECT && (field.options() == null || field.options().isEmpty())) {
-				throw ApiException.invalid("O campo \"%s\" precisa de pelo menos uma opção.".formatted(field.name()));
-			}
 		}
+		FieldRules.check(formName, fields);
 	}
 
-	/** Valida os valores submetidos e devolve só os que pertencem ao formulário. */
+	/**
+	 * Valida os valores submetidos e devolve só os que pertencem ao formulário. Um campo que depende
+	 * de outro por preencher é ignorado, porque a pessoa não o pôde preencher.
+	 */
 	public static Map<String, String> checkValues(FormDefinition form, Map<String, String> values) {
 		Map<String, String> accepted = new LinkedHashMap<>();
 		Map<String, String> errors = new LinkedHashMap<>();
+		Set<String> filled = new HashSet<>();
+		Map<String, FormField.Option> chosen = new HashMap<>();
 		for (FormField field : form.fields()) {
+			if (field.dependenceFormId() != null && !filled.contains(field.dependenceFormId())) {
+				continue;
+			}
 			String raw = values.get(field.key());
 			String value = (raw != null) ? raw.strip() : "";
-			String error = checkValue(field, value);
+			List<FormField.Option> options = field.optionsFor(chosen.get(field.dependenceFormId()));
+			String error = checkValue(field, value, options);
 			if (error != null) {
 				errors.put(field.key(), error);
 			}
 			else if (!value.isEmpty()) {
 				accepted.put(field.key(), value);
+				filled.add(field.id());
+				options.stream()
+					.filter((option) -> option.value().equals(value))
+					.findFirst()
+					.ifPresent((option) -> chosen.put(field.id(), option));
 			}
 		}
 		if (!errors.isEmpty()) {
@@ -61,7 +74,7 @@ public final class FormRules {
 		return accepted;
 	}
 
-	private static String checkValue(FormField field, String value) {
+	private static String checkValue(FormField field, String value, List<FormField.Option> options) {
 		if (value.isEmpty()) {
 			return field.required() ? "Preencha este campo." : null;
 		}
@@ -73,7 +86,7 @@ public final class FormRules {
 			case NUMBER -> value.matches("-?\\d+(\\.\\d+)?") ? null : "Indique um número válido.";
 			case AMOUNT -> (value.matches("\\d+(\\.\\d{1,2})?") && new BigDecimal(value).signum() > 0) ? null
 					: "Indique um valor válido.";
-			case SELECT -> field.options().stream().anyMatch((option) -> option.value().equals(value)) ? null
+			case SELECT, SWITCH -> options.stream().anyMatch((option) -> option.value().equals(value)) ? null
 					: "Escolha uma opção.";
 		};
 	}

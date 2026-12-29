@@ -8,12 +8,13 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 import com.negocil.ango.dev.auth.UserRepository;
-import com.negocil.ango.dev.catalog.FormTemplate;
 import com.negocil.ango.dev.catalog.FormTemplateRepository;
 import com.negocil.ango.dev.catalog.PlatformCatalog;
+import com.negocil.ango.dev.catalog.ServiceGroup;
 import com.negocil.ango.dev.catalog.ServiceGroupRepository;
 import com.negocil.ango.dev.catalog.ServiceRequest;
 import java.time.Duration;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.boot.DefaultApplicationArguments;
@@ -23,7 +24,7 @@ import tools.jackson.databind.json.JsonMapper;
 class SeedLoaderTests {
 
 	@Test
-	void loadsNegoSeedWithAutoIds() throws Exception {
+	void loadsEverySeedFileWithAutoIds() throws Exception {
 		AngoProperties properties = new AngoProperties(new AngoProperties.Jwt("secret", Duration.ofHours(1)),
 				new AngoProperties.Seed(true, "admin-local-2026"),
 				new AngoProperties.Webhooks(false, Duration.ofSeconds(5)),
@@ -36,18 +37,19 @@ class SeedLoaderTests {
 		PasswordEncoder encoder = mock(PasswordEncoder.class);
 		given(users.count()).willReturn(0L);
 		given(encoder.encode("admin-local-2026")).willReturn("hash");
-		given(forms.save(any(FormTemplate.class))).willAnswer((invocation) -> invocation.getArgument(0));
+		given(groups.findByUuid(any())).willReturn(Optional.of(mock(ServiceGroup.class)));
 
 		SeedLoader loader = new SeedLoader(properties, users, new CatalogSeeder(groups, forms, catalog),
-				encoder, JsonMapper.builder().build());
+				encoder, new SeedFiles(JsonMapper.builder().build()));
 		loader.run(new DefaultApplicationArguments());
 
 		verify(users, times(1)).save(any());
 		verify(groups, times(5)).save(any());
-		verify(forms, times(3)).save(any());
+		// O teste não guarda nada, por isso cada serviço volta a gravar os seus formulários.
+		verify(forms, times(20)).save(any());
 
 		ArgumentCaptor<ServiceRequest> requests = ArgumentCaptor.forClass(ServiceRequest.class);
-		verify(catalog, times(13)).create(any(), requests.capture());
+		verify(catalog, times(18)).create(any(), requests.capture());
 		assertThat(requests.getAllValues()).allSatisfy((request) -> {
 			assertThat(request.groupId()).isNotNull();
 			assertThat(request.forms()).isNotEmpty();

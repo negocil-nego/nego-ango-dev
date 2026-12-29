@@ -10,7 +10,7 @@ export function sessionGuard(options: SessionOptions, publicPaths: string[], hom
   return (request: NextRequest) => {
     const signedIn = request.cookies.has(options.cookieName);
     const isPublic = publicPaths.includes(request.nextUrl.pathname);
-    if (!signedIn && !isPublic) return NextResponse.redirect(new URL("/entrar", request.url));
+    if (!signedIn && !isPublic) return NextResponse.redirect(new URL("/sign-in", request.url));
     if (signedIn && isPublic) return NextResponse.redirect(new URL(home, request.url));
     return NextResponse.next();
   };

@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import type { FlowGraph, Project } from "@nego-ango/web-core";
 import { api, errorMessage, fieldErrorsOf } from "@nego-ango/web-core";
+import { setUnsaved } from "../projects/unsaved";
 
-type Result = { tone: "good" | "bad"; text: string };
+export type Result = { tone: "good" | "bad"; text: string };
 
 /** Guarda e publica o fluxo, e avisa antes de se perder trabalho por guardar. */
 export function useDraft(
@@ -19,10 +20,21 @@ export function useDraft(
 
   useEffect(() => {
     if (!dirty) return;
+    setUnsaved(true);
     const warn = (event: BeforeUnloadEvent) => event.preventDefault();
     window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
+    return () => {
+      setUnsaved(false);
+      window.removeEventListener("beforeunload", warn);
+    };
   }, [dirty]);
+
+  // A confirmação desaparece sozinha; um erro fica até à próxima tentativa.
+  useEffect(() => {
+    if (result?.tone !== "good") return;
+    const timer = setTimeout(() => setResult(null), 4000);
+    return () => clearTimeout(timer);
+  }, [result]);
 
   async function run(action: () => Promise<string>) {
     setBusy(true);
