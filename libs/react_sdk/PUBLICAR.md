@@ -1,6 +1,6 @@
 # Publicar o SDK React no npm
 
-Execute os comandos no Terminal, por esta ordem. Se um falhar, pare e veja [Se algo falhar](#se-algo-falhar).
+Execute os comandos no PowerShell, por esta ordem, a começar na raiz do repositório (a pasta que contém `libs`). Se um falhar, pare e veja [Se algo falhar](#se-algo-falhar).
 
 Um número de versão publicado **nunca mais pode ser usado**, mesmo que apague a versão. Para corrigir algo, publica-se uma versão nova.
 
@@ -13,14 +13,13 @@ Um número de versão publicado **nunca mais pode ser usado**, mesmo que apague 
 3. Crie a organização em https://www.npmjs.com/org/create, com o nome `nego-ango` e o plano gratuito, **Unlimited public packages**. O nome tem de ser exactamente este, porque é o início do nome dos pacotes.
 4. Entre no Terminal. O comando abre o navegador:
 
-```bash
+```powershell
 npm login
 ```
 
 **2. Guardar no GitHub.**
 
-```bash
-cd ~/Documents/projectos/nego-ango-dev
+```powershell
 git add libs/react_sdk
 git commit -m "release: @nego-ango/react 0.1.0"
 git push
@@ -28,20 +27,20 @@ git push
 
 **3. Instalar as dependências.**
 
-```bash
-cd ~/Documents/projectos/nego-ango-dev/libs/react_sdk
+```powershell
+cd libs/react_sdk
 pnpm install
 ```
 
 **4. Simular.** Corre os testes, compila e mostra os ficheiros do pacote. Não envia nada. Tem de acabar em `+ @nego-ango/react@0.1.0`.
 
-```bash
+```powershell
 npm publish --dry-run
 ```
 
 **5. Publicar.** O npm pede para confirmar a identidade no navegador.
 
-```bash
+```powershell
 npm publish
 ```
 
@@ -49,7 +48,11 @@ npm publish
 
 ## Versões seguintes
 
-**1. Subir a versão.** Escolha um dos comandos, dentro de `libs/react_sdk`:
+**1. Subir a versão.** Na raiz do repositório, entre na pasta do SDK e escolha um dos comandos:
+
+```powershell
+cd libs/react_sdk
+```
 
 | O que mudou | Comando | Exemplo |
 | --- | --- | --- |
@@ -61,8 +64,8 @@ A partir da 1.0.0, o que obriga a mudar o código de quem usa pede `major`.
 
 **2. Guardar e publicar.** O último comando envia o `main` para o branch `deploy/lib-react`, e o GitHub Actions testa e publica. Troque o número pelo da versão nova.
 
-```bash
-cd ~/Documents/projectos/nego-ango-dev
+```powershell
+cd ../..
 git add libs/react_sdk
 git commit -m "release: @nego-ango/react 0.1.1"
 git push origin main
@@ -81,4 +84,4 @@ Na primeira vez, é preciso [autorizar o repositório](../../.github/workflows/R
 | `E404` ou `Scope not found` ao publicar | A organização `nego-ango` não existe, ou a sua conta não pertence a ela. Confirme a conta com `npm whoami` |
 | `E403` a pedir autenticação de dois factores | Active-a em **Account**, no site do npm, e repita |
 | `You cannot publish over the previously published versions` | Suba a versão e recomece |
-| Publicou uma versão com erro | Publique uma correcção e avise quem usa a antiga: `npm deprecate @nego-ango/react@0.1.0 "Use a 0.1.1"`. Nas primeiras 72 horas também a pode [retirar](https://docs.npmjs.com/policies/unpublish) |
+| Publicou uma versão com erro | Publique uma correcção e avise quem usa a antiga: `npm deprecate "@nego-ango/react@0.1.0" "Use a 0.1.1"`. Nas primeiras 72 horas também a pode [retirar](https://docs.npmjs.com/policies/unpublish) |

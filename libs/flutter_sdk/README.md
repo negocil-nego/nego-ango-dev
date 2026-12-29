@@ -20,7 +20,7 @@ if (submission != null) {
 }
 ```
 
-O bottom sheet mostra primeiro os serviços, separados por grupo. Ao tocar num serviço, abre o formulário. A função termina quando a pessoa fecha, e devolve `null` se nada foi enviado.
+O bottom sheet mostra primeiro os serviços, separados por grupo. Ao tocar num serviço, abre o formulário. Um campo que depende de outro só se pode preencher depois dele, e as listas `switch` (`FieldType.dependentSelect`) mudam com a escolha feita. A função termina quando a pessoa fecha, e devolve `null` se nada foi enviado.
 
 Requer Flutter 3.47 ou superior. No Android, a versão de produção precisa da permissão `android.permission.INTERNET` no `AndroidManifest.xml`.
 
@@ -81,7 +81,7 @@ Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. Leia por esta 
 
 1. `models/`: a forma dos dados que vêm do backend.
 2. `client/`: os dois pedidos HTTP e a tradução dos erros.
-3. `validation.dart`: as regras dos campos.
+3. `dependence.dart` e `validation.dart`: que campos já se podem preencher, com que opções, e as regras de cada valor.
 4. `theme/`: o `ThemeData` claro e o escuro, com as cores, os botões e os campos em ficheiros separados.
 5. `widgets/`: as peças visuais, como os cartões, o cabeçalho e as mensagens.
 6. `form/`: o formulário. O `form_screen_state.dart` guarda o que está preenchido e faz o envio.

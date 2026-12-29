@@ -1,14 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../dependence.dart';
 import '../models/models.dart';
-import '../widgets/cards.dart';
 import '../widgets/text_styles.dart';
+import 'field_input.dart';
+import 'field_options.dart';
 
 /// Um campo do formulário: nome, controlo, ajuda e erro.
 class FormFieldView extends StatelessWidget {
   const FormFieldView({
     super.key,
     required this.field,
+    required this.state,
     required this.controller,
     required this.enabled,
     required this.onChanged,
@@ -16,6 +19,7 @@ class FormFieldView extends StatelessWidget {
   });
 
   final FormFieldInfo field;
+  final FieldState state;
   final TextEditingController controller;
   final bool enabled;
   final VoidCallback onChanged;
@@ -24,24 +28,49 @@ class FormFieldView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // Um campo à espera de outro não mostra erros, porque ainda não se pode corrigir.
+    final error = state.ready ? this.error : null;
+    final waiting = state.ready
+        ? null
+        : 'Preencha primeiro “${state.waitingFor}”';
     final label = field.required ? field.name : '${field.name} (opcional)';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ExcludeSemantics(child: Text(label, style: theme.textTheme.titleSmall)),
         const SizedBox(height: 8),
-        if (field.type == FieldType.select) ...[
-          Semantics(container: true, label: label, child: _options()),
+        if (field.type.isChoice) ...[
+          Semantics(
+            container: true,
+            label: label,
+            child: FieldOptions(
+              options: state.options,
+              waiting: waiting,
+              controller: controller,
+              enabled: enabled,
+              onChanged: onChanged,
+            ),
+          ),
           if (error != null)
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Text(
-                error!,
+                error,
                 style: TextStyle(color: theme.colorScheme.error, fontSize: 13),
               ),
             ),
         ] else
-          Semantics(label: label, child: _input()),
+          Semantics(
+            label: label,
+            child: FieldInput(
+              field: field,
+              waiting: waiting,
+              controller: controller,
+              enabled: enabled,
+              onChanged: onChanged,
+              error: error,
+            ),
+          ),
         if (field.helpText != null)
           Padding(
             padding: const EdgeInsets.only(top: 6),
@@ -51,40 +80,6 @@ class FormFieldView extends StatelessWidget {
             ),
           ),
       ],
-    );
-  }
-
-  Widget _options() => Column(
-    spacing: 10,
-    children: [
-      for (final option in field.options)
-        RadioCard(
-          label: option.label,
-          selected: controller.text == option.value,
-          onTap: enabled
-              ? () {
-                  controller.text = option.value;
-                  onChanged();
-                }
-              : null,
-        ),
-    ],
-  );
-
-  Widget _input() {
-    return TextField(
-      controller: controller,
-      enabled: enabled,
-      onChanged: (_) => onChanged(),
-      autocorrect: false,
-      textInputAction: TextInputAction.next,
-      keyboardType: field.type == FieldType.text
-          ? TextInputType.text
-          : TextInputType.numberWithOptions(
-              decimal: true,
-              signed: field.type == FieldType.number,
-            ),
-      decoration: InputDecoration(errorText: error, errorMaxLines: 3),
     );
   }
 }

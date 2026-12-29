@@ -36,9 +36,9 @@ class FormScreenState extends State<FormScreen> {
   });
 
   void _changed(FormFieldInfo field) => setState(() {
-    _idempotencyKey = null;
-    _errors = {..._errors}..remove(field.key);
-    _failure = null;
+    final cleared = _values.clearStaleChoices(_form!)..add(field.key);
+    _errors = {..._errors}..removeWhere((key, _) => cleared.contains(key));
+    _failure = _idempotencyKey = null;
   });
 
   Future<void> _submit() async {

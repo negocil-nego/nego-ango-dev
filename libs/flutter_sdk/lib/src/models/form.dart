@@ -1,25 +1,6 @@
+import 'field_option.dart';
+import 'field_type.dart';
 import 'json.dart';
-
-enum FieldType {
-  text,
-  number,
-  amount,
-  select;
-
-  /// Um tipo que esta versão não conheça aparece como texto.
-  static FieldType parse(Object? name) =>
-      values.asNameMap()[name] ?? FieldType.text;
-}
-
-class FieldOption {
-  const FieldOption({required this.label, required this.value});
-
-  FieldOption.fromJson(Json json)
-    : this(label: json['label'] as String, value: json['value'] as String);
-
-  final String label;
-  final String value;
-}
 
 class FormFieldInfo {
   const FormFieldInfo({
@@ -31,6 +12,8 @@ class FormFieldInfo {
     this.value,
     this.helpText,
     this.options = const [],
+    this.dependenceFormId,
+    this.switchCases = const [],
   });
 
   FormFieldInfo.fromJson(Json json)
@@ -43,6 +26,8 @@ class FormFieldInfo {
         value: json['value'] as String?,
         helpText: json['helpText'] as String?,
         options: listFrom(json['options'], FieldOption.fromJson),
+        dependenceFormId: json['dependenceFormId'] as String?,
+        switchCases: listFrom(json['switch'], SwitchCase.fromJson),
       );
 
   final String id;
@@ -57,6 +42,12 @@ class FormFieldInfo {
   final String? value;
   final String? helpText;
   final List<FieldOption> options;
+
+  /// Id do campo que tem de estar preenchido antes deste.
+  final String? dependenceFormId;
+
+  /// Só no tipo [FieldType.dependentSelect].
+  final List<SwitchCase> switchCases;
 }
 
 class ServiceForm {

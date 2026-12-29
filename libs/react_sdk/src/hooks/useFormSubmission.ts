@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { asNegoAngoError } from "../client/index.js";
 import type { NegoAngoError } from "../client/index.js";
+import { clearStaleChoices, fieldStates } from "../dependence.js";
 import type { ServiceForm, Submission } from "../types.js";
 import { validateForm } from "../validation.js";
 import { createIdempotencyKey } from "./idempotencyKey.js";
@@ -16,7 +17,10 @@ export interface FormSubmissionOptions {
 /** Guarda os valores e os erros de um formulário, valida-o e envia-o. */
 export function useFormSubmission({ form, onSubmit, onDone, onError }: FormSubmissionOptions) {
   const [values, setValues] = useState<Record<string, string>>(() =>
-    Object.fromEntries(form.fields.map((field) => [field.key, field.value ?? ""])),
+    clearStaleChoices(
+      form,
+      Object.fromEntries(form.fields.map((field) => [field.key, field.value ?? ""])),
+    ),
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [failure, setFailure] = useState<string | null>(null);
@@ -35,8 +39,14 @@ export function useFormSubmission({ form, onSubmit, onDone, onError }: FormSubmi
 
   function change(key: string, value: string) {
     idempotencyKey.current = null;
-    setValues((current) => ({ ...current, [key]: value }));
-    setErrors(({ [key]: _removed, ...rest }) => rest);
+    const update = (current: Record<string, string>) =>
+      clearStaleChoices(form, { ...current, [key]: value });
+    const next = update(values);
+    setValues(update);
+    // Um campo que mudou, ou que foi limpo por causa deste, deixa de ter erro.
+    setErrors((current) =>
+      Object.fromEntries(Object.entries(current).filter(([name]) => next[name] === values[name])),
+    );
   }
 
   async function submit(event: FormEvent) {
@@ -66,5 +76,5 @@ export function useFormSubmission({ form, onSubmit, onDone, onError }: FormSubmi
     }
   }
 
-  return { values, errors, failure, sending, change, submit };
+  return { values, states: fieldStates(form, values), errors, failure, sending, change, submit };
 }

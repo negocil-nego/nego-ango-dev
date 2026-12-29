@@ -90,7 +90,14 @@ Todos os pedidos levam os cabeçalhos `X-Api-Key` e `X-Api-Password`. O backend 
 - `GET /api/public/projects/{projectId}` devolve `{ id, name, groups: [{ id, name, services: [{ id, name, logo, forms: [{ id, name, fields }] }] }] }`, já pela ordem de apresentação.
 - `POST /api/public/projects/{projectId}/submissions` recebe `{ serviceId, formId, values, metadata }` e devolve `{ submissionId }`. Dois pedidos com o mesmo `Idempotency-Key` contam como um.
 
-Cada campo tem `id`, `name`, `key`, `type` (`text`, `number`, `amount` ou `select`), `required` e, opcionalmente, `value`, `helpText` e `options`. Os tipos completos estão em `src/types.ts`.
+Cada campo tem `id`, `name`, `key`, `type` (`text`, `number`, `amount`, `select` ou `switch`), `required` e, opcionalmente, `value`, `helpText` e `options`. Os tipos completos estão em `src/types.ts`.
+
+### Campos dependentes
+
+- `dependenceFormId` é o `id` do campo que tem de estar preenchido antes. Até lá, o campo aparece bloqueado, com a indicação do que falta.
+- Um campo `switch` é uma lista cujas opções mudam com o campo de que depende: `switch: [{ optionId, options }]`. Quando essa escolha muda, as opções mudam também e a escolha anterior é limpa, se já não existir.
+
+O SDK trata disto sozinho. Numa interface própria, com `createClient`, tem de aplicar as mesmas regras. O backend volta a verificá-las na submissão.
 
 | Estado | Significado |
 | --- | --- |
@@ -105,7 +112,7 @@ Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. Leia por esta 
 
 1. `types.ts`: a forma dos dados que vêm do backend.
 2. `client/`: os dois pedidos HTTP e a tradução dos erros. Não usa React.
-3. `validation.ts`: as regras dos campos.
+3. `dependence.ts` e `validation.ts`: que campos já se podem preencher, com que opções, e as regras de cada valor.
 4. `theme/`: as cores, o `createTheme` e a escolha entre claro e escuro.
 5. `styles/`: os estilos feitos a partir do tema, separados em moldura, botões e campos.
 6. `components/`: as peças que se repetem, como o cabeçalho, um campo e o logótipo.

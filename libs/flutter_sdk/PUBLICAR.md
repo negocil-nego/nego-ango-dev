@@ -1,6 +1,6 @@
 # Publicar o SDK Flutter no pub.dev
 
-Execute os comandos no Terminal, por esta ordem. Se um falhar, pare e veja [Se algo falhar](#se-algo-falhar).
+Execute os comandos no PowerShell, por esta ordem, a começar na raiz do repositório (a pasta que contém `libs`). Se um falhar, pare e veja [Se algo falhar](#se-algo-falhar).
 
 Uma versão publicada **não se pode apagar nem substituir**. Para corrigir algo, publica-se uma versão nova.
 
@@ -8,14 +8,13 @@ Uma versão publicada **não se pode apagar nem substituir**. Para corrigir algo
 
 **1. Entrar na conta Google.** O comando mostra um endereço. Abra-o no Chrome, escolha a conta que vai ser dona do pacote e clique em **Permitir**. Só é preciso uma vez.
 
-```bash
+```powershell
 dart pub login
 ```
 
 **2. Guardar no GitHub.**
 
-```bash
-cd ~/Documents/projectos/nego-ango-dev
+```powershell
 git add libs/flutter_sdk
 git commit -m "release: nego_ango_flutter 0.1.0"
 git push
@@ -23,8 +22,8 @@ git push
 
 **3. Verificar.** Os testes têm de passar.
 
-```bash
-cd ~/Documents/projectos/nego-ango-dev/libs/flutter_sdk
+```powershell
+cd libs/flutter_sdk
 flutter pub get
 flutter analyze
 flutter test
@@ -32,13 +31,13 @@ flutter test
 
 **4. Simular.** Não envia nada. Tem de aparecer `Package has 0 warnings`.
 
-```bash
+```powershell
 flutter pub publish --dry-run
 ```
 
 **5. Publicar.** Confira a versão e responda `y`.
 
-```bash
+```powershell
 flutter pub publish
 ```
 
@@ -48,8 +47,8 @@ flutter pub publish
 
 **1. Subir a versão.** Escolha um dos comandos:
 
-```bash
-cd ~/Documents/projectos/nego-ango-dev/libs/flutter_sdk
+```powershell
+cd libs/flutter_sdk
 dart pub bump patch
 ```
 
@@ -71,8 +70,8 @@ A partir da 1.0.0, o que obriga a mudar o código de quem usa pede `major`.
 
 **3. Guardar e publicar.** O último comando envia o `main` para o branch `deploy/lib-flutter`, e o GitHub Actions testa e publica. Troque o número pelo da versão nova.
 
-```bash
-cd ~/Documents/projectos/nego-ango-dev
+```powershell
+cd ../..
 git add libs/flutter_sdk
 git commit -m "release: nego_ango_flutter 0.1.1"
 git push origin main

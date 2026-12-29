@@ -9,12 +9,18 @@ String normalizeValue(FormFieldInfo field, String raw) {
   return switch (field.type) {
     FieldType.number || FieldType.amount =>
       value.replaceAll(RegExp(r'\s'), '').replaceFirst(',', '.'),
-    FieldType.text || FieldType.select => value,
+    _ => value,
   };
 }
 
 /// Devolve a mensagem de erro, ou null quando o valor serve.
-String? validateField(FormFieldInfo field, String raw) {
+///
+/// [options] são as opções visíveis. Só é preciso indicá-las num switch.
+String? validateField(
+  FormFieldInfo field,
+  String raw, {
+  List<FieldOption>? options,
+}) {
   final value = normalizeValue(field, raw);
   if (value.isEmpty) return field.required ? 'Preencha este campo.' : null;
 
@@ -22,13 +28,14 @@ String? validateField(FormFieldInfo field, String raw) {
     FieldType.text => true,
     FieldType.number => _number.hasMatch(value),
     FieldType.amount => _amount.hasMatch(value) && double.parse(value) > 0,
-    FieldType.select => field.options.any((option) => option.value == value),
+    FieldType.select || FieldType.dependentSelect =>
+      (options ?? field.options).any((option) => option.value == value),
   };
   if (valid) return null;
 
   return switch (field.type) {
     FieldType.amount => 'Indique um valor válido, sem separador de milhares. Por exemplo: 1500,00.',
-    FieldType.select => 'Escolha uma opção.',
+    FieldType.select || FieldType.dependentSelect => 'Escolha uma opção.',
     _ => 'Indique um número válido.',
   };
 }

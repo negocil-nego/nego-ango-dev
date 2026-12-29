@@ -1,24 +1,29 @@
 import { useStyles } from "../styles/index.js";
+import type { FieldState } from "../dependence.js";
 import type { FormField } from "../types.js";
 import { FieldInput } from "./FieldInput.js";
 
 interface FieldProps {
   id: string;
   field: FormField;
+  state: FieldState;
   value: string;
   error?: string;
   disabled: boolean;
   onChange: (value: string) => void;
 }
 
-export function Field({ id, field, value, error, disabled, onChange }: FieldProps) {
+export function Field(props: FieldProps) {
+  const { id, field, state, value, onChange } = props;
+  // Um campo à espera de outro não mostra erros, porque ainda não se pode corrigir.
+  const error = state.ready ? props.error : undefined;
   const styles = useStyles();
   const describedBy =
     [field.helpText && `${id}-help`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
   const input = {
     id,
     value,
-    disabled,
+    disabled: props.disabled || !state.ready,
     required: field.required,
     "aria-invalid": error ? true : undefined,
     "aria-describedby": describedBy,
@@ -31,7 +36,7 @@ export function Field({ id, field, value, error, disabled, onChange }: FieldProp
         {field.name}
         {!field.required && " (opcional)"}
       </label>
-      <FieldInput field={field} input={input} onChange={onChange} />
+      <FieldInput field={field} state={state} input={input} onChange={onChange} />
       {field.helpText && (
         <small id={`${id}-help`} style={styles.help}>
           {field.helpText}

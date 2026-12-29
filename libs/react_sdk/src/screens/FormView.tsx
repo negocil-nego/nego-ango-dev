@@ -8,7 +8,7 @@ import { useStyles } from "../styles/index.js";
 export function FormView(props: FormSubmissionOptions) {
   const styles = useStyles();
   const idPrefix = useId();
-  const { values, errors, failure, sending, change, submit } = useFormSubmission(props);
+  const { values, states, errors, failure, sending, change, submit } = useFormSubmission(props);
 
   return (
     <form onSubmit={submit} noValidate>
@@ -17,6 +17,7 @@ export function FormView(props: FormSubmissionOptions) {
           key={field.id}
           id={`${idPrefix}-${field.key}`}
           field={field}
+          state={states.get(field.id)!}
           value={values[field.key] ?? ""}
           error={errors[field.key]}
           disabled={sending}

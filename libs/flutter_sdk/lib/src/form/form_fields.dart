@@ -24,21 +24,25 @@ class FormFields extends StatelessWidget {
   final ValueChanged<FormFieldInfo> onChanged;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      for (final field in form.fields)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 20),
-          child: FormFieldView(
-            key: ValueKey('${form.id}:${field.id}'),
-            field: field,
-            controller: values.controller(form, field),
-            error: errors[field.key],
-            enabled: enabled,
-            onChanged: () => onChanged(field),
+  Widget build(BuildContext context) {
+    final states = values.states(form);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final field in form.fields)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 20),
+            child: FormFieldView(
+              key: ValueKey('${form.id}:${field.id}'),
+              field: field,
+              state: states[field.id]!,
+              controller: values.controller(form, field),
+              error: errors[field.key],
+              enabled: enabled,
+              onChanged: () => onChanged(field),
+            ),
           ),
-        ),
-    ],
-  );
+      ],
+    );
+  }
 }

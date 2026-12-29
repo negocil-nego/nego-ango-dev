@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { asNegoAngoError } from '../client';
 import type { NegoAngoError } from '../client';
+import { clearStaleChoices, fieldStates } from '../dependence';
 import type { ServiceForm, Submission } from '../types';
 import { validateForm } from '../validation';
 import { createIdempotencyKey } from './idempotencyKey';
@@ -26,8 +27,11 @@ export function useFormSubmission({
   onError,
 }: FormSubmissionOptions) {
   const [values, setValues] = useState<Record<string, string>>(() =>
-    Object.fromEntries(
-      form.fields.map((field) => [field.key, field.value ?? ''])
+    clearStaleChoices(
+      form,
+      Object.fromEntries(
+        form.fields.map((field) => [field.key, field.value ?? ''])
+      )
     )
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -46,8 +50,16 @@ export function useFormSubmission({
 
   function change(key: string, value: string) {
     idempotencyKey.current = null;
-    setValues((current) => ({ ...current, [key]: value }));
-    setErrors(({ [key]: _removed, ...others }) => others);
+    const update = (current: Record<string, string>) =>
+      clearStaleChoices(form, { ...current, [key]: value });
+    const next = update(values);
+    setValues(update);
+    // Um campo que mudou, ou que foi limpo por causa deste, deixa de ter erro.
+    setErrors((current) =>
+      Object.fromEntries(
+        Object.entries(current).filter(([name]) => next[name] === values[name])
+      )
+    );
     setFailure(null);
   }
 
@@ -78,5 +90,6 @@ export function useFormSubmission({
     }
   }
 
-  return { values, errors, failure, change, submit };
+  const states = fieldStates(form, values);
+  return { values, states, errors, failure, change, submit };
 }

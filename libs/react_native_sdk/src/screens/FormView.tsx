@@ -12,7 +12,7 @@ export interface FormViewProps extends FormSubmissionOptions {
 /** Os campos de um formulário e o botão de envio. */
 export function FormView({ sending, ...submission }: FormViewProps) {
   const { colors } = useTheme();
-  const { values, errors, failure, change, submit } =
+  const { values, states, errors, failure, change, submit } =
     useFormSubmission(submission);
 
   return (
@@ -21,6 +21,7 @@ export function FormView({ sending, ...submission }: FormViewProps) {
         <Field
           key={field.id}
           field={field}
+          state={states.get(field.id)!}
           value={values[field.key] ?? ''}
           error={errors[field.key]}
           disabled={sending}

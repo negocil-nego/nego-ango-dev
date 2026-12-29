@@ -1,30 +1,38 @@
-import { StyleSheet, View } from 'react-native';
-import type { FormField } from '../types';
+import { StyleSheet, Text, View } from 'react-native';
+import { useTheme } from '../theme';
+import type { FieldOption } from '../types';
 import { RadioCard } from './RadioCard';
 
 interface OptionListProps {
-  field: FormField;
+  options: FieldOption[];
+  /** O que falta preencher antes de haver opções. */
+  waiting?: string;
   label: string;
   value: string;
   disabled: boolean;
   onChange: (value: string) => void;
 }
 
-/** As opções de um campo do tipo lista. */
+/** As opções de um campo dos tipos select e switch. */
 export function OptionList({
-  field,
+  options,
+  waiting,
   label,
   value,
   disabled,
   onChange,
 }: OptionListProps) {
+  const { colors } = useTheme();
   return (
     <View
       accessibilityRole="radiogroup"
       accessibilityLabel={label}
       style={styles.options}
     >
-      {field.options?.map((option) => (
+      {waiting && (
+        <Text style={{ color: colors.onSurfaceVariant }}>{waiting}</Text>
+      )}
+      {options.map((option) => (
         <RadioCard
           key={option.value}
           label={option.label}

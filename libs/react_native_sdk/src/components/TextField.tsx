@@ -7,6 +7,8 @@ interface TextFieldProps {
   field: FormField;
   label: string;
   value: string;
+  /** O que falta preencher antes deste campo. */
+  waiting?: string;
   invalid: boolean;
   disabled: boolean;
   onChange: (value: string) => void;
@@ -17,6 +19,7 @@ export function TextField({
   field,
   label,
   value,
+  waiting,
   invalid,
   disabled,
   onChange,
@@ -27,7 +30,9 @@ export function TextField({
     <TextInput
       accessibilityLabel={label}
       value={value}
-      editable={!disabled}
+      editable={!disabled && !waiting}
+      placeholder={waiting}
+      placeholderTextColor={colors.onSurfaceVariant}
       onChangeText={onChange}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
@@ -40,6 +45,7 @@ export function TextField({
         { color: colors.onSurface, borderColor: colors.outlineVariant },
         components.input,
         invalid && { borderColor: colors.error },
+        waiting !== undefined && styles.waiting,
         focused && { borderColor: colors.secondary },
       ]}
     />
@@ -54,4 +60,5 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     fontSize: 16,
   },
+  waiting: { opacity: 0.6 },
 });
