@@ -28,8 +28,8 @@ class SeedLoaderTests {
 		AngoProperties properties = new AngoProperties(new AngoProperties.Jwt("secret", Duration.ofHours(1)),
 				new AngoProperties.Seed(true, "admin-local-2026"),
 				new AngoProperties.Webhooks(false, Duration.ofSeconds(5)),
-				new AngoProperties.Limits(10, 60),
-				new AngoProperties.Firebase("project"));
+				new AngoProperties.Limits(10, 60, 20, 60, 120),
+				new AngoProperties.Firebase("project", "bucket", "conta.json"));
 		UserRepository users = mock(UserRepository.class);
 		ServiceGroupRepository groups = mock(ServiceGroupRepository.class);
 		FormTemplateRepository forms = mock(FormTemplateRepository.class);

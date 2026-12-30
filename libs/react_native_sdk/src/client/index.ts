@@ -1,8 +1,10 @@
 import type { Project, Submission, SubmissionInput } from '../types';
+import { withFullLogos } from './base-url';
 import { NegoAngoError, isRecord } from './errors';
 import { createRequest } from './request';
 import type { ClientOptions } from './request';
 
+export { platformUrl } from './base-url';
 export { NegoAngoError, asNegoAngoError } from './errors';
 export type { NegoAngoErrorCode } from './errors';
 export type { ClientOptions } from './request';
@@ -13,7 +15,7 @@ export interface NegoAngoClient {
 }
 
 export function createClient(options: ClientOptions): NegoAngoClient {
-  const request = createRequest(options);
+  const { request, baseUrl } = createRequest(options);
 
   return {
     async getProject(signal) {
@@ -24,7 +26,7 @@ export function createClient(options: ClientOptions): NegoAngoClient {
           'O serviço devolveu uma resposta inesperada.'
         );
       }
-      return body as unknown as Project;
+      return withFullLogos(body as unknown as Project, await baseUrl());
     },
 
     async submit(input, idempotencyKey) {

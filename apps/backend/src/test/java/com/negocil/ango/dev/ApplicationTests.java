@@ -30,7 +30,7 @@ class ApplicationTests extends IntegrationTest {
 	void documentsOnlyRoutesWithoutLogin() {
 		JsonNode paths = call(HttpMethod.GET, "/v3/api-docs", (String) null, null, 200).get("paths");
 		assertThat(paths.propertyNames()).containsExactlyInAnyOrder("/api/auth/login", "/api/auth/firebase",
-				"/api/public/projects/{projectId}",
+				"/api/public/projects/{projectId}", "/api/public/projects/{projectId}/backend",
 				"/api/public/projects/{projectId}/submissions");
 	}
 

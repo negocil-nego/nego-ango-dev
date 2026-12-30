@@ -13,6 +13,7 @@ void main() {
       'id': id,
       'name': name,
       'logo': '/logos/$id.png',
+      'testMode': false,
       'forms': [
         {
           'id': 'f-$id',

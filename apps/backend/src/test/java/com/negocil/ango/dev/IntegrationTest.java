@@ -11,14 +11,7 @@ import org.springframework.http.HttpMethod;
 import tools.jackson.databind.JsonNode;
 
 /** Passos que vários testes repetem: entrar, escolher um serviço e publicar um projecto. */
-abstract class IntegrationTest extends ApiTest {
-
-	String adminToken() {
-		return call(HttpMethod.POST, "/api/auth/login", (String) null,
-				Map.of("email", "yango.owner.seed@example.com", "password", "senha-do-admin-de-teste"), 200)
-			.get("token")
-			.asString();
-	}
+abstract class IntegrationTest extends DocumentTest {
 
 	String newClientToken() {
 		String username = "cliente-" + UUID.randomUUID().toString().substring(0, 8);
@@ -64,18 +57,20 @@ abstract class IntegrationTest extends ApiTest {
 								service.get("forms"))))));
 	}
 
-	/** Cria um projecto publicado e devolve o seu id e os cabeçalhos com as credenciais. */
+	/** Cria um projecto publicado, com o serviço já autorizado, e devolve o seu id e os cabeçalhos com as credenciais. */
 	PublishedProject publishProject(String token, JsonNode service, String webhookUrl) {
-		String id = call(HttpMethod.POST, "/api/client/projects", token, Map.of("name", "Loja"), 201).get("id")
-			.asString();
+		JsonNode created = call(HttpMethod.POST, "/api/client/projects", token, Map.of("name", "Loja"), 201);
+		String id = created.get("id").asString();
 		String path = "/api/client/projects/" + id;
 		Map<String, Object> update = new HashMap<>(Map.of("name", "Loja"));
 		update.put("webhookUrl", webhookUrl);
 		JsonNode project = call(HttpMethod.PUT, path, token, update, 200);
 		call(HttpMethod.PUT, path + "/draft", token, Map.of("graph", graph(service), "revision", 0), 200);
+		submitProfile(token);
 		call(HttpMethod.POST, path + "/publish", token, null, 200);
-		JsonNode credential = call(HttpMethod.POST, path + "/credentials", token, Map.of("name", "Site"), 201);
-		return new PublishedProject(id, project.get("webhookSecret").asString(),
+		approve("contracts", submitContract(token, service), 200);
+		JsonNode credential = created.get("credential");
+		return new PublishedProject(id, project.get("sdkId").asString(), project.get("webhookSecret").asString(),
 				Map.of("X-Api-Key", credential.get("apiKey").asString(), "X-Api-Password",
 						credential.get("apiPassword").asString()));
 	}

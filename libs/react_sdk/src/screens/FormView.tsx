@@ -29,7 +29,16 @@ export function FormView(props: FormSubmissionOptions) {
           {failure}
         </p>
       )}
-      <button type="submit" style={styles.primary} disabled={sending}>
+      {props.testMode && (
+        <p role="note" style={styles.testMode}>
+          Serviço em modo de teste. Ainda não é possível concluir esta operação.
+        </p>
+      )}
+      <button
+        type="submit"
+        style={props.testMode ? styles.primaryDisabled : styles.primary}
+        disabled={sending || props.testMode}
+      >
         {sending ? "A enviar…" : "Enviar"}
       </button>
     </form>

@@ -14,6 +14,7 @@ export const dependentProject: Project = {
         {
           id: 'tv',
           name: 'Angoplay',
+          testMode: false,
           forms: [
             {
               id: 'f',

@@ -7,6 +7,8 @@
 - Nos cartões dos serviços, o logótipo fica em cima e o nome por baixo, centrado e numa só linha. Um nome longo acaba em reticências.
 - Campo de pesquisa por cima dos serviços. Procura no nome do serviço e no do grupo, sem ligar a maiúsculas nem a acentos.
 - Os cartões passam a ter o fundo das telas (`surface`), e a cor `surfaceContainer` fica para o campo de pesquisa.
+- O `baseUrl` passa a ser opcional. Sem ele, o SDK usa o backend escolhido no projecto.
+- Serviços em modo de teste (`testMode`): o botão de concluir fica desactivado até o contrato ser aprovado na plataforma.
 - **Obriga a mudar código:** um `switch` exaustivo sobre `FieldType` tem de tratar o valor novo, `FieldType.dependentSelect`.
 
 ## 0.1.0

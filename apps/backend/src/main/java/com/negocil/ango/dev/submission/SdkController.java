@@ -3,7 +3,6 @@ package com.negocil.ango.dev.submission;
 import com.negocil.ango.dev.common.RateLimiter;
 import com.negocil.ango.dev.config.AngoProperties;
 import com.negocil.ango.dev.project.CredentialService;
-import com.negocil.ango.dev.project.FlowContent;
 import com.negocil.ango.dev.project.Project;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -11,7 +10,6 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -46,9 +44,6 @@ public class SdkController {
 		this.limit = properties.limits().sdkPerMinute();
 	}
 
-	public record SdkProject(UUID id, String name, List<FlowContent.Group> groups) {
-	}
-
 	public record SubmissionRequest(@NotNull UUID serviceId, @NotBlank @Size(max = 60) String formId,
 			@NotNull @Size(max = 50) Map<String, String> values,
 			@Size(max = 20) Map<@Size(max = 60) String, @Size(max = 500) String> metadata) {
@@ -62,7 +57,7 @@ public class SdkController {
 	SdkProject project(@PathVariable UUID projectId, @RequestHeader("X-Api-Key") String apiKey,
 			@RequestHeader("X-Api-Password") String apiPassword) {
 		Project project = authenticate(projectId, apiKey, apiPassword);
-		return new SdkProject(project.getUuid(), project.getName(), submissions.publishedContent(project).groups());
+		return submissions.publishedProject(project);
 	}
 
 	@PostMapping("/submissions")

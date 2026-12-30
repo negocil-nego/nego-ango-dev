@@ -1,5 +1,6 @@
 export * from "./api/types";
 export * from "./api/client";
+export * from "./api/documents";
 export * from "./ui";
 export * from "./ui/Shell";
 export * from "./ui/LoginForm";

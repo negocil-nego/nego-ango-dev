@@ -20,8 +20,12 @@ async function request<T>(url: string, method: Method, body?: unknown): Promise<
   try {
     response = await fetch(url, {
       method,
-      headers: body === undefined ? undefined : { "Content-Type": "application/json" },
-      body: body === undefined ? undefined : JSON.stringify(body),
+      // Num FormData é o browser que escreve o Content-Type.
+      headers:
+        body === undefined || body instanceof FormData
+          ? undefined
+          : { "Content-Type": "application/json" },
+      body: body === undefined || body instanceof FormData ? body : JSON.stringify(body),
     });
   } catch {
     throw new ApiError(0, "Sem ligação ao servidor. Verifique a rede e tente novamente.");

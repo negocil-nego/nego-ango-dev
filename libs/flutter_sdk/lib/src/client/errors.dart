@@ -5,6 +5,7 @@ enum NegoAngoErrorCode {
   notFound,
   rateLimited,
   invalidSubmission,
+  testMode,
   network,
   server,
 }
@@ -40,6 +41,11 @@ NegoAngoException toError(int status, Object? body) {
       return const NegoAngoException(
         NegoAngoErrorCode.notFound,
         'O projecto não existe ou não está publicado.',
+      );
+    case 409:
+      return const NegoAngoException(
+        NegoAngoErrorCode.testMode,
+        'Este serviço está em modo de teste e ainda não aceita pedidos.',
       );
     case 429:
       return const NegoAngoException(

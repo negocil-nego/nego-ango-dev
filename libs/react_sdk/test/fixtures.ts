@@ -12,6 +12,7 @@ export const project: Project = {
         {
           id: "ande",
           name: "Ande",
+          testMode: false,
           forms: [
             {
               id: "ref",
@@ -26,6 +27,7 @@ export const project: Project = {
         {
           id: "epril",
           name: "Epril",
+          testMode: false,
           forms: [
             { id: "a", name: "Por referência", fields: [] },
             { id: "b", name: "Por RUPE", fields: [] },

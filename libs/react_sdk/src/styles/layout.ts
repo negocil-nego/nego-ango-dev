@@ -9,6 +9,8 @@ type LayoutStyle =
   | "subtitle"
   | "group"
   | "groupName"
+  | "serviceName"
+  | "empty"
   | "grid"
   | "message"
   | "symbol"
@@ -42,10 +44,25 @@ export function layoutStyles({
     },
     subtitle: { margin: "4px 0 0", color: colors.onSurfaceVariant },
     group: { marginTop: 24 },
-    groupName: { margin: "0 0 12px", fontSize: "1.05em", fontWeight: 600 },
+    groupName: {
+      margin: "0 0 12px",
+      fontSize: "1em",
+      fontWeight: 400,
+      color: colors.onSurfaceVariant,
+    },
+    // Uma só linha; um nome longo acaba em reticências.
+    serviceName: {
+      width: "100%",
+      overflow: "hidden",
+      fontWeight: 500,
+      textAlign: "center",
+      textOverflow: "ellipsis",
+      whiteSpace: "nowrap",
+    },
+    empty: { margin: "32px 0 0", textAlign: "center", color: colors.onSurfaceVariant },
     grid: {
       display: "grid",
-      gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 160px), 1fr))",
+      gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 140px), 1fr))",
       gap: 12,
     },
     message: {

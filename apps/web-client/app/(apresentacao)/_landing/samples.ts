@@ -13,7 +13,6 @@ export function Pagamento() {
       projectId="..."
       apiKey="..."
       apiPassword="..."
-      baseUrl="https://endereco-do-backend"
       onSubmitted={({ submissionId }) =>
         console.log(submissionId)
       }
@@ -34,7 +33,6 @@ export function Pagamento({ visible, onClose }) {
       projectId="..."
       apiKey="..."
       apiPassword="..."
-      baseUrl="https://endereco-do-backend"
     />
   );
 }`,
@@ -49,7 +47,6 @@ final submission = await showNegoAngoFlow(
   projectId: '...',
   apiKey: '...',
   apiPassword: '...',
-  baseUrl: 'https://endereco-do-backend',
 );
 
 if (submission != null) {

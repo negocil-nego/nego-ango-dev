@@ -35,7 +35,7 @@ public class SecurityConfig {
 			.cors(Customizer.withDefaults())
 			.authorizeHttpRequests((requests) -> requests
 				.requestMatchers("/api/admin/**").hasRole("ADMIN")
-				.requestMatchers("/api/client/**", "/api/me").hasAnyRole("ADMIN", "CLIENT")
+				.requestMatchers("/api/client/**", "/api/d/**", "/api/me").hasAnyRole("ADMIN", "CLIENT")
 				// As rotas públicas verificam a chave e a senha do projecto no SdkController.
 				.requestMatchers("/api/public/**", "/api/auth/**").permitAll()
 				.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()

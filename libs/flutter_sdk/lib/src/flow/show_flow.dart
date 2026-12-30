@@ -10,13 +10,15 @@ import 'nego_ango_flow.dart';
 ///
 /// Devolve a última submissão feita, ou null se a pessoa fechar sem enviar nada.
 ///
+/// Sem [baseUrl], usa o backend escolhido no projecto.
+///
 /// O [theme], o [darkTheme] e o [themeMode] funcionam como os do `MaterialApp`.
 Future<Submission?> showNegoAngoFlow(
   BuildContext context, {
   required String projectId,
   required String apiKey,
   required String apiPassword,
-  required String baseUrl,
+  String? baseUrl,
   Map<String, String> metadata = const {},
   ThemeData? theme,
   ThemeData? darkTheme,

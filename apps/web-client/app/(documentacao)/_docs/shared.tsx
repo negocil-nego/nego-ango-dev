@@ -3,9 +3,9 @@ import { C, Note, Section, Step, Table } from "./parts";
 /** O que é igual nos três SDKs. */
 export function CredentialsStep() {
   return (
-    <Step title="Publique um fluxo e gere as credenciais">
-      No painel, desenhe o fluxo do projecto e carregue em Publicar. Depois, no separador
-      Credenciais, gere uma chave e guarde a senha.
+    <Step title="Publique um fluxo e copie as credenciais">
+      No painel, desenhe o fluxo do projecto e carregue em Publicar. Depois, no botão SDKs, copie
+      o <C>projectId</C>, a <C>apiKey</C> e a <C>apiPassword</C>.
     </Step>
   );
 }
@@ -24,8 +24,8 @@ export function ColorTable({ header }: { header: boolean }) {
   const rows = [
     ["primary, onPrimary", "Botão principal e o texto dele"],
     ["secondary", "Contorno do que está escolhido, ícones e botões secundários"],
-    ["surface", "Fundo das telas"],
-    ["surfaceContainer", "Fundo dos cartões no React; fundo da pesquisa no React Native e no Flutter"],
+    ["surface", "Fundo das telas e dos cartões"],
+    ["surfaceContainer", "Fundo do campo de pesquisa"],
     ["onSurface, onSurfaceVariant", "Texto principal e explicações"],
     ["outlineVariant", "Contorno dos cartões e dos campos"],
     ...(header ? [["inverseSurface, onInverseSurface", "Cabeçalho do bottom sheet e o texto dele"]] : []),

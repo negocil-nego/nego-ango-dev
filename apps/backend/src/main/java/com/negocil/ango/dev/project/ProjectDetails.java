@@ -6,7 +6,7 @@ import java.util.UUID;
 /** Um projecto aberto no editor, com o rascunho. */
 public record ProjectDetails(UUID id, String name, String description, String webhookUrl, String webhookSecret,
 		FlowGraph draft, int draftRevision, Integer publishedVersion, Instant publishedAt,
-		boolean unpublishedChanges) {
+		boolean unpublishedChanges, UUID sdkId, boolean sdkIdEnabled, String baseUrl) {
 
 	static ProjectDetails of(ProjectState state) {
 		Project project = state.project();
@@ -15,7 +15,9 @@ public record ProjectDetails(UUID id, String name, String description, String we
 				project.getWebhookUrl(), project.getWebhookSecret(), project.getDraft(),
 				project.getDraftRevision(), (published != null) ? published.getNumber() : null,
 				(published != null) ? published.getPublishedAt() : null,
-				published == null || !published.getGraph().equals(project.getDraft()));
+				published == null || !published.getGraph().equals(project.getDraft()),
+				project.getSdk().getId(), project.getSdk().isEnabled(),
+				project.getSdk().getBaseUrl());
 	}
 
 }

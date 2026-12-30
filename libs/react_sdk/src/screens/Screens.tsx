@@ -42,6 +42,7 @@ export function Screens({ project, baseUrl, onSubmit, onSubmitted, onError }: Sc
         <FormView
           key={`${service.id}:${form.id}`}
           form={form}
+          testMode={service.testMode !== false}
           onSubmit={(values, idempotencyKey) =>
             onSubmit({ serviceId: service.id, formId: form.id, values }, idempotencyKey)
           }

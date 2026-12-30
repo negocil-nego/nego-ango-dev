@@ -18,6 +18,7 @@ final dependentProject = {
         {
           'id': 'tv',
           'name': 'Angoplay',
+          'testMode': false,
           'forms': [
             {
               'id': 'f',

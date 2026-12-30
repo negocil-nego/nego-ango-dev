@@ -8,6 +8,8 @@ import { createIdempotencyKey } from './idempotencyKey';
 
 export interface FormSubmissionOptions {
   form: ServiceForm;
+  /** Mostra o formulário mas não deixa enviar. */
+  testMode?: boolean;
   onSendingChange: (sending: boolean) => void;
   onSubmit: (
     formId: string,
@@ -21,6 +23,7 @@ export interface FormSubmissionOptions {
 /** Guarda os valores e os erros de um formulário, valida-o e envia-o. */
 export function useFormSubmission({
   form,
+  testMode,
   onSendingChange,
   onSubmit,
   onDone,
@@ -64,7 +67,7 @@ export function useFormSubmission({
   }
 
   async function submit() {
-    if (sendingRef.current) return;
+    if (sendingRef.current || testMode) return;
 
     const { errors: found, values: clean } = validateForm(form, values);
     const valid = Object.keys(found).length === 0;

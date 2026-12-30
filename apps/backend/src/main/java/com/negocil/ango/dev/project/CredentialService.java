@@ -34,16 +34,44 @@ public class CredentialService {
 
 	public NewCredential create(User owner, UUID id, String name) {
 		Project project = projects.find(owner, id);
-		String password = Tokens.random("ps_", 32);
+		String password = newPassword();
 		ApiCredential credential = credentials
-			.save(new ApiCredential(project, name.strip(), Tokens.random("ak_", 18), Tokens.sha256(password)));
+			.save(new ApiCredential(project, name.strip(), Tokens.sha256(password)));
 		return new NewCredential(credential, password);
 	}
 
-	public void revoke(User owner, UUID id, UUID credentialId) {
-		credentials.findByUuidAndProject(credentialId, projects.find(owner, id))
-			.orElseThrow(() -> ApiException.notFound("Credencial não encontrada."))
-			.revoke();
+	public ApiCredential rotateKey(User owner, UUID id, UUID credentialId) {
+		ApiCredential credential = find(owner, id, credentialId);
+		credential.rotateApiKey();
+		return credential;
+	}
+
+	public NewCredential rotatePassword(User owner, UUID id, UUID credentialId) {
+		ApiCredential credential = find(owner, id, credentialId);
+		String password = newPassword();
+		credential.changePassword(Tokens.sha256(password));
+		return new NewCredential(credential, password);
+	}
+
+	public ApiCredential disable(User owner, UUID id, UUID credentialId) {
+		ApiCredential credential = find(owner, id, credentialId);
+		credential.disable();
+		return credential;
+	}
+
+	public ApiCredential enable(User owner, UUID id, UUID credentialId) {
+		ApiCredential credential = find(owner, id, credentialId);
+		credential.enable();
+		return credential;
+	}
+
+	private ApiCredential find(User owner, UUID id, UUID credentialId) {
+		return credentials.findByUuidAndProject(credentialId, projects.find(owner, id))
+			.orElseThrow(() -> ApiException.notFound("Credencial não encontrada."));
+	}
+
+	private static String newPassword() {
+		return Tokens.random("ps_", 32);
 	}
 
 	/** Usado pelos SDKs. A mensagem é sempre a mesma, para não ajudar quem tenta adivinhar. */
@@ -52,7 +80,7 @@ public class CredentialService {
 		return credentials.findActive(apiKey)
 			.filter((credential) -> Tokens.matches(apiPassword, credential.getPasswordHash()))
 			.map(ApiCredential::getProject)
-			.filter((project) -> project.getUuid().equals(projectId))
+			.filter((project) -> project.getSdk().accepts(projectId))
 			.orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Credenciais do projecto inválidas."));
 	}
 

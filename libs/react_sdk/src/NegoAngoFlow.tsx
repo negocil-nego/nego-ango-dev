@@ -16,8 +16,8 @@ export interface NegoAngoFlowProps extends ThemeProps {
   apiKey: string;
   /** Senha gerada com a chave do projecto. Nunca a senha da sua conta. */
   apiPassword: string;
-  /** Endereço do backend da plataforma. */
-  baseUrl: string;
+  /** Endereço do backend. Por omissão, o que o projecto escolheu no editor. */
+  baseUrl?: string;
   /** Dados seus, devolvidos no webhook junto com a submissão. */
   metadata?: Record<string, string>;
   className?: string;
@@ -55,7 +55,6 @@ export function NegoAngoFlow({
       <FlowView
         {...panel}
         project={state.project}
-        baseUrl={baseUrl}
         onSubmit={(input, idempotencyKey) => client.submit({ ...input, metadata }, idempotencyKey)}
         onSubmitted={onSubmitted}
         onError={onError}

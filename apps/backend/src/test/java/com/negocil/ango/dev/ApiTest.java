@@ -21,14 +21,14 @@ import tools.jackson.databind.json.JsonMapper;
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
-@Import(TestcontainersConfig.class)
+@Import({ TestcontainersConfig.class, InMemoryStorage.class })
 abstract class ApiTest {
 
 	@Autowired
-	private MockMvcTester mvc;
+	MockMvcTester mvc;
 
 	@Autowired
-	private JsonMapper jsonMapper;
+	JsonMapper jsonMapper;
 
 	/** O Firebase não é chamado nos testes. A confirmação do token está no FirebaseTokenVerifierTests. */
 	@MockitoBean

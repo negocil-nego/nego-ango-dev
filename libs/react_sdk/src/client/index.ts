@@ -1,8 +1,10 @@
 import type { Project, Submission, SubmissionInput } from "../types.js";
+import { withFullLogos } from "./base-url.js";
 import { NegoAngoError, isRecord } from "./errors.js";
 import { createRequest } from "./request.js";
 import type { ClientOptions } from "./request.js";
 
+export { platformUrl } from "./base-url.js";
 export { NegoAngoError, asNegoAngoError } from "./errors.js";
 export type { NegoAngoErrorCode } from "./errors.js";
 export type { ClientOptions } from "./request.js";
@@ -13,7 +15,7 @@ export interface NegoAngoClient {
 }
 
 export function createClient(options: ClientOptions): NegoAngoClient {
-  const request = createRequest(options);
+  const { request, baseUrl } = createRequest(options);
 
   return {
     async getProject(signal) {
@@ -21,7 +23,7 @@ export function createClient(options: ClientOptions): NegoAngoClient {
       if (!isRecord(body) || !Array.isArray(body.groups)) {
         throw new NegoAngoError("server", "O serviço devolveu uma resposta inesperada.");
       }
-      return body as unknown as Project;
+      return withFullLogos(body as unknown as Project, await baseUrl());
     },
 
     async submit(input, idempotencyKey) {

@@ -1,6 +1,7 @@
 package com.negocil.ango.dev.project;
 
 import com.negocil.ango.dev.common.BaseEntity;
+import com.negocil.ango.dev.common.Tokens;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
@@ -19,25 +20,41 @@ public class ApiCredential extends BaseEntity {
 
 	private String name;
 
-	private String apiKey;
+	private String apiKey = newApiKey();
 
 	private String passwordHash;
 
 	private Instant createdAt = Instant.now();
 
+	/** Preenchida enquanto a credencial estiver desactivada. */
 	private Instant revokedAt;
 
 	protected ApiCredential() {
 	}
 
-	ApiCredential(Project project, String name, String apiKey, String passwordHash) {
+	ApiCredential(Project project, String name, String passwordHash) {
 		this.project = project;
 		this.name = name;
-		this.apiKey = apiKey;
 		this.passwordHash = passwordHash;
 	}
 
-	void revoke() {
+	private static String newApiKey() {
+		return Tokens.random("ak_", 18);
+	}
+
+	void rotateApiKey() {
+		apiKey = newApiKey();
+	}
+
+	void changePassword(String passwordHash) {
+		this.passwordHash = passwordHash;
+	}
+
+	void enable() {
+		revokedAt = null;
+	}
+
+	void disable() {
 		if (revokedAt == null) {
 			revokedAt = Instant.now();
 		}

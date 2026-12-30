@@ -9,7 +9,6 @@ Future<void> pagar(BuildContext context) async {
     projectId: '...',
     apiKey: '...',
     apiPassword: '...',
-    baseUrl: 'https://endereco-do-backend',
   );
 
   if (submission != null) {
@@ -24,7 +23,6 @@ export const modes = `showNegoAngoFlow(
   projectId: '...',
   apiKey: '...',
   apiPassword: '...',
-  baseUrl: 'https://endereco-do-backend',
 );`;
 
 export const colors = `final claro = NegoAngoTheme.from(
@@ -50,7 +48,6 @@ showNegoAngoFlow(
   projectId: '...',
   apiKey: '...',
   apiPassword: '...',
-  baseUrl: 'https://endereco-do-backend',
 );`;
 
 export const components = `final tema = NegoAngoTheme.light.copyWith(
@@ -74,5 +71,4 @@ export const appTheme = `showNegoAngoFlow(
   projectId: '...',
   apiKey: '...',
   apiPassword: '...',
-  baseUrl: 'https://endereco-do-backend',
 );`;

@@ -20,6 +20,7 @@ export const project = {
           id: 'ande',
           name: 'Ande',
           logo: '/logos/ande.png',
+          testMode: false,
           forms: [
             {
               id: 'ref',

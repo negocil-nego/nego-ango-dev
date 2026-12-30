@@ -28,7 +28,6 @@ export function Pagamento() {
         projectId="..."
         apiKey="..."
         apiPassword="..."
-        baseUrl="https://endereco-do-backend"
         onSubmitted={({ submissionId }) => console.log(submissionId)}
       />
     </>
@@ -45,14 +44,18 @@ Requer React 19 ou superior.
 | Propriedade | Obrigatória | Descrição |
 | --- | --- | --- |
 | `visible`, `onClose` | Sim | Abrir e fechar |
-| `projectId`, `apiKey`, `apiPassword` | Sim | Estão no separador Credenciais do projecto, no `web-client` |
-| `baseUrl` | Sim | Endereço do backend |
+| `projectId`, `apiKey`, `apiPassword` | Sim | Estão no botão SDKs do editor, no `web-client` |
+| `baseUrl` | Não | Endereço do backend. Por omissão, o escolhido no projecto. Veja [Backend](#backend) |
 | `metadata` | Não | Dados seus, devolvidos no webhook com a submissão |
 | `theme`, `darkTheme` | Não | Temas dos modos claro e escuro. Veja [Aparência](#aparência) |
 | `themeMode` | Não | `light` por omissão, `dark` ou `system` |
 | `onLoaded`, `onSubmitted`, `onError` | Não | Eventos do fluxo |
 
 Para uma interface própria, use `createClient` e chame `getProject` e `submit`.
+
+## Backend
+
+Sem `baseUrl`, o SDK pergunta primeiro à plataforma que backend usa o projecto, e faz os pedidos seguintes a esse endereço. Escolhe-se no botão SDKs do editor. Com `baseUrl`, vale sempre o do código, o que serve para experimentar com um backend local. O endereço da plataforma está em `src/client/base-url.ts`.
 
 ## Aparência
 
@@ -88,6 +91,14 @@ Os temas do SDK são `lightTheme` e `darkTheme`.
 
 O cabeçalho mostra sempre o logótipo e o nome da plataforma, **Ovikele**, por baixo do nome do projecto. A cor do texto é a `onInverseSurface`. O nome do pacote e dos componentes continua o mesmo.
 
+## Modo de teste
+
+Um serviço fica em modo de teste até a plataforma aprovar o contrato do dono do projecto com a empresa que o presta. A pessoa vê o formulário, mas o botão de concluir está desactivado.
+
+O SDK só activa o botão quando o backend responde `testMode: false` para esse `projectId`. Se o valor faltar, o botão fica desactivado. O backend volta a verificar em cada submissão, e a recusa chega como erro com o código `test_mode`.
+
+Com um `baseUrl` seu, quem responde é o seu backend, e a verificação passa a ser responsabilidade dele.
+
 ## Segurança
 
 É possível extrair a chave e a senha de uma aplicação publicada. Por isso, `apiPassword` é uma senha gerada para o projecto, **nunca a senha da sua conta**. Só permite ler os serviços publicados e submeter formulários.
@@ -98,7 +109,7 @@ O cabeçalho mostra sempre o logótipo e o nome da plataforma, **Ovikele**, por 
 
 Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. Leia por esta ordem, em `src/`:
 
-1. `types.ts`, `client/`, `dependence.ts` e `validation.ts`: dados, pedidos HTTP, campos dependentes e regras dos campos. São iguais aos do [SDK React](../react_sdk/README.md); se mudar um, mude o outro. O `search.ts`, que filtra os serviços pela pesquisa, só existe aqui.
+1. `types.ts`, `client/`, `dependence.ts` e `validation.ts`: dados, pedidos HTTP, campos dependentes e regras dos campos. E `search.ts`, que filtra os serviços pela pesquisa. São iguais aos do [SDK React](../react_sdk/README.md); se mudar um, mude o outro.
 2. `theme/`: as cores e a escolha entre claro e escuro.
 3. `components/`: as peças visuais, como a marca (`Brand.tsx`), os cartões, o cartão de um serviço (`ServiceCard.tsx`: logótipo em cima e nome por baixo, numa só linha), um campo, as mensagens e o painel que sobe.
 4. `hooks/`: o que tem estado. `useProject` carrega o projecto, `useFormSubmission` trata do envio e `useSheetAnimation` da animação e do gesto de arrastar.

@@ -9,13 +9,16 @@ import { createIdempotencyKey } from "./idempotencyKey.js";
 
 export interface FormSubmissionOptions {
   form: ServiceForm;
+  /** Mostra o formulário mas não deixa enviar. */
+  testMode?: boolean;
   onSubmit: (values: Record<string, string>, idempotencyKey: string) => Promise<Submission>;
   onDone: (submission: Submission) => void;
   onError?: (error: NegoAngoError) => void;
 }
 
 /** Guarda os valores e os erros de um formulário, valida-o e envia-o. */
-export function useFormSubmission({ form, onSubmit, onDone, onError }: FormSubmissionOptions) {
+export function useFormSubmission(options: FormSubmissionOptions) {
+  const { form, testMode, onSubmit, onDone, onError } = options;
   const [values, setValues] = useState<Record<string, string>>(() =>
     clearStaleChoices(
       form,
@@ -51,7 +54,7 @@ export function useFormSubmission({ form, onSubmit, onDone, onError }: FormSubmi
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (sendingRef.current) return;
+    if (sendingRef.current || testMode) return;
 
     const { errors: found, values: clean } = validateForm(form, values);
     setErrors(found);

@@ -40,6 +40,11 @@ export interface Service {
   id: string;
   name: string;
   logo?: string | null;
+  /**
+   * Falso só quando o contrato com a empresa do serviço está aprovado. Verdadeiro ou em falta, o
+   * formulário abre mas não se envia. O backend volta a confirmar em cada envio.
+   */
+  testMode?: boolean;
   forms: ServiceForm[];
 }
 

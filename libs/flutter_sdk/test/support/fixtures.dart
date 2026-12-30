@@ -20,6 +20,7 @@ final project = {
         {
           'id': 'ande',
           'name': 'Ande',
+          'testMode': false,
           'forms': [
             {
               'id': 'ref',

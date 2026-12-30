@@ -8,7 +8,7 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Projectos, rascunho do fluxo e publicação. */
+/** Projectos e rascunho do fluxo. */
 @Service
 @Transactional
 public class ProjectService {
@@ -44,8 +44,8 @@ public class ProjectService {
 		return projects.findByUuidAndOwnerAndDeletedAtIsNull(id, owner).orElseThrow(this::notFound);
 	}
 
-	public ProjectState create(User owner, String name, String description) {
-		return state(projects.save(new Project(owner, name.strip(), description)));
+	Project create(User owner, String name, String description) {
+		return projects.save(new Project(owner, name.strip(), description));
 	}
 
 	public ProjectState update(User owner, UUID id, String name, String description, String webhookUrl) {
@@ -75,20 +75,11 @@ public class ProjectService {
 		return state(project);
 	}
 
-	public ProjectState publish(User owner, UUID id) {
-		Project project = lock(owner, id);
-		FlowGraph graph = project.getDraft();
-		flows.check(owner, graph);
-		FlowContent content = flows.toContent(graph);
-		int number = versions.findFirstByProjectOrderByNumberDesc(project).map(FlowVersion::getNumber).orElse(0) + 1;
-		return new ProjectState(project, versions.save(new FlowVersion(project, number, graph, content)));
-	}
-
 	private ProjectState state(Project project) {
 		return new ProjectState(project, versions.findFirstByProjectOrderByNumberDesc(project).orElse(null));
 	}
 
-	private Project lock(User owner, UUID id) {
+	Project lock(User owner, UUID id) {
 		return projects.findLockedByUuidAndOwnerAndDeletedAtIsNull(id, owner).orElseThrow(this::notFound);
 	}
 

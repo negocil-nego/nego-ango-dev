@@ -27,6 +27,8 @@ public class Project extends OwnedEntity {
 
 	private int draftRevision;
 
+	private SdkAccess sdk = new SdkAccess();
+
 	private Instant deletedAt;
 
 	protected Project() {
@@ -88,6 +90,10 @@ public class Project extends OwnedEntity {
 
 	public int getDraftRevision() {
 		return draftRevision;
+	}
+
+	public SdkAccess getSdk() {
+		return sdk;
 	}
 
 }

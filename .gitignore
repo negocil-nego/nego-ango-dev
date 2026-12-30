@@ -52,3 +52,7 @@ Thumbs.db
 
 # Chaves de conta de servico (Firebase Admin SDK): nunca vao para o git
 *firebase-adminsdk*.json
+
+# Pasta das chaves do backend (nome tal como esta no disco)
+secrects/
+secrets/

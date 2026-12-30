@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 
 const managementNav = [
   { href: "/", label: "Aprovações" },
+  { href: "/documents", label: "Documentos" },
   { href: "/services", label: "Serviços" },
   { href: "/groups", label: "Grupos" },
   { href: "/forms", label: "Formulários" },

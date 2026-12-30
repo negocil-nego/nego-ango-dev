@@ -1,17 +1,19 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { floatingClass } from "@nego-ango/web-core";
 import type { ToolbarProps } from "../editor/Toolbar";
 import { publishState } from "../editor/publish-state";
 
-/** Ver, guardar e publicar. No telemóvel descem para o fundo, por falta de espaço no topo. */
-export function FloatingActions(props: ToolbarProps) {
-  const { project, dirty, busy, onPreview, onSave, onPublish } = props;
+/** Ver, guardar e publicar. O `children` entra antes destes botões. No telemóvel descem para o fundo, por falta de espaço no topo. */
+export function FloatingActions(props: ToolbarProps & { children: ReactNode }) {
+  const { project, dirty, busy, onPreview, onSave, onPublish, children } = props;
   return (
-    <div className="absolute bottom-16 right-4 z-10 flex items-center gap-2 sm:bottom-auto sm:right-16 sm:top-4">
+    <div className="absolute bottom-16 right-4 z-10 flex max-w-[calc(100%-2rem)] flex-wrap items-center justify-end gap-2 sm:bottom-auto sm:max-w-none sm:right-16 sm:top-4">
       <span className="mr-1 hidden text-xs text-muted lg:inline">
         {publishState(project, dirty)}
       </span>
+      {children}
       <button type="button" className={floatingClass} onClick={onPreview}>
         Pré-visualizar
       </button>

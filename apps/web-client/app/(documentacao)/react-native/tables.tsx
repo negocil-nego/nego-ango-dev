@@ -24,8 +24,8 @@ export function OptionsTable() {
       head={["Propriedade", "Descrição"]}
       rows={[
         [<C key="c">visible, onClose</C>, "Obrigatórias. Abrir e fechar."],
-        [<C key="c">projectId, apiKey, apiPassword</C>, "Obrigatórias. Estão no separador Credenciais do projecto."],
-        [<C key="c">baseUrl</C>, "Obrigatória. Endereço do backend. No emulador Android, use 10.0.2.2 em vez de localhost."],
+        [<C key="c">projectId, apiKey, apiPassword</C>, "Obrigatórias. Estão no botão SDKs do editor."],
+        [<C key="c">baseUrl</C>, "Opcional. Por omissão, o backend escolhido no botão SDKs. Para um backend local no emulador Android, use 10.0.2.2 em vez de localhost."],
         [<C key="c">theme, darkTheme</C>, "Temas dos modos claro e escuro."],
         [<C key="c">themeMode</C>, "light por omissão, dark ou system."],
         [<C key="c">metadata</C>, "Dados seus, devolvidos no webhook com o pedido."],

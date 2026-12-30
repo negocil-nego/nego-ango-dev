@@ -15,15 +15,18 @@ export function backendHandler(options: SessionOptions) {
     if (!token) return problem(401, "Inicie sessão para continuar.");
 
     const url = `${BACKEND_URL}/api/${path.map(encodeURIComponent).join("/")}${request.nextUrl.search}`;
-    const body = request.method === "GET" ? "" : await request.text();
+    // Os ficheiros passam tal como vieram; tudo o resto segue como JSON.
+    const type = request.headers.get("content-type") ?? "";
+    const contentType = type.startsWith("multipart/form-data") ? type : "application/json";
+    const body = request.method === "GET" ? null : await request.arrayBuffer();
     const response = await callBackend(url, {
       method: request.method,
       headers: {
         Authorization: `Bearer ${token}`,
-        ...(body ? { "Content-Type": "application/json" } : {}),
+        ...(body?.byteLength ? { "Content-Type": contentType } : {}),
         ...forwardedFor(request),
       },
-      body: body || undefined,
+      body: body?.byteLength ? body : undefined,
     });
     const empty = response.status === 204 || response.status === 202;
     return new NextResponse(empty ? null : await response.text(), {

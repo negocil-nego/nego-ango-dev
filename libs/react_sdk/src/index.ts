@@ -9,6 +9,6 @@ export type {
   NegoAngoTheme,
   ThemeMode,
 } from "./theme/index.js";
-export { createClient, NegoAngoError } from "./client/index.js";
+export { createClient, NegoAngoError, platformUrl } from "./client/index.js";
 export type { ClientOptions, NegoAngoClient, NegoAngoErrorCode } from "./client/index.js";
 export type * from "./types.js";

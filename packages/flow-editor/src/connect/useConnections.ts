@@ -56,9 +56,9 @@ export function useConnections(draft: FlowGraph, catalog: Catalog) {
     flow.connect(START_ID, group.id);
   }
 
-  function disconnectService(service: Service) {
+  function remove(removedId: string) {
     for (const { id, data } of groups) {
-      const rest = data.services.filter(({ serviceId }) => serviceId !== service.id);
+      const rest = data.services.filter(({ serviceId }) => serviceId !== removedId);
       if (rest.length === data.services.length) continue;
       if (rest.length === 0) flow.removeGroup(id);
       else flow.updateGroup(id, (current) => ({ ...current, services: rest }));
@@ -66,7 +66,7 @@ export function useConnections(draft: FlowGraph, catalog: Catalog) {
   }
 
   function toggle(service: Service) {
-    if (connected.has(service.id)) disconnectService(service);
+    if (connected.has(service.id)) remove(service.id);
     else connectService(service);
   }
 
@@ -75,5 +75,5 @@ export function useConnections(draft: FlowGraph, catalog: Catalog) {
     if (service && !connected.has(serviceId)) connectService(service, position);
   }
 
-  return { ...flow, services, connected, toggle, drop };
+  return { ...flow, services, connected, toggle, remove, drop };
 }

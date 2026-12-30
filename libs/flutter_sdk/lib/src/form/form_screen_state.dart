@@ -71,7 +71,6 @@ class FormScreenState extends State<FormScreen> {
   Widget build(BuildContext context) {
     final service = widget.service;
     final form = _form;
-
     return ListView(
       padding: sheetPadding(context),
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -92,7 +91,7 @@ class FormScreenState extends State<FormScreen> {
             onChanged: _changed,
           ),
           if (_failure != null) FailureText(_failure!),
-          SubmitButton(sending: _sending, onPressed: _submit),
+          SubmitButton(service, sending: _sending, onPressed: _submit),
         ],
       ],
     );

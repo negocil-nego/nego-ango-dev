@@ -1,54 +1,29 @@
 "use client";
 
-import { useState } from "react";
-import type { FormEvent } from "react";
-import type { Credential } from "@nego-ango/web-core";
+import type { Project } from "@nego-ango/web-core";
 import {
-  Button,
-  CopyField,
   EmptyState,
   Loading,
   Notice,
   PageHeader,
   Panel,
-  TextField,
-  api,
   errorMessage,
   useApi,
 } from "@nego-ango/web-core";
-import { CredentialRow } from "./CredentialRow";
-import { NewCredential } from "./NewCredential";
+import { BaseUrlField } from "../sdk/BaseUrlField";
+import { CredentialFields } from "../sdk/CredentialFields";
+import { ProjectIdField } from "../sdk/ProjectIdField";
+import { useCredentials } from "../sdk/useCredentials";
+import { CredentialForm } from "./CredentialForm";
 import { useProjectId } from "./ProjectNav";
 
+/** Todas as credenciais do projecto. O botão SDKs do quadro mostra só uma. */
 export function Credentials() {
   const projectId = useProjectId();
-  const path = `/client/projects/${projectId}/credentials`;
-  const { data: credentials, error, mutate } = useApi<Credential[]>(path);
-  const [created, setCreated] = useState<Credential | null>(null);
-  const [failure, setFailure] = useState<string>();
-
-  async function create(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    setFailure(undefined);
-    try {
-      setCreated(await api<Credential>(path, "POST", { name: new FormData(form).get("name") }));
-      form.reset();
-      await mutate();
-    } catch (reason) {
-      setFailure(errorMessage(reason));
-    }
-  }
-
-  async function revoke(id: string) {
-    setFailure(undefined);
-    try {
-      await api(`${path}/${id}`, "DELETE");
-      await mutate();
-    } catch (reason) {
-      setFailure(errorMessage(reason));
-    }
-  }
+  const project = useApi<Project>(`/client/projects/${projectId}`);
+  const { credentials, error, create, change } = useCredentials(projectId);
+  const failure = project.error ?? error;
+  const saveProject = (next: Project) => void project.mutate(next, { revalidate: false });
 
   return (
     <div className="flex flex-col gap-6">
@@ -56,44 +31,22 @@ export function Credentials() {
         title="Credenciais"
         description="A chave e a senha só permitem ler o fluxo publicado e submeter formulários. Quem usar a sua aplicação consegue vê-las, por isso nunca ponha aqui a senha da sua conta."
       />
-      <Panel>
-        <CopyField label="Id do projecto" value={projectId} />
-      </Panel>
-      {created?.apiPassword && (
-        <NewCredential
-          apiKey={created.apiKey}
-          apiPassword={created.apiPassword}
-          onDone={() => setCreated(null)}
-        />
+      {project.data && (
+        <Panel className="flex flex-col gap-3">
+          <ProjectIdField project={project.data} onProjectChange={saveProject} />
+          <BaseUrlField project={project.data} onProjectChange={saveProject} />
+        </Panel>
       )}
-      <Panel>
-        <form onSubmit={create} className="flex flex-wrap items-end gap-3">
-          <div className="min-w-56 flex-1">
-            <TextField
-              label="Nova credencial"
-              name="name"
-              placeholder="Por exemplo, Site da loja"
-              required
-              maxLength={120}
-            />
-          </div>
-          <Button type="submit" variant="primary">
-            Gerar chave e senha
-          </Button>
-        </form>
-      </Panel>
-      {(failure || error) && <Notice>{failure ?? errorMessage(error)}</Notice>}
+      <CredentialForm onCreate={create} />
+      {failure && <Notice>{errorMessage(failure)}</Notice>}
       {!credentials && !error && <Loading />}
       {credentials?.length === 0 && <EmptyState title="Este projecto ainda não tem credenciais" />}
-      <ul className="flex flex-col gap-2">
-        {credentials?.map((credential) => (
-          <CredentialRow
-            key={credential.id}
-            credential={credential}
-            onRevoke={() => void revoke(credential.id)}
-          />
-        ))}
-      </ul>
+      {credentials?.map((credential) => (
+        <Panel key={credential.id} className="flex flex-col gap-4">
+          <h2 className="font-semibold">{credential.name}</h2>
+          <CredentialFields credential={credential} onChange={change} />
+        </Panel>
+      ))}
     </div>
   );
 }

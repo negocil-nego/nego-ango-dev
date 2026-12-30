@@ -37,6 +37,11 @@ spring:
   mvc:
     problemdetails:
       enabled: true
+  servlet:
+    multipart:
+      # A Vercel recusa pedidos acima de 4,5 MB, e os envios passam por lá.
+      max-file-size: 4MB
+      max-request-size: 5MB
 
 server:
   shutdown: graceful
@@ -74,6 +79,13 @@ ango:
   firebase:
     # O id do projecto é público: aparece no endereço de entrada do Firebase.
     project-id: ${FIREBASE_PROJECT_ID:nego-ango-dev}
+    # Onde ficam os documentos dos utilizadores. A chave da conta de serviço nunca vai para o git.
+    storage-bucket: ${FIREBASE_STORAGE_BUCKET:nego-ango-dev.firebasestorage.app}
+    credentials-file: ${FIREBASE_CREDENTIALS_FILE:secrects/nego-ango-dev-firebase-adminsdk-fbsvc-880343eaae.json}
   limits:
     login-per-minute: 10
     sdk-per-minute: 600
+    # Por conta: enviar ficheiros, abrir links curtos e as outras rotas dos documentos.
+    uploads-per-minute: 20
+    opens-per-minute: 60
+    documents-per-minute: 120

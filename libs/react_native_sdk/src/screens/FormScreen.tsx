@@ -53,6 +53,7 @@ export function FormScreen({ service, baseUrl, ...rest }: FormScreenProps) {
         <FormView
           key={form.id}
           form={form}
+          testMode={service.testMode !== false}
           sending={sending}
           onSendingChange={setSending}
           {...rest}

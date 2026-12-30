@@ -29,7 +29,7 @@ class SdkFlowTests extends SubmissionTest {
 	}
 
 	@Test
-	void revokingACredentialAndSuspendingAServiceTakeEffectAtOnce() {
+	void disablingACredentialAndSuspendingAServiceTakeEffectAtOnce() {
 		String token = newClientToken();
 		String admin = adminToken();
 		JsonNode service = referenceService("Pagamento B");
@@ -43,8 +43,8 @@ class SdkFlowTests extends SubmissionTest {
 
 		JsonNode credential = call(HttpMethod.GET, project.clientPath() + "/credentials", token, null, 200).get(0);
 		assertThat(credential.get("apiPassword").isNull()).isTrue();
-		call(HttpMethod.DELETE, project.clientPath() + "/credentials/" + credential.get("id").asString(), token, null,
-				204);
+		call(HttpMethod.POST, project.clientPath() + "/credentials/" + credential.get("id").asString() + "/disable",
+				token, null, 200);
 		call(HttpMethod.GET, project.sdkPath(), project.credentials(), null, 401);
 	}
 

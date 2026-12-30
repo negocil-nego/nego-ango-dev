@@ -3,6 +3,7 @@ export type NegoAngoErrorCode =
   | "not_found"
   | "rate_limited"
   | "invalid_submission"
+  | "test_mode"
   | "network"
   | "server";
 
@@ -36,6 +37,12 @@ export function toError(status: number, body: unknown): NegoAngoError {
   }
   if (status === 404) {
     return new NegoAngoError("not_found", "O projecto não existe ou não está publicado.");
+  }
+  if (status === 409) {
+    return new NegoAngoError(
+      "test_mode",
+      "Este serviço está em modo de teste e ainda não aceita pedidos.",
+    );
   }
   if (status === 429) {
     return new NegoAngoError("rate_limited", "Demasiados pedidos. Aguarde um minuto.");

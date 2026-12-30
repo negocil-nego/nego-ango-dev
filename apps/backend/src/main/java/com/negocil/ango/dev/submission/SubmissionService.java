@@ -8,6 +8,7 @@ import com.negocil.ango.dev.project.FlowContent;
 import com.negocil.ango.dev.project.FlowVersion;
 import com.negocil.ango.dev.project.FlowVersionRepository;
 import com.negocil.ango.dev.project.Project;
+import com.negocil.ango.dev.publisher.ContractService;
 import com.negocil.ango.dev.webhook.WebhookOutbox;
 import java.util.HashSet;
 import java.util.Map;
@@ -27,19 +28,23 @@ public class SubmissionService {
 
 	private final CatalogServiceRepository services;
 
+	private final ContractService contracts;
+
 	private final WebhookOutbox outbox;
 
 	public SubmissionService(SubmissionRepository submissions, FlowVersionRepository versions,
-			CatalogServiceRepository services, WebhookOutbox outbox) {
+			CatalogServiceRepository services, ContractService contracts, WebhookOutbox outbox) {
 		this.submissions = submissions;
 		this.versions = versions;
 		this.services = services;
+		this.contracts = contracts;
 		this.outbox = outbox;
 	}
 
 	@Transactional(readOnly = true)
-	public FlowContent publishedContent(Project project) {
-		return onlyAvailable(published(project).getContent());
+	public SdkProject publishedProject(Project project) {
+		FlowContent content = onlyAvailable(published(project).getContent());
+		return SdkProject.of(project, content, contracts.authorized(project.getOwner(), content.serviceIds()));
 	}
 
 	public UUID submit(Project project, UUID serviceId, String formId, Map<String, String> values,
@@ -56,6 +61,10 @@ public class SubmissionService {
 			.filter((candidate) -> candidate.forms().stream().anyMatch((form) -> form.id().equals(formId)))
 			.findFirst()
 			.orElseThrow(() -> ApiException.invalid("Este serviço já não está disponível."));
+		// A garantia está aqui e não no SDK: a aprovação é confirmada em cada envio, a partir do projectId.
+		if (contracts.authorized(project.getOwner(), Set.of(serviceId)).isEmpty()) {
+			throw ApiException.conflict("O serviço \"%s\" está em modo de teste.".formatted(service.name()));
+		}
 		FormDefinition form = service.forms()
 			.stream()
 			.filter((candidate) -> candidate.id().equals(formId))

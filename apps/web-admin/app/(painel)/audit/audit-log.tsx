@@ -26,6 +26,10 @@ const actionLabels: Record<AuditAction, string> = {
   SERVICE_REJECTED: "rejeitou o serviço",
   SERVICE_SUSPENDED: "suspendeu o serviço",
   SERVICE_RESUMED: "repôs o serviço",
+  CONTRACT_APPROVED: "aprovou o contrato",
+  CONTRACT_REJECTED: "recusou o contrato",
+  PROFILE_APPROVED: "aprovou os dados de",
+  PROFILE_REJECTED: "recusou os dados de",
   USER_ACCESS_CHANGED: "mudou o acesso de",
   DELIVERY_RETRIED: "reenviou a entrega",
 };

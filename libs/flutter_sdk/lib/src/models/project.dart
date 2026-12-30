@@ -7,6 +7,7 @@ class Service {
     required this.name,
     required this.forms,
     this.logo,
+    this.testMode = true,
   });
 
   Service.fromJson(Json json)
@@ -14,12 +15,17 @@ class Service {
         id: json['id'] as String,
         name: json['name'] as String,
         logo: json['logo'] as String?,
+        testMode: json['testMode'] as bool? ?? true,
         forms: listFrom(json['forms'], ServiceForm.fromJson),
       );
 
   final String id;
   final String name;
   final String? logo;
+
+  /// Falso só quando o contrato com a empresa do serviço está aprovado. Se for verdadeiro, ou se o
+  /// backend não o indicar, o formulário abre mas não se envia.
+  final bool testMode;
   final List<ServiceForm> forms;
 }
 

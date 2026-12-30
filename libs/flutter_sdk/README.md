@@ -12,7 +12,6 @@ final submission = await showNegoAngoFlow(
   projectId: '...',
   apiKey: '...',
   apiPassword: '...',
-  baseUrl: 'https://endereco-do-backend',
 );
 
 if (submission != null) {
@@ -28,14 +27,18 @@ Requer Flutter 3.47 ou superior. No Android, a versão de produção precisa da 
 
 | Parâmetro | Obrigatório | Descrição |
 | --- | --- | --- |
-| `projectId`, `apiKey`, `apiPassword` | Sim | Estão no separador Credenciais do projecto, no `web-client` |
-| `baseUrl` | Sim | Endereço do backend |
+| `projectId`, `apiKey`, `apiPassword` | Sim | Estão no botão SDKs do editor, no `web-client` |
+| `baseUrl` | Não | Endereço do backend. Por omissão, o escolhido no projecto. Veja [Backend](#backend) |
 | `metadata` | Não | Dados seus, devolvidos no webhook com a submissão |
 | `theme`, `darkTheme` | Não | `ThemeData` dos modos claro e escuro. Veja [Aparência](#aparência) |
 | `themeMode` | Não | `ThemeMode.light` por omissão |
 | `onSubmitted`, `onError` | Não | Chamados logo que acontece, com o bottom sheet ainda aberto |
 
 Para pôr as telas numa página sua, use o widget `NegoAngoFlow`. Para uma interface própria, use só o `NegoAngoClient`.
+
+## Backend
+
+Sem `baseUrl`, o SDK pergunta primeiro à plataforma que backend usa o projecto, e faz os pedidos seguintes a esse endereço. Escolhe-se no botão SDKs do editor. Com `baseUrl`, vale sempre o do código, o que serve para experimentar com um backend local. O endereço da plataforma está em `lib/src/client/base_url.dart`.
 
 ## Aparência
 
@@ -70,6 +73,14 @@ showNegoAngoFlow(
 O `ThemeData` é o do pacote `material_ui`, que substitui o `flutter/material.dart`. Os dois tipos não se misturam. Instale-o com `flutter pub add material_ui` e, se a aplicação ainda usa o antigo, importe-o com `as mui`.
 
 O cabeçalho mostra sempre o logótipo e o nome da plataforma, **Ovikele**, por baixo do nome do projecto. A cor do texto é a do `appBarTheme`. O nome do pacote e das classes continua o mesmo.
+
+## Modo de teste
+
+Um serviço fica em modo de teste até a plataforma aprovar o contrato do dono do projecto com a empresa que o presta. A pessoa vê o formulário, mas o botão de concluir está desactivado.
+
+O SDK só activa o botão quando o backend responde `testMode: false` para esse `projectId`. Se o valor faltar, o botão fica desactivado. O backend volta a verificar em cada submissão, e a recusa chega como erro com o código `testMode`.
+
+Com um `baseUrl` seu, quem responde é o seu backend, e a verificação passa a ser responsabilidade dele.
 
 ## Segurança
 

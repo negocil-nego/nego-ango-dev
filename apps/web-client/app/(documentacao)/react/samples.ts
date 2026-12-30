@@ -10,7 +10,6 @@ export function Pagamento() {
       projectId="..."
       apiKey="..."
       apiPassword="..."
-      baseUrl="https://endereco-do-backend"
       onSubmitted={({ submissionId }) => console.log(submissionId)}
     />
   );

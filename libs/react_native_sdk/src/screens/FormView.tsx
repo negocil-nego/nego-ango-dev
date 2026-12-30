@@ -36,7 +36,16 @@ export function FormView({ sending, ...submission }: FormViewProps) {
           {failure}
         </Text>
       )}
-      <SubmitButton sending={sending} onPress={submit} />
+      {submission.testMode && (
+        <Text style={[styles.testMode, { color: colors.onSurfaceVariant }]}>
+          Serviço em modo de teste. Ainda não é possível concluir esta operação.
+        </Text>
+      )}
+      <SubmitButton
+        sending={sending}
+        disabled={submission.testMode}
+        onPress={submit}
+      />
     </View>
   );
 }
@@ -44,4 +53,5 @@ export function FormView({ sending, ...submission }: FormViewProps) {
 const styles = StyleSheet.create({
   form: { gap: 20, marginTop: 24 },
   failure: { fontSize: 15 },
+  testMode: { fontSize: 14, lineHeight: 20 },
 });

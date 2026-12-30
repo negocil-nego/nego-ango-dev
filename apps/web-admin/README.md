@@ -23,6 +23,8 @@ A barra por baixo do cabeçalho alterna entre:
 | Endereço | O que faz |
 | --- | --- |
 | `/` | Serviços de clientes por aprovar ou rejeitar |
+| `/documents` | Contratos, pessoas e empresas por aprovar ou recusar. Aprovar um contrato tira o serviço do modo de teste |
+| `/d/[code]` | Link curto de um documento |
 | `/services` | Criar, alterar, suspender e repor serviços |
 | `/groups` | Grupos da paleta e a sua ordem |
 | `/forms` | Formulários base, que se copiam para os serviços |

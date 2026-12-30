@@ -13,6 +13,11 @@ Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. Sugestão de o
 | `src/server/` | Corre no servidor do Next.js. `session.ts` trata do cookie da sessão, `proxy.ts` reencaminha os pedidos e `guard.ts` protege as páginas |
 | `theme.css` | Cores, para os modos claro e escuro |
 | `src/ui/` | Botões, campos, avisos, janelas e paginação, um ficheiro por tipo |
+| `src/ui/Icon.tsx`, `IconButton.tsx` e `CopyButton.tsx` | Ícones e botões só com ícone, ao estilo do Material Design. O `fill` dá-lhes um círculo cheio, para terem mais destaque |
+| `src/ui/ConfirmBar.tsx` | Confirmação por escrito de um botão de ícone |
+| `src/ui/FileField.tsx` e `DocumentLink.tsx` | Escolher um ficheiro, que é logo enviado, e abrir um documento pelo link curto |
+| `src/api/documents.ts` | Envio de um documento ao backend |
+| `src/server/files.ts` | Rota `/d/[code]` das aplicações. Pede o ficheiro ao backend com a sessão da pessoa |
 | `src/ui/button-class.ts` | Aspecto dos botões, também para páginas do servidor |
 | `src/ui/Brand.tsx` | Logótipo e nome Ovikele. O desenho está no `public/logo.svg` de cada aplicação |
 | `src/ui/Shell.tsx` | Barra de topo do `web-admin` |

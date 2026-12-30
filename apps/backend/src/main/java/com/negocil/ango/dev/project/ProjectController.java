@@ -1,6 +1,7 @@
 package com.negocil.ango.dev.project;
 
 import com.negocil.ango.dev.auth.User;
+import com.negocil.ango.dev.project.ProjectCreation.NewProject;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -25,8 +26,14 @@ public class ProjectController {
 
 	private final ProjectService projects;
 
-	public ProjectController(ProjectService projects) {
+	private final ProjectCreation creation;
+
+	private final ProjectPublication publication;
+
+	public ProjectController(ProjectService projects, ProjectCreation creation, ProjectPublication publication) {
 		this.projects = projects;
+		this.creation = creation;
+		this.publication = publication;
 	}
 
 	public record CreateRequest(@NotBlank @Size(max = 120) String name, @Size(max = 500) String description) {
@@ -46,8 +53,8 @@ public class ProjectController {
 
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	ProjectDetails create(@AuthenticationPrincipal User user, @Valid @RequestBody CreateRequest request) {
-		return ProjectDetails.of(projects.create(user, request.name(), request.description()));
+	NewProject create(@AuthenticationPrincipal User user, @Valid @RequestBody CreateRequest request) {
+		return creation.create(user, request.name(), request.description());
 	}
 
 	@GetMapping("/{id}")
@@ -76,7 +83,7 @@ public class ProjectController {
 
 	@PostMapping("/{id}/publish")
 	ProjectDetails publish(@AuthenticationPrincipal User user, @PathVariable UUID id) {
-		return ProjectDetails.of(projects.publish(user, id));
+		return ProjectDetails.of(publication.publish(user, id));
 	}
 
 	@PostMapping("/{id}/webhook-secret")

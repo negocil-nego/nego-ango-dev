@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../models/models.dart';
+import 'base_url.dart';
 import 'send.dart';
 
 /// Os dois pedidos que o SDK faz ao backend. Use-o para criar uma interface própria.
@@ -11,10 +12,10 @@ class NegoAngoClient {
     required this.projectId,
     required this.apiKey,
     required this.apiPassword,
-    required String baseUrl,
+    String? baseUrl,
     this.timeout = const Duration(seconds: 15),
     http.Client? httpClient,
-  }) : baseUrl = baseUrl.replaceFirst(RegExp(r'/+$'), ''),
+  }) : _baseUrl = cleanUrl(baseUrl),
        _http = httpClient ?? http.Client();
 
   final String projectId;
@@ -23,8 +24,9 @@ class NegoAngoClient {
   /// Senha gerada com a chave do projecto. Nunca a senha da sua conta.
   final String apiPassword;
 
-  /// Endereço do backend da plataforma.
-  final String baseUrl;
+  /// O backend em uso. Sem um indicado, só se conhece depois do primeiro pedido.
+  String get baseUrl => _baseUrl ?? platformUrl;
+  String? _baseUrl;
   final Duration timeout;
   final http.Client _http;
 
@@ -61,18 +63,37 @@ class NegoAngoClient {
     T Function(Json) parse, {
     Map<String, String> headers = const {},
     String? body,
+  }) async {
+    final root = _baseUrl ??= await _send(
+      'GET',
+      '$platformUrl$_project/backend',
+      projectBaseUrl,
+    );
+    return _send(
+      method,
+      '$root$_project$path',
+      parse,
+      headers: headers,
+      body: body,
+    );
+  }
+
+  String get _project =>
+      '/api/public/projects/${Uri.encodeComponent(projectId)}';
+
+  Future<T> _send<T>(
+    String method,
+    String url,
+    T Function(Json) parse, {
+    Map<String, String> headers = const {},
+    String? body,
   }) {
-    final project = Uri.encodeComponent(projectId);
-    final request =
-        http.Request(
-            method,
-            Uri.parse('$baseUrl/api/public/projects/$project$path'),
-          )
-          ..headers.addAll({
-            ...headers,
-            'X-Api-Key': apiKey,
-            'X-Api-Password': apiPassword,
-          });
+    final request = http.Request(method, Uri.parse(url))
+      ..headers.addAll({
+        ...headers,
+        'X-Api-Key': apiKey,
+        'X-Api-Password': apiPassword,
+      });
     if (body != null) request.body = body;
     return send(_http, request, timeout, parse);
   }

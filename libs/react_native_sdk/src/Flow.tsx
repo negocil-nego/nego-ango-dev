@@ -11,7 +11,7 @@ import { useTheme } from './theme';
 import type { Credentials, Project, Service, Submission } from './types';
 
 interface FlowProps extends Credentials {
-  baseUrl: string;
+  baseUrl?: string;
   metadata?: Record<string, string>;
   onLoaded?: (project: Project) => void;
   onSubmitted?: (submission: Submission) => void;
@@ -71,7 +71,8 @@ export function Flow({
       <View style={[styles.body, { backgroundColor: colors.surface }]}>
         <FlowContent
           client={client}
-          baseUrl={baseUrl}
+          // Os logótipos já trazem o endereço completo.
+          baseUrl=""
           metadata={metadata}
           state={state}
           service={service}

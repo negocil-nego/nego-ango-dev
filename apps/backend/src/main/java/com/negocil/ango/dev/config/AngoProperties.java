@@ -15,10 +15,13 @@ public record AngoProperties(Jwt jwt, Seed seed, Webhooks webhooks, Limits limit
 	public record Webhooks(boolean allowInsecure, Duration timeout) {
 	}
 
-	public record Limits(int loginPerMinute, int sdkPerMinute) {
+	/** Os três últimos contam por conta e protegem as rotas dos documentos. */
+	public record Limits(int loginPerMinute, int sdkPerMinute, int uploadsPerMinute, int opensPerMinute,
+			int documentsPerMinute) {
 	}
 
-	public record Firebase(String projectId) {
+	/** O bucket e a conta de serviço servem só para guardar documentos. */
+	public record Firebase(String projectId, String storageBucket, String credentialsFile) {
 	}
 
 }

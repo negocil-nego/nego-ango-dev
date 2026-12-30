@@ -21,14 +21,16 @@ Os endereços do backend estão no `.env.example`. Só precisa de criar um `.env
 | `/` | Apresentação. Abre com e sem sessão |
 | `/dashboard` | Primeira página depois de entrar. Abre o editor do último projecto usado ou, na falta dele, do mais recente |
 | `/projects/[id]` | A página principal: o quadro onde se ligam serviços ao fluxo |
-| `/projects/[id]/credentials` | Id do projecto, chave e senha para os SDKs |
+| `/projects/[id]/credentials` | `projectId` e todas as credenciais do projecto, para quem usa mais do que uma |
 | `/projects/[id]/submissions` | Formulários recebidos e estado do webhook |
 | `/projects/[id]/settings` | Nome, endereço e segredo do webhook, eliminar |
 | `/services` | Serviços próprios e envio para aprovação |
+| `/profile` | Dados de pessoa ou empresa pedidos a quem publica |
+| `/d/[code]` | Link curto de um documento. Só abre para o dono e para os administradores |
 
 Depois de entrar há só o quadro, de um lado ao outro do ecrã. A barra de serviços flutua à esquerda e pode ser minimizada. Aqui os utilizadores só ligam e desligam serviços; alterá-los é trabalho do `web-admin`.
 
-Não existe uma lista de projectos: troca-se de projecto, ou cria-se outro, no selector do canto esquerdo. Credenciais, submissões, definições e serviços próprios ficam escondidos no menu ao lado dele, e têm um botão para voltar ao quadro. O endereço `/projects` leva também ao quadro.
+Não existe uma lista de projectos: troca-se de projecto, ou cria-se outro, no selector do canto esquerdo. O botão **SDKs**, no topo, mostra o `projectId`, a `apiKey`, a `apiPassword` e o `baseUrl` a copiar para o SDK, e permite trocá-los ou desactivá-los. Credenciais, submissões, definições e serviços próprios ficam escondidos no menu ao lado dele, e têm um botão para voltar ao quadro. O endereço `/projects` leva também ao quadro.
 
 Quem ainda não tem projectos não consegue usar o painel. Em qualquer endereço aparece o ecrã que cria o primeiro.
 

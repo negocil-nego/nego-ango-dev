@@ -39,14 +39,26 @@ export interface Project {
   publishedVersion: number | null;
   publishedAt: string | null;
   unpublishedChanges: boolean;
+  /** O projectId dos SDKs. Pode ser trocado; o `id` nunca muda. */
+  sdkId: string;
+  sdkIdEnabled: boolean;
+  /** O backend escolhido para os SDKs. Nulo quando é o da plataforma. */
+  baseUrl: string | null;
+}
+
+/** Resposta à criação de um projecto, com a primeira credencial. */
+export interface NewProject {
+  id: string;
+  credential: Credential;
 }
 
 export interface Credential {
   id: string;
   name: string;
   apiKey: string;
-  /** Só vem preenchida na resposta à criação. */
+  /** Só vem preenchida quando acaba de ser criada ou trocada. */
   apiPassword: string | null;
   createdAt: string;
+  /** Preenchida enquanto estiver desactivada. */
   revokedAt: string | null;
 }

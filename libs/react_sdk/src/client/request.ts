@@ -1,9 +1,10 @@
 import type { Credentials } from "../types.js";
+import { createBaseUrl } from "./base-url.js";
 import { NegoAngoError, toError } from "./errors.js";
 
 export interface ClientOptions extends Credentials {
-  /** Endereço do backend da plataforma. */
-  baseUrl: string;
+  /** Endereço do backend. Por omissão, o que o projecto escolheu no editor. */
+  baseUrl?: string;
   /** Tempo máximo de cada pedido, em milissegundos. */
   timeout?: number;
 }
@@ -11,10 +12,10 @@ export interface ClientOptions extends Credentials {
 /** Prepara os pedidos HTTP: endereço, cabeçalhos com as credenciais, tempo máximo e erros. */
 export function createRequest(options: ClientOptions) {
   const { projectId, apiKey, apiPassword, timeout = 15_000 } = options;
-  const root = `${options.baseUrl.replace(/\/+$/, "")}/api/public/projects/${encodeURIComponent(projectId)}`;
+  const project = `/api/public/projects/${encodeURIComponent(projectId)}`;
 
-  return async function request(
-    path: string,
+  async function send(
+    url: string,
     init: RequestInit,
     signal?: AbortSignal,
   ): Promise<unknown> {
@@ -25,7 +26,7 @@ export function createRequest(options: ClientOptions) {
     signal?.addEventListener("abort", abort);
 
     try {
-      const response = await fetch(root + path, {
+      const response = await fetch(url, {
         ...init,
         signal: controller.signal,
         credentials: "omit",
@@ -46,5 +47,16 @@ export function createRequest(options: ClientOptions) {
       clearTimeout(timer);
       signal?.removeEventListener("abort", abort);
     }
-  };
+  }
+
+  const baseUrl = createBaseUrl(options.baseUrl, (platform, signal) =>
+    send(`${platform}${project}/backend`, { method: "GET" }, signal),
+  );
+
+  /** `path` começa depois do endereço do projecto. */
+  async function request(path: string, init: RequestInit, signal?: AbortSignal) {
+    return send((await baseUrl(signal)) + project + path, init, signal);
+  }
+
+  return { request, baseUrl };
 }

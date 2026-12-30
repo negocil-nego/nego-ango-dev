@@ -36,6 +36,8 @@ Cada pasta trata de um assunto e tem o seu README. Sugestão de ordem de estudo:
 6. [`submission`](src/main/java/com/negocil/ango/dev/submission/README.md): o que os SDKs chamam.
 7. [`webhook`](src/main/java/com/negocil/ango/dev/webhook/README.md): Kafka e entrega ao sistema do cliente.
 8. [`audit`](src/main/java/com/negocil/ango/dev/audit/README.md): registo do que os administradores alteram.
+9. [`document`](src/main/java/com/negocil/ango/dev/document/README.md): ficheiros enviados e os seus links curtos.
+10. [`publisher`](src/main/java/com/negocil/ango/dev/publisher/README.md): quem publica, contratos e modo de teste.
 
 Dentro de cada pasta, os nomes dizem o papel de cada classe:
 
@@ -55,6 +57,7 @@ Dentro de cada pasta, os nomes dizem o papel de cada classe:
 | `/api/public/**` | SDKs, com a chave e a senha do projecto |
 | `/api/client/**` | Utilizadores com sessão iniciada |
 | `/api/admin/**` | Só administradores |
+| `/api/d/{código}` | O dono do documento e os administradores |
 
 As rotas de cliente e de admin levam o cabeçalho `Authorization: Bearer <token>`, com o token devolvido pela entrada.
 
@@ -93,6 +96,8 @@ O `application.yaml` importa o ficheiro com `spring.config.import` e usa os valo
 | `ANGO_ADMIN_PASSWORD` | Senha do administrador, lida só no primeiro arranque |
 | `ANGO_SEED_ENABLED` | `false` para não carregar o seed |
 | `FIREBASE_PROJECT_ID` | Projecto do Firebase das contas dos clientes. Por omissão, `nego-ango-dev` |
+| `FIREBASE_STORAGE_BUCKET` | Onde ficam os documentos. Por omissão, `nego-ango-dev.firebasestorage.app` |
+| `FIREBASE_CREDENTIALS_FILE` | Chave da conta de serviço. Por omissão, o ficheiro que está em `secrects/` |
 
 O `Dockerfile` cria a imagem para o Railway ou o Render.
 
@@ -105,6 +110,11 @@ O `.env` e o `ca.pem` não vão para o git, por isso o Render precisa de os rece
 3. Mude `KAFKA_CA_FILE` para `/etc/secrets/ca.pem`, que é onde o Render põe o ficheiro.
 
 4. Em **Settings**, na secção **Health Checks**, ponha `/actuator/health/liveness`.
+5. Em **Secret Files**, crie também `firebase.json` com o conteúdo da chave da conta de serviço, e ponha `/etc/secrets/firebase.json` em `FIREBASE_CREDENTIALS_FILE`.
+
+### A chave do Firebase
+
+A pasta `secrects/` está no `.gitignore` e no `.dockerignore`, por isso a chave nunca chega ao GitHub nem à imagem Docker. Noutro computador, copie o ficheiro à mão para `apps/backend/secrects/`. Sem ele, o backend arranca na mesma e só o envio e a abertura de documentos falham.
 
 ### Ver se o backend está no ar
 

@@ -83,8 +83,8 @@ export default function ReactPage() {
         <Table
           head={["Propriedade", "Descrição"]}
           rows={[
-            [<C key="c">projectId, apiKey, apiPassword</C>, "Obrigatórias. Estão no separador Credenciais do projecto."],
-            [<C key="c">baseUrl</C>, "Obrigatória. Endereço do backend."],
+            [<C key="c">projectId, apiKey, apiPassword</C>, "Obrigatórias. Estão no botão SDKs do editor."],
+            [<C key="c">baseUrl</C>, "Opcional. Por omissão, o backend escolhido no botão SDKs."],
             [<C key="c">theme, darkTheme</C>, "Temas dos modos claro e escuro."],
             [<C key="c">themeMode</C>, "light por omissão, dark ou system."],
             [<C key="c">metadata</C>, "Dados seus, devolvidos no webhook com o pedido."],

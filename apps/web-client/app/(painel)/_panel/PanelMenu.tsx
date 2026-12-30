@@ -16,6 +16,7 @@ export function PanelMenu() {
   const { id } = useParams<{ id: string }>();
   const links = [
     ...projectPages.map(({ path, label }) => ({ href: `/projects/${id}/${path}`, label })),
+    { href: "/profile", label: "Os meus dados" },
     { href: "/services", label: "Os meus serviços" },
     { href: "/", label: "Página inicial" },
   ];

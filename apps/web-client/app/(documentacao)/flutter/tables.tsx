@@ -23,8 +23,8 @@ export function OptionsTable() {
     <Table
       head={["Parâmetro", "Descrição"]}
       rows={[
-        [<C key="c">projectId, apiKey, apiPassword</C>, "Obrigatórios. Estão no separador Credenciais do projecto."],
-        [<C key="c">baseUrl</C>, "Obrigatório. Endereço do backend."],
+        [<C key="c">projectId, apiKey, apiPassword</C>, "Obrigatórios. Estão no botão SDKs do editor."],
+        [<C key="c">baseUrl</C>, "Opcional. Por omissão, o backend escolhido no botão SDKs."],
         [<C key="c">theme, darkTheme</C>, "Temas dos modos claro e escuro."],
         [<C key="c">themeMode</C>, "ThemeMode.light por omissão."],
         [<C key="c">metadata</C>, "Dados seus, devolvidos no webhook com o pedido."],

@@ -18,8 +18,8 @@ export interface NegoAngoSheetProps extends ThemeProps {
   apiKey: string;
   /** Senha gerada com a chave do projecto. Nunca a senha da sua conta. */
   apiPassword: string;
-  /** Endereço do backend da plataforma. */
-  baseUrl: string;
+  /** Endereço do backend. Por omissão, o que o projecto escolheu no editor. */
+  baseUrl?: string;
   /** Dados seus, devolvidos no webhook junto com a submissão. */
   metadata?: Record<string, string>;
   onLoaded?: (project: Project) => void;

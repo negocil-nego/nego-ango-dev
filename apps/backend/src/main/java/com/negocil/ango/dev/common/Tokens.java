@@ -6,11 +6,14 @@ import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.util.Base64;
 import java.util.HexFormat;
+import java.util.stream.Collectors;
 
 /** Geração e comparação de segredos aleatórios. */
 public final class Tokens {
 
 	private static final SecureRandom RANDOM = new SecureRandom();
+
+	private static final String ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
 	private Tokens() {
 	}
@@ -19,6 +22,13 @@ public final class Tokens {
 		byte[] value = new byte[bytes];
 		RANDOM.nextBytes(value);
 		return prefix + Base64.getUrlEncoder().withoutPadding().encodeToString(value);
+	}
+
+	/** Dez letras e algarismos, o que dá mais de 10^17 hipóteses. Serve para links curtos. */
+	public static String shortCode() {
+		return RANDOM.ints(10, 0, ALPHABET.length())
+			.mapToObj((index) -> String.valueOf(ALPHABET.charAt(index)))
+			.collect(Collectors.joining());
 	}
 
 	/**

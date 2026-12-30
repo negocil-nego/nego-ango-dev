@@ -3,8 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { FormEvent } from "react";
-import type { Project } from "@nego-ango/web-core";
+import type { NewProject } from "@nego-ango/web-core";
 import { Button, Dialog, Notice, TextField, api, errorMessage, forget } from "@nego-ango/web-core";
+import { keepPassword } from "../sdk/fresh-passwords";
 
 /** Cria o projecto e abre logo o editor dele. */
 export function NewProjectDialog({ basePath, onClose }: { basePath: string; onClose: () => void }) {
@@ -17,10 +18,11 @@ export function NewProjectDialog({ basePath, onClose }: { basePath: string; onCl
     const data = new FormData(event.currentTarget);
     setSaving(true);
     try {
-      const project = await api<Project>("/client/projects", "POST", {
+      const project = await api<NewProject>("/client/projects", "POST", {
         name: data.get("name"),
         description: data.get("description") || null,
       });
+      keepPassword(project.credential);
       // O Next.js guarda esta página ao navegar, por isso a janela tem de ser fechada.
       onClose();
       void forget("/client/projects");
