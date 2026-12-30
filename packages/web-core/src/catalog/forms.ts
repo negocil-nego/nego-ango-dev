@@ -1,4 +1,5 @@
 import type { FormDefinition, FormField } from "../api/types";
+import { copyFields } from "./dependence";
 
 export function newField(): FormField {
   return {
@@ -10,6 +11,8 @@ export function newField(): FormField {
     value: "",
     helpText: null,
     options: [],
+    dependenceFormId: null,
+    switch: null,
   };
 }
 
@@ -22,7 +25,7 @@ export function copyForm(form: FormDefinition): FormDefinition {
   return {
     ...form,
     id: crypto.randomUUID(),
-    fields: form.fields.map((field) => ({ ...field, id: crypto.randomUUID() })),
+    fields: copyFields(form.fields),
   };
 }
 

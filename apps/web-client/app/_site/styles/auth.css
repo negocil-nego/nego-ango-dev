@@ -1,0 +1,33 @@
+/* Janela de entrada e registo: campos mais altos e sem fundo. */
+.auth-dialog input {
+  height: 3rem;
+  border-radius: 0.75rem;
+  background: transparent;
+}
+
+.auth-dialog input::placeholder {
+  color: var(--muted);
+}
+
+.auth-dialog button[type="submit"] {
+  height: 3rem;
+  border-radius: 0.75rem;
+}
+
+.auth-dialog .auth-google {
+  height: 3rem;
+  border-radius: 0.75rem;
+  background: var(--paper);
+}
+
+.auth-headline {
+  font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.auth-edge {
+  fill: none;
+  stroke: #141518;
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}

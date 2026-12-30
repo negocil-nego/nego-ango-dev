@@ -5,20 +5,19 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import type { Project } from "@nego-ango/web-core";
 import {
-  Button,
   ConfirmButton,
-  CopyField,
   Loading,
   Notice,
   PageHeader,
   Panel,
-  TextField,
   api,
   errorMessage,
-  fieldErrorsOf,
+  forget,
   useApi,
 } from "@nego-ango/web-core";
 import { useProjectId } from "./ProjectNav";
+import { ProjectForm } from "./ProjectForm";
+import { WebhookSecret } from "./WebhookSecret";
 
 export function ProjectSettings({ basePath }: { basePath: string }) {
   const router = useRouter();
@@ -53,65 +52,20 @@ export function ProjectSettings({ basePath }: { basePath: string }) {
 
   if (error) return <Notice>{errorMessage(error)}</Notice>;
   if (!project) return <Loading />;
-  const errors = fieldErrorsOf(failure);
 
   return (
     <div className="flex flex-col gap-6">
       <PageHeader title="Definições" />
-      <Panel>
-        <form onSubmit={save} className="flex flex-col gap-4">
-          <TextField
-            label="Nome"
-            name="name"
-            required
-            maxLength={120}
-            defaultValue={project.name}
-            error={errors.name}
-          />
-          <TextField
-            label="Descrição"
-            name="description"
-            maxLength={500}
-            defaultValue={project.description ?? ""}
-            error={errors.description}
-          />
-          <TextField
-            label="Endereço do webhook"
-            name="webhookUrl"
-            type="url"
-            maxLength={500}
-            placeholder="https://"
-            hint="O seu sistema recebe aqui cada formulário submetido."
-            defaultValue={project.webhookUrl ?? ""}
-            error={errors.webhookUrl}
-          />
-          {failure !== null && <Notice>{errorMessage(failure)}</Notice>}
-          {saved && <Notice tone="good">Alterações guardadas.</Notice>}
-          <Button type="submit" variant="primary" className="self-start">
-            Guardar
-          </Button>
-        </form>
-      </Panel>
-      <Panel className="flex flex-col gap-4">
-        <CopyField label="Segredo do webhook" value={project.webhookSecret} />
-        <p className="text-sm text-muted">
-          Use-o no seu servidor para confirmar que o pedido veio da plataforma. Ao renovar, o
-          segredo antigo deixa logo de servir.
-        </p>
-        <div>
-          <ConfirmButton
-            confirmLabel="Renovar mesmo?"
-            onConfirm={() =>
-              void run(async () => {
-                const next = await api<Project>(`${path}/webhook-secret`, "POST");
-                await mutate(next, { revalidate: false });
-              })
-            }
-          >
-            Renovar segredo
-          </ConfirmButton>
-        </div>
-      </Panel>
+      <ProjectForm project={project} failure={failure} saved={saved} onSubmit={save} />
+      <WebhookSecret
+        secret={project.webhookSecret}
+        onRotate={() =>
+          void run(async () => {
+            const next = await api<Project>(`${path}/webhook-secret`, "POST");
+            await mutate(next, { revalidate: false });
+          })
+        }
+      />
       <Panel className="flex flex-wrap items-center justify-between gap-4">
         <p className="text-sm">
           Eliminar o projecto pára logo as aplicações que o usam. Não pode ser desfeito.
@@ -121,6 +75,7 @@ export function ProjectSettings({ basePath }: { basePath: string }) {
           onConfirm={() =>
             void run(async () => {
               await api(path, "DELETE");
+              void forget("/client/projects");
               router.replace(basePath);
             })
           }

@@ -1,6 +1,18 @@
 /** Contrato entre os SDKs e as rotas /api/public do backend. */
 
-export type FieldType = 'text' | 'number' | 'amount' | 'select';
+export type FieldType = 'text' | 'number' | 'amount' | 'select' | 'switch';
+
+export interface FieldOption {
+  id?: string | null;
+  label: string;
+  value: string;
+}
+
+/** Num campo switch, as opções a mostrar quando se escolhe `optionId` no campo de que depende. */
+export interface SwitchCase {
+  optionId: string;
+  options: FieldOption[];
+}
 
 export interface FormField {
   id: string;
@@ -12,7 +24,10 @@ export interface FormField {
   required: boolean;
   value?: string | null;
   helpText?: string | null;
-  options?: { label: string; value: string }[] | null;
+  options?: FieldOption[] | null;
+  /** Id do campo que tem de estar preenchido antes deste. */
+  dependenceFormId?: string | null;
+  switch?: SwitchCase[] | null;
 }
 
 export interface ServiceForm {

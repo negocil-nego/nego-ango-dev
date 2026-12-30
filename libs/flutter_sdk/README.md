@@ -20,7 +20,7 @@ if (submission != null) {
 }
 ```
 
-O bottom sheet mostra primeiro os serviços, separados por grupo. Ao tocar num serviço, abre o formulário. A função termina quando a pessoa fecha, e devolve `null` se nada foi enviado.
+O bottom sheet mostra primeiro os serviços, separados por grupo. Ao tocar num serviço, abre o formulário. Um campo que depende de outro só se pode preencher depois dele, e as listas `switch` (`FieldType.dependentSelect`) mudam com a escolha feita. A função termina quando a pessoa fecha, e devolve `null` se nada foi enviado.
 
 Requer Flutter 3.47 ou superior. No Android, a versão de produção precisa da permissão `android.permission.INTERNET` no `AndroidManifest.xml`.
 
@@ -69,6 +69,8 @@ showNegoAngoFlow(
 
 O `ThemeData` é o do pacote `material_ui`, que substitui o `flutter/material.dart`. Os dois tipos não se misturam. Instale-o com `flutter pub add material_ui` e, se a aplicação ainda usa o antigo, importe-o com `as mui`.
 
+O cabeçalho mostra sempre o logótipo e o nome da plataforma, **Ovikele**, por baixo do nome do projecto. A cor do texto é a do `appBarTheme`. O nome do pacote e das classes continua o mesmo.
+
 ## Segurança
 
 É possível extrair a chave e a senha de uma aplicação publicada. Por isso, `apiPassword` é uma senha gerada para o projecto, **nunca a senha da sua conta**. Só permite ler os serviços publicados e submeter formulários.
@@ -77,17 +79,18 @@ Uma submissão indica que a plataforma recebeu o formulário, não que o pagamen
 
 ## Como o código está organizado
 
-Leia por esta ordem, em `lib/src/`:
+Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. Leia por esta ordem, em `lib/src/`:
 
-1. `models.dart`: a forma dos dados que vêm do backend.
-2. `client.dart`: os dois pedidos HTTP e a tradução dos erros.
-3. `validation.dart`: as regras dos campos.
-4. `flow_view.dart`: carrega o projecto, mostra os serviços e decide que tela aparece.
-5. `form_view.dart`: o formulário e o envio.
-6. `show_flow.dart`: o bottom sheet e o gesto de arrastar para fechar.
-7. `theme.dart` e `widgets.dart`: o `ThemeData` claro e o escuro, e os cartões, cabeçalho e mensagens que o usam.
+1. `models/`: a forma dos dados que vêm do backend.
+2. `client/`: os dois pedidos HTTP e a tradução dos erros.
+3. `dependence.dart` e `validation.dart`: que campos já se podem preencher, com que opções, e as regras de cada valor.
+4. `theme/`: o `ThemeData` claro e o escuro, com as cores, os botões e os campos em ficheiros separados.
+5. `widgets/`: as peças visuais, como os cartões, o cabeçalho, a marca (`brand.dart`) e as mensagens.
+6. `form/`: o formulário. O `form_screen_state.dart` guarda o que está preenchido e faz o envio.
+7. `screens/`: os serviços por grupo, e o `flow_content.dart`, que decide que tela aparece.
+8. `flow/`: o `flow_state.dart` carrega o projecto e o `show_flow.dart` abre o bottom sheet.
 
-O contrato com o backend está no [README do SDK React](../react_sdk/README.md#contrato-com-o-backend).
+O contrato com o backend está no [README do SDK React](https://github.com/negocil-nego/nego-ango-dev/blob/main/libs/react_sdk/README.md#contrato-com-o-backend).
 
 ## Desenvolvimento
 
@@ -98,3 +101,5 @@ flutter test
 ```
 
 A pasta [`example`](example/README.md) tem uma aplicação de exemplo.
+
+Para publicar uma versão no pub.dev, siga o [PUBLICAR.md](PUBLICAR.md).

@@ -71,6 +71,9 @@ ango:
     first-delay-ms: 60000
     delay-multiplier: 10
     max-delay-ms: 3600000
+  firebase:
+    # O id do projecto é público: aparece no endereço de entrada do Firebase.
+    project-id: ${FIREBASE_PROJECT_ID:nego-ango-dev}
   limits:
     login-per-minute: 10
     sdk-per-minute: 600

@@ -3,11 +3,15 @@ import { Logo } from "./Logo";
 
 export function Catalog() {
   return (
-    <section id="servicos" className="site-alt scroll-mt-16">
+    <section id="services" className="site-alt scroll-mt-16">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
         <h2 className="max-w-2xl text-3xl font-semibold leading-tight sm:text-5xl">
           Comece com os serviços do catálogo
         </h2>
+        <p className="mt-5 max-w-2xl text-lg text-muted">
+          Ligue-os ao seu projecto e receba cada pedido no seu sistema. Ainda não há integração
+          directa com estas empresas.
+        </p>
         <dl className="mt-12 border-b border-line">
           {allGroups.map((group) => (
             <div

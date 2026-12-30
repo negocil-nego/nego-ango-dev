@@ -1,0 +1,21 @@
+package com.negocil.ango.dev.project;
+
+import java.time.Instant;
+import java.util.UUID;
+
+/** Um projecto aberto no editor, com o rascunho. */
+public record ProjectDetails(UUID id, String name, String description, String webhookUrl, String webhookSecret,
+		FlowGraph draft, int draftRevision, Integer publishedVersion, Instant publishedAt,
+		boolean unpublishedChanges) {
+
+	static ProjectDetails of(ProjectState state) {
+		Project project = state.project();
+		FlowVersion published = state.published();
+		return new ProjectDetails(project.getUuid(), project.getName(), project.getDescription(),
+				project.getWebhookUrl(), project.getWebhookSecret(), project.getDraft(),
+				project.getDraftRevision(), (published != null) ? published.getNumber() : null,
+				(published != null) ? published.getPublishedAt() : null,
+				published == null || !published.getGraph().equals(project.getDraft()));
+	}
+
+}

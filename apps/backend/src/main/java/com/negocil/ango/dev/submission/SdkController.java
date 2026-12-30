@@ -2,9 +2,9 @@ package com.negocil.ango.dev.submission;
 
 import com.negocil.ango.dev.common.RateLimiter;
 import com.negocil.ango.dev.config.AngoProperties;
+import com.negocil.ango.dev.project.CredentialService;
 import com.negocil.ango.dev.project.FlowContent;
 import com.negocil.ango.dev.project.Project;
-import com.negocil.ango.dev.project.ProjectService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -30,7 +30,7 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "SDK", description = "Rotas chamadas pelos SDKs, com a chave e a senha do projecto.")
 public class SdkController {
 
-	private final ProjectService projects;
+	private final CredentialService credentials;
 
 	private final SubmissionService submissions;
 
@@ -38,9 +38,9 @@ public class SdkController {
 
 	private final int limit;
 
-	public SdkController(ProjectService projects, SubmissionService submissions, RateLimiter rateLimiter,
+	public SdkController(CredentialService credentials, SubmissionService submissions, RateLimiter rateLimiter,
 			AngoProperties properties) {
-		this.projects = projects;
+		this.credentials = credentials;
 		this.submissions = submissions;
 		this.rateLimiter = rateLimiter;
 		this.limit = properties.limits().sdkPerMinute();
@@ -91,7 +91,7 @@ public class SdkController {
 
 	private Project authenticate(UUID projectId, String apiKey, String apiPassword) {
 		rateLimiter.check("sdk:" + projectId, limit);
-		return projects.authenticate(projectId, apiKey, apiPassword);
+		return credentials.authenticate(projectId, apiKey, apiPassword);
 	}
 
 }

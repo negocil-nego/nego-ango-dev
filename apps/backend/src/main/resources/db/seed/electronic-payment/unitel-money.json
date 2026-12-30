@@ -1,0 +1,21 @@
+{
+    "services": [
+        {
+            "id": "auto",
+            "uuid": "01a2c250-a905-775b-98bf-1eb6be76cd9a",
+            "name": "Unitel Money",
+            "logo": "https://nalogoo.com/api/logo/75/default.svg",
+            "is_active": true,
+            "value": "UNITEL_MONEY",
+            "groupId": 1,
+            "formIds": [
+                1
+            ]
+        }
+    ],
+    "forms": [
+        {
+            "formKey": "REFERENCE_PAYMENT"
+        }
+    ]
+}

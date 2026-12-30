@@ -12,6 +12,8 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@firebase/app": "0.16.8",
+    "@firebase/auth": "1.13.13",
     "@nego-ango/flow-editor": "workspace:*",
     "@nego-ango/web-core": "workspace:*",
     "next": "16.5.1",

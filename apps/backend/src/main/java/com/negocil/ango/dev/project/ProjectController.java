@@ -1,13 +1,10 @@
 package com.negocil.ango.dev.project;
 
 import com.negocil.ango.dev.auth.User;
-import com.negocil.ango.dev.project.ProjectService.NewCredential;
-import com.negocil.ango.dev.project.ProjectService.ProjectState;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
-import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
@@ -40,47 +37,6 @@ public class ProjectController {
 	}
 
 	public record DraftRequest(@NotNull @Valid FlowGraph graph, int revision) {
-	}
-
-	public record CredentialRequest(@NotBlank @Size(max = 120) String name) {
-	}
-
-	public record ProjectSummary(UUID id, String name, String description, Integer publishedVersion,
-			Instant publishedAt, Instant createdAt) {
-
-		static ProjectSummary of(ProjectState state) {
-			FlowVersion published = state.published();
-			return new ProjectSummary(state.project().getUuid(), state.project().getName(),
-					state.project().getDescription(), (published != null) ? published.getNumber() : null,
-					(published != null) ? published.getPublishedAt() : null, state.project().getCreatedAt());
-		}
-
-	}
-
-	public record ProjectDetails(UUID id, String name, String description, String webhookUrl, String webhookSecret,
-			FlowGraph draft, int draftRevision, Integer publishedVersion, Instant publishedAt,
-			boolean unpublishedChanges) {
-
-		static ProjectDetails of(ProjectState state) {
-			Project project = state.project();
-			FlowVersion published = state.published();
-			return new ProjectDetails(project.getUuid(), project.getName(), project.getDescription(),
-					project.getWebhookUrl(), project.getWebhookSecret(), project.getDraft(),
-					project.getDraftRevision(), (published != null) ? published.getNumber() : null,
-					(published != null) ? published.getPublishedAt() : null,
-					published == null || !published.getGraph().equals(project.getDraft()));
-		}
-
-	}
-
-	public record CredentialResponse(UUID id, String name, String apiKey, String apiPassword, Instant createdAt,
-			Instant revokedAt) {
-
-		static CredentialResponse of(ApiCredential credential, String apiPassword) {
-			return new CredentialResponse(credential.getUuid(), credential.getName(), credential.getApiKey(),
-					apiPassword, credential.getCreatedAt(), credential.getRevokedAt());
-		}
-
 	}
 
 	@GetMapping
@@ -126,28 +82,6 @@ public class ProjectController {
 	@PostMapping("/{id}/webhook-secret")
 	ProjectDetails renewWebhookSecret(@AuthenticationPrincipal User user, @PathVariable UUID id) {
 		return ProjectDetails.of(projects.renewWebhookSecret(user, id));
-	}
-
-	@GetMapping("/{id}/credentials")
-	List<CredentialResponse> credentials(@AuthenticationPrincipal User user, @PathVariable UUID id) {
-		return projects.listCredentials(user, id)
-			.stream()
-			.map((credential) -> CredentialResponse.of(credential, null))
-			.toList();
-	}
-
-	@PostMapping("/{id}/credentials")
-	@ResponseStatus(HttpStatus.CREATED)
-	CredentialResponse createCredential(@AuthenticationPrincipal User user, @PathVariable UUID id,
-			@Valid @RequestBody CredentialRequest request) {
-		NewCredential created = projects.createCredential(user, id, request.name());
-		return CredentialResponse.of(created.credential(), created.apiPassword());
-	}
-
-	@DeleteMapping("/{id}/credentials/{credentialId}")
-	@ResponseStatus(HttpStatus.NO_CONTENT)
-	void revokeCredential(@AuthenticationPrincipal User user, @PathVariable UUID id, @PathVariable UUID credentialId) {
-		projects.revokeCredential(user, id, credentialId);
 	}
 
 }

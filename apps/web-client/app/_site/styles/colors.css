@@ -1,0 +1,47 @@
+/*
+ * Cores do site e do painel, tiradas do Agenda Angola: amarelo #f5c400, preto e azul muito claro.
+ * Usa os mesmos nomes do theme.css do web-core, com outros valores, por isso os botões e campos
+ * partilhados mudam de cor sem serem alterados.
+ */
+.site {
+  --paper: #ffffff;
+  --alt: #f3f7fd;
+  --surface: #f3f5f9;
+  --ink: #141518;
+  --muted: #565d69;
+  --line: #d9dee7;
+  --accent: #f5c400;
+  --accent-ink: #141518;
+  --accent-soft: #eceff5;
+  --signal: #c48800;
+  /* O amarelo não se lê sobre branco, por isso as ligações usam um tom mais escuro. */
+  --link: #805800;
+  --sheet-header: #141518;
+  --danger: #b3261e;
+  --danger-soft: #fbe9e7;
+  color-scheme: light;
+}
+
+/* O modo escuro, e os blocos que são escuros nos dois modos, como os exemplos de código. */
+.site[data-theme="dark"],
+.site .site-dark {
+  --paper: #0e0f12;
+  --alt: #141519;
+  --surface: #1b1d22;
+  --ink: #f8f9fb;
+  --muted: #a7abb3;
+  --line: #33373f;
+  --accent-soft: #23262c;
+  --signal: #f5c400;
+  --link: #f5c400;
+  --sheet-header: #23262c;
+  --danger: #ff9c8f;
+  --danger-soft: #43211d;
+  color-scheme: dark;
+}
+
+/* No painel, a página leva o azul muito claro e as barras e cartões ficam brancos. */
+.site-panel:not([data-theme="dark"]) {
+  --paper: #f3f7fd;
+  --surface: #ffffff;
+}

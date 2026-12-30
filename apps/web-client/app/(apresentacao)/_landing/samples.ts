@@ -61,10 +61,11 @@ export const webhookSample = `{
   "type": "submission.created",
   "createdAt": "2026-12-26T10:42:07Z",
   "data": {
-    "serviceName": "ZAP",
-    "formName": "Pagamento por referência",
+    "serviceName": "DSTV",
+    "formName": "DSTV",
     "values": {
-      "entity": "00123",
+      "service": "NORMAL",
+      "operation": "DSTV_FACIL",
       "reference": "900450781"
     },
     "metadata": { "pedido": "1042" }

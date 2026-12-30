@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { DocCode } from "../_docs/DocCode";
 import dark from "../_docs/imagens/react-dark.webp";
 import light from "../_docs/imagens/react-light.webp";
-import { C, DocHeader, Note, Section, Step, Steps, Table, ThemeShots } from "../_docs/parts";
+import { C, DocHeader, Section, Step, Steps, Table, ThemeShots } from "../_docs/parts";
 import { ColorTable, CredentialsStep, SecuritySection, WebhookStep } from "../_docs/shared";
 import * as samples from "./samples";
 
 export const metadata: Metadata = {
-  title: "SDK React · Nego Ango",
+  title: "SDK React · Ovikele",
   description: "Instalar o SDK React e mudar o tema com createTheme.",
 };
 
@@ -25,10 +25,6 @@ export default function ReactPage() {
           <Step title="Instale o pacote">
             Requer React 18 ou superior.
             <DocCode file="Terminal" code={samples.install} />
-            <Note>
-              O SDK ainda não está publicado no npm. Até lá, está na pasta <C>libs/react_sdk</C> do
-              repositório.
-            </Note>
           </Step>
           <Step title="Mostre os serviços">
             Ponha o <C>NegoAngoFlow</C> onde quer que o painel apareça. A linha{" "}

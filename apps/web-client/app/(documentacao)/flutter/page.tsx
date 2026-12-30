@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { DocCode } from "../_docs/DocCode";
 import dark from "../_docs/imagens/flutter-dark.webp";
 import light from "../_docs/imagens/flutter-light.webp";
-import { C, DocHeader, Note, Section, Step, Steps, Table, ThemeShots } from "../_docs/parts";
+import { C, DocHeader, Note, Section, Step, Steps, ThemeShots } from "../_docs/parts";
 import { ColorTable, CredentialsStep, SecuritySection, WebhookStep } from "../_docs/shared";
 import * as samples from "./samples";
+import { ComponentsTable, OptionsTable } from "./tables";
 
 export const metadata: Metadata = {
-  title: "SDK Flutter · Nego Ango",
+  title: "SDK Flutter · Ovikele",
   description: "Instalar o SDK Flutter e mudar o tema com ThemeData.",
 };
 
@@ -26,10 +27,6 @@ export default function FlutterPage() {
             Requer Flutter 3.47 ou superior. O <C>material_ui</C> traz o <C>ThemeData</C> usado nos
             temas.
             <DocCode file="Terminal" code={samples.install} />
-            <Note>
-              O SDK ainda não está publicado no pub.dev. Até lá, indique a pasta{" "}
-              <C>libs/flutter_sdk</C> com <C>path:</C> no <C>pubspec.yaml</C>.
-            </Note>
           </Step>
           <Step title="Abra os serviços">
             Chame <C>showNegoAngoFlow</C>, por exemplo ao tocar num botão. Devolve <C>null</C> se a
@@ -74,17 +71,7 @@ export default function FlutterPage() {
           <C>ThemeData</C>.
         </p>
         <DocCode file="lib/tema.dart" code={samples.components} />
-        <Table
-          head={["No ThemeData", "O que muda"]}
-          rows={[
-            [<C key="c">appBarTheme</C>, "Cabeçalho do bottom sheet"],
-            [<C key="c">cardTheme</C>, "Serviços e opções"],
-            [<C key="c">filledButtonTheme</C>, "Botão “Enviar”"],
-            [<C key="c">outlinedButtonTheme</C>, "Botões “Tentar novamente” e “Fazer outro pedido”"],
-            [<C key="c">inputDecorationTheme</C>, "Campos dos formulários"],
-            [<C key="c">textTheme</C>, "titleLarge nos títulos, titleMedium nos grupos, titleSmall no nome dos campos"],
-          ]}
-        />
+        <ComponentsTable />
         <h3 className="mt-10 font-semibold">Usar o tema da sua aplicação</h3>
         <p className="mt-2 text-muted">
           Se a aplicação já usa o <C>material_ui</C>, passe o tema dela e o SDK fica com o mesmo
@@ -99,17 +86,7 @@ export default function FlutterPage() {
       </Section>
 
       <Section id="opcoes" title="Opções">
-        <Table
-          head={["Parâmetro", "Descrição"]}
-          rows={[
-            [<C key="c">projectId, apiKey, apiPassword</C>, "Obrigatórios. Estão no separador Credenciais do projecto."],
-            [<C key="c">baseUrl</C>, "Obrigatório. Endereço do backend."],
-            [<C key="c">theme, darkTheme</C>, "Temas dos modos claro e escuro."],
-            [<C key="c">themeMode</C>, "ThemeMode.light por omissão."],
-            [<C key="c">metadata</C>, "Dados seus, devolvidos no webhook com o pedido."],
-            [<C key="c">onSubmitted, onError</C>, "Chamados logo que acontece, com o bottom sheet ainda aberto."],
-          ]}
-        />
+        <OptionsTable />
       </Section>
 
       <SecuritySection />

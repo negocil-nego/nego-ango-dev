@@ -1,0 +1,85 @@
+{
+    "services": [
+        {
+            "id": "auto",
+            "uuid": "01a2c16b-c886-7dbd-a395-8ab10ba4b8ac",
+            "name": "ZAP SATELITE",
+            "logo": "https://nalogoo.com/api/logo/184/Principal.png",
+            "is_active": true,
+            "value": "ZAP_SATELITE",
+            "groupId": 4,
+            "formIds": [
+                1
+            ]
+        }
+    ],
+    "forms": [
+        {
+            "id": "auto",
+            "uuid": "01a2c104-e80d-7d92-be04-15ae8a1a0768",
+            "name": "ZAP SATELITE"
+        }
+    ],
+    "forms-input": [
+        {
+            "id": "auto",
+            "uuid": "01a2c16b-c887-7304-bca4-1b232c9fdc5b",
+            "formId": 1,
+            "name": "Serviços",
+            "key": "service",
+            "order": 1,
+            "type": "select",
+            "required": true,
+            "options": [
+                {
+                    "id": "auto",
+                    "uuid": "01a2c16b-c888-7176-b128-60fe9ecda735",
+                    "name": "ZAP MINI",
+                    "value": "ZAP_MINI"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c16b-c889-72a6-8e6c-18e96ba443c4",
+                    "name": "ZAP MAIS",
+                    "value": "ZAP_MAIS"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c16b-c88a-780a-9a1e-40773d0ded0e",
+                    "name": "ZAP MAX",
+                    "value": "ZAP_MAX"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c16b-c88b-7df0-bc19-f7c65e78ca46",
+                    "name": "ZAP PREMIUM",
+                    "value": "ZAP_PREMIUM"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c16b-c88c-7780-8bac-a6453206a5f3",
+                    "name": "ZAP PLUS",
+                    "value": "ZAP_PLUS"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c16b-c88d-77be-a6e1-f40251f351c8",
+                    "name": "ZAP BÁSICO",
+                    "value": "ZAP_BASICO"
+                }
+            ]
+        },
+        {
+            "id": "auto",
+            "uuid": "01a2c16b-c88e-7b41-9d2f-3c5a7e90b164",
+            "formId": 1,
+            "name": "Referência",
+            "key": "reference",
+            "order": 2,
+            "value": "",
+            "type": "text",
+            "required": true,
+            "dependenceFormId": "01a2c16b-c887-7304-bca4-1b232c9fdc5b"
+        }
+    ]
+}

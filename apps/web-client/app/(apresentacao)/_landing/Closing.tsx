@@ -1,3 +1,4 @@
+import { Brand } from "@nego-ango/web-core/brand";
 import { buttonClass } from "@nego-ango/web-core/button-class";
 import Link from "next/link";
 
@@ -9,7 +10,7 @@ export function Closing() {
           O primeiro fluxo começa num quadro vazio
         </h2>
         <Link
-          href="/criar-conta"
+          href="/sign-up"
           scroll={false}
           className={`${buttonClass("primary")} h-12 px-6 text-base`}
         >
@@ -23,9 +24,11 @@ export function Closing() {
 export function SiteFooter() {
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted sm:flex-row sm:justify-between sm:px-6">
-        <p>Nego Ango</p>
-        <p>Os nomes e logótipos dos serviços pertencem aos respectivos donos.</p>
+      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <p className="text-ink">
+          <Brand />
+        </p>
+        <p>Os nomes e os logótipos pertencem às respectivas empresas.</p>
       </div>
     </footer>
   );

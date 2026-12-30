@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { DocCode } from "../_docs/DocCode";
 import dark from "../_docs/imagens/react-native-dark.webp";
 import light from "../_docs/imagens/react-native-light.webp";
-import { C, DocHeader, Note, Section, Step, Steps, Table, ThemeShots } from "../_docs/parts";
+import { C, DocHeader, Note, Section, Step, Steps, ThemeShots } from "../_docs/parts";
 import { ColorTable, CredentialsStep, SecuritySection, WebhookStep } from "../_docs/shared";
 import * as samples from "./samples";
+import { ComponentsTable, OptionsTable } from "./tables";
 
 export const metadata: Metadata = {
-  title: "SDK React Native · Nego Ango",
+  title: "SDK React Native · Ovikele",
   description: "Instalar o SDK React Native e mudar o tema com createTheme.",
 };
 
@@ -69,32 +70,11 @@ export default function ReactNativePage() {
           dos que o SDK já tem.
         </p>
         <DocCode file="src/tema.ts" code={samples.components} />
-        <Table
-          head={["Em components", "O que muda", "No Flutter"]}
-          rows={[
-            [<C key="c">appBar</C>, "Cabeçalho do bottom sheet", <C key="f">appBarTheme</C>],
-            [<C key="c">card</C>, "Serviços e opções", <C key="f">cardTheme</C>],
-            [<C key="c">filledButton</C>, "Botão “Enviar”: container e text", <C key="f">filledButtonTheme</C>],
-            [<C key="c">outlinedButton</C>, "Botões “Tentar novamente” e “Fazer outro pedido”", <C key="f">outlinedButtonTheme</C>],
-            [<C key="c">input</C>, "Campos dos formulários", <C key="f">inputDecorationTheme</C>],
-            [<C key="c">title</C>, "Título de cada tela", <C key="f">textTheme.titleLarge</C>],
-          ]}
-        />
+        <ComponentsTable />
       </Section>
 
       <Section id="opcoes" title="Opções">
-        <Table
-          head={["Propriedade", "Descrição"]}
-          rows={[
-            [<C key="c">visible, onClose</C>, "Obrigatórias. Abrir e fechar."],
-            [<C key="c">projectId, apiKey, apiPassword</C>, "Obrigatórias. Estão no separador Credenciais do projecto."],
-            [<C key="c">baseUrl</C>, "Obrigatória. Endereço do backend. No emulador Android, use 10.0.2.2 em vez de localhost."],
-            [<C key="c">theme, darkTheme</C>, "Temas dos modos claro e escuro."],
-            [<C key="c">themeMode</C>, "light por omissão, dark ou system."],
-            [<C key="c">metadata</C>, "Dados seus, devolvidos no webhook com o pedido."],
-            [<C key="c">onLoaded, onSubmitted, onError</C>, "Eventos do fluxo."],
-          ]}
-        />
+        <OptionsTable />
       </Section>
 
       <SecuritySection />
