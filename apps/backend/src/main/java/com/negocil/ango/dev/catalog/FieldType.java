@@ -14,6 +14,10 @@ public enum FieldType {
 	AMOUNT,
 
 	@JsonProperty("select")
-	SELECT
+	SELECT,
+
+	/** Uma lista cujas opções mudam com a escolha feita no campo de que depende. */
+	@JsonProperty("switch")
+	SWITCH
 
 }

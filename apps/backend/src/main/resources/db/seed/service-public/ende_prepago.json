@@ -1,0 +1,79 @@
+{
+    "services": [
+        {
+            "id": "auto",
+            "uuid": "01a2c20f-99b4-7a0d-8985-3a76ddb3d913",
+            "name": "ENDE PRÉ-PAGO",
+            "logo": "https://nalogoo.com/api/logo/204/default.svg",
+            "is_active": true,
+            "value": "ENDE_PREPAGO",
+            "groupId": 2,
+            "formIds": [
+                1
+            ]
+        }
+    ],
+    "forms": [
+        {
+            "id": "auto",
+            "uuid": "01a2c20f-99b5-7f9b-9186-58df42d6fcbc",
+            "name": "ENDE PRÉ-PAGO"
+        }
+    ],
+    "forms-input": [
+        {
+            "id": "auto",
+            "uuid": "01a2c20f-99b6-757f-8e08-93ea586eb4ff",
+            "formId": 1,
+            "name": "Serviços",
+            "key": "service",
+            "order": 1,
+            "type": "select",
+            "required": true,
+            "options": [
+                {
+                    "id": "auto",
+                    "uuid": "01a2c20f-99b7-7a60-9267-bcf965b516e3",
+                    "name": "PAGAMENTO",
+                    "value": "PAGAMENTO"
+                }
+            ]
+        },
+        {
+            "id": "auto",
+            "uuid": "01a2c20f-99b8-7363-9e1c-c552cb6e41cf",
+            "formId": 1,
+            "name": "Operação",
+            "key": "operation",
+            "order": 2,
+            "type": "switch",
+            "required": true,
+            "dependenceFormId": "01a2c20f-99b6-757f-8e08-93ea586eb4ff",
+            "switch": [
+                {
+                    "optionId": "01a2c20f-99b7-7a60-9267-bcf965b516e3",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c20f-99b9-71cc-a3b6-6647c34d93fa",
+                            "name": "PAGAMENTO",
+                            "value": "PAGAMENTO"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "auto",
+            "uuid": "01a2c20f-99ba-7613-aa83-fe7992f27dc6",
+            "formId": 1,
+            "name": "Referência",
+            "key": "reference",
+            "order": 3,
+            "value": "",
+            "type": "text",
+            "required": true,
+            "dependenceFormId": "01a2c20f-99b8-7363-9e1c-c552cb6e41cf"
+        }
+    ]
+}

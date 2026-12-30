@@ -1,0 +1,79 @@
+{
+    "services": [
+        {
+            "id": "auto",
+            "uuid": "01a2c20f-99c2-7b9a-8ec0-f232280c6cea",
+            "name": "EPASB - EP",
+            "logo": "https://firebasestorage.googleapis.com/v0/b/nego-ango-dev.firebasestorage.app/o/logotipo%2FEPASB-EP_logo.svg?alt=media&token=02b964d7-f2d0-42c8-bb29-6faca344773e",
+            "is_active": true,
+            "value": "EPASB_BENGUELA",
+            "groupId": 2,
+            "formIds": [
+                1
+            ]
+        }
+    ],
+    "forms": [
+        {
+            "id": "auto",
+            "uuid": "01a2c20f-99c3-7e0f-94bc-e94807343321",
+            "name": "EPASB - EP"
+        }
+    ],
+    "forms-input": [
+        {
+            "id": "auto",
+            "uuid": "01a2c20f-99c4-737b-956e-b04852eb92d4",
+            "formId": 1,
+            "name": "Serviços",
+            "key": "service",
+            "order": 1,
+            "type": "select",
+            "required": true,
+            "options": [
+                {
+                    "id": "auto",
+                    "uuid": "01a2c20f-99c5-7186-9282-1e4a83167fe8",
+                    "name": "PAGAMENTO FACTURAS",
+                    "value": "PAGAMENTO_FACTURA"
+                }
+            ]
+        },
+        {
+            "id": "auto",
+            "uuid": "01a2c20f-99c6-7f36-b6ae-5657856fe691",
+            "formId": 1,
+            "name": "Operação",
+            "key": "operation",
+            "order": 2,
+            "type": "switch",
+            "required": true,
+            "dependenceFormId": "01a2c20f-99c4-737b-956e-b04852eb92d4",
+            "switch": [
+                {
+                    "optionId": "01a2c20f-99c5-7186-9282-1e4a83167fe8",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c20f-99c7-764a-bab6-5718d178aabb",
+                            "name": "PAGAMENTO FACTURAS",
+                            "value": "PAGAMENTO_FACTURA"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "auto",
+            "uuid": "01a2c20f-99c8-75ef-949a-8d9f23dd1c61",
+            "formId": 1,
+            "name": "Referência",
+            "key": "reference",
+            "order": 3,
+            "value": "",
+            "type": "text",
+            "required": true,
+            "dependenceFormId": "01a2c20f-99c6-7f36-b6ae-5657856fe691"
+        }
+    ]
+}

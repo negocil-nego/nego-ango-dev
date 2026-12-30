@@ -5,9 +5,9 @@ import { useParams, usePathname } from "next/navigation";
 
 const tabs = [
   { path: "", label: "Fluxo" },
-  { path: "/credenciais", label: "Credenciais" },
-  { path: "/submissoes", label: "Submissões" },
-  { path: "/definicoes", label: "Definições" },
+  { path: "/credentials", label: "Credenciais" },
+  { path: "/submissions", label: "Submissões" },
+  { path: "/settings", label: "Definições" },
 ];
 
 export function useProjectId(): string {
@@ -17,8 +17,12 @@ export function useProjectId(): string {
 export function ProjectNav({ basePath }: { basePath: string }) {
   const pathname = usePathname();
   const base = `${basePath}/${useProjectId()}`;
+
   return (
-    <nav aria-label="Projecto" className="flex gap-1 overflow-x-auto border-b border-line bg-surface px-3">
+    <nav
+      aria-label="Projecto"
+      className="flex gap-1 overflow-x-auto border-b border-line bg-surface px-3"
+    >
       {tabs.map(({ path, label }) => (
         <Link
           key={path}

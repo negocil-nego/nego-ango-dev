@@ -20,7 +20,7 @@ if (submission != null) {
 }
 ```
 
-O bottom sheet mostra primeiro os serviços, separados por grupo. Ao tocar num serviço, abre o formulário. A função termina quando a pessoa fecha, e devolve `null` se nada foi enviado.
+O bottom sheet mostra primeiro os serviços, separados por grupo. Ao tocar num serviço, abre o formulário. Um campo que depende de outro só se pode preencher depois dele, e as listas `switch` (`FieldType.dependentSelect`) mudam com a escolha feita. A função termina quando a pessoa fecha, e devolve `null` se nada foi enviado.
 
 Requer Flutter 3.47 ou superior. No Android, a versão de produção precisa da permissão `android.permission.INTERNET` no `AndroidManifest.xml`.
 
@@ -31,10 +31,45 @@ Requer Flutter 3.47 ou superior. No Android, a versão de produção precisa da 
 | `projectId`, `apiKey`, `apiPassword` | Sim | Estão no separador Credenciais do projecto, no `web-client` |
 | `baseUrl` | Sim | Endereço do backend |
 | `metadata` | Não | Dados seus, devolvidos no webhook com a submissão |
-| `theme` | Não | Cores, com `NegoAngoTheme(header: ..., accent: ...)` |
+| `theme`, `darkTheme` | Não | `ThemeData` dos modos claro e escuro. Veja [Aparência](#aparência) |
+| `themeMode` | Não | `ThemeMode.light` por omissão |
 | `onSubmitted`, `onError` | Não | Chamados logo que acontece, com o bottom sheet ainda aberto |
 
 Para pôr as telas numa página sua, use o widget `NegoAngoFlow`. Para uma interface própria, use só o `NegoAngoClient`.
+
+## Aparência
+
+As telas são claras por omissão. O tema é um `ThemeData` normal, e `theme`, `darkTheme` e `themeMode` funcionam como os do `MaterialApp`.
+
+```dart
+final claro = NegoAngoTheme.from(
+  NegoAngoTheme.lightColors.copyWith(primary: const Color(0xFF0F766E)),
+);
+
+showNegoAngoFlow(
+  context,
+  theme: claro,
+  darkTheme: NegoAngoTheme.dark,
+  themeMode: ThemeMode.system,
+  // ...
+);
+```
+
+- **Cores:** `NegoAngoTheme.from` cria o tema a partir de um `ColorScheme`. Parta de `lightColors` ou `darkColors`.
+- **Componentes:** use `NegoAngoTheme.light.copyWith(...)`.
+- **Tema da sua aplicação:** passe `Theme.of(context)`.
+
+| No `ThemeData` | O que muda |
+| --- | --- |
+| `appBarTheme` | Cabeçalho do bottom sheet |
+| `cardTheme` | Serviços e opções |
+| `filledButtonTheme`, `outlinedButtonTheme` | Botão “Enviar” e botões secundários |
+| `inputDecorationTheme` | Campos dos formulários |
+| `textTheme` | `titleLarge` nos títulos, `titleMedium` nos grupos, `titleSmall` no nome dos campos |
+
+O `ThemeData` é o do pacote `material_ui`, que substitui o `flutter/material.dart`. Os dois tipos não se misturam. Instale-o com `flutter pub add material_ui` e, se a aplicação ainda usa o antigo, importe-o com `as mui`.
+
+O cabeçalho mostra sempre o logótipo e o nome da plataforma, **Ovikele**, por baixo do nome do projecto. A cor do texto é a do `appBarTheme`. O nome do pacote e das classes continua o mesmo.
 
 ## Segurança
 
@@ -44,17 +79,18 @@ Uma submissão indica que a plataforma recebeu o formulário, não que o pagamen
 
 ## Como o código está organizado
 
-Leia por esta ordem, em `lib/src/`:
+Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. Leia por esta ordem, em `lib/src/`:
 
-1. `models.dart`: a forma dos dados que vêm do backend.
-2. `client.dart`: os dois pedidos HTTP e a tradução dos erros.
-3. `validation.dart`: as regras dos campos.
-4. `flow_view.dart`: carrega o projecto, mostra os serviços e decide que tela aparece.
-5. `form_view.dart`: o formulário e o envio.
-6. `show_flow.dart`: o bottom sheet e o gesto de arrastar para fechar.
-7. `widgets.dart` e `theme.dart`: cartões, cabeçalho, mensagens e cores.
+1. `models/`: a forma dos dados que vêm do backend.
+2. `client/`: os dois pedidos HTTP e a tradução dos erros.
+3. `dependence.dart` e `validation.dart`: que campos já se podem preencher, com que opções, e as regras de cada valor.
+4. `theme/`: o `ThemeData` claro e o escuro, com as cores, os botões e os campos em ficheiros separados.
+5. `widgets/`: as peças visuais, como os cartões, o cabeçalho, a marca (`brand.dart`) e as mensagens.
+6. `form/`: o formulário. O `form_screen_state.dart` guarda o que está preenchido e faz o envio.
+7. `screens/`: os serviços por grupo, e o `flow_content.dart`, que decide que tela aparece.
+8. `flow/`: o `flow_state.dart` carrega o projecto e o `show_flow.dart` abre o bottom sheet.
 
-O contrato com o backend está no [README do SDK React](../react_sdk/README.md#contrato-com-o-backend).
+O contrato com o backend está no [README do SDK React](https://github.com/negocil-nego/nego-ango-dev/blob/main/libs/react_sdk/README.md#contrato-com-o-backend).
 
 ## Desenvolvimento
 
@@ -65,3 +101,5 @@ flutter test
 ```
 
 A pasta [`example`](example/README.md) tem uma aplicação de exemplo.
+
+Para publicar uma versão no pub.dev, siga o [PUBLICAR.md](PUBLICAR.md).

@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Nego Ango Admin",
-  description: "Gestão da plataforma Nego Ango.",
+  title: "Ovikele Admin",
+  description: "Gestão da plataforma Ovikele.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -4,6 +4,12 @@ SDK React Native da plataforma Nego Ango Dev. Com o identificador do projecto, a
 
 É só TypeScript, sem código nativo. Por isso, instalar ou actualizar não obriga a compilar de novo as partes Android e iOS.
 
+## Instalação
+
+```bash
+npm install @nego-ango/react-native
+```
+
 ## Utilização
 
 ```tsx
@@ -30,7 +36,7 @@ export function Pagamento() {
 }
 ```
 
-O bottom sheet mostra primeiro os serviços, separados por grupo. Ao tocar num serviço, abre o formulário. Fecha-se com o ✕, tocando fora ou arrastando o cabeçalho para baixo.
+O bottom sheet mostra primeiro os serviços, separados por grupo. Ao tocar num serviço, abre o formulário. Um campo que depende de outro só se pode preencher depois dele, e as listas `switch` mudam com a escolha feita ([detalhes](../react_sdk/README.md#campos-dependentes)). Fecha-se com o ✕, tocando fora ou arrastando o cabeçalho para baixo.
 
 Requer React 19 ou superior.
 
@@ -42,10 +48,45 @@ Requer React 19 ou superior.
 | `projectId`, `apiKey`, `apiPassword` | Sim | Estão no separador Credenciais do projecto, no `web-client` |
 | `baseUrl` | Sim | Endereço do backend |
 | `metadata` | Não | Dados seus, devolvidos no webhook com a submissão |
-| `theme` | Não | Cores a substituir, como `{ header: '#0F766E' }` |
+| `theme`, `darkTheme` | Não | Temas dos modos claro e escuro. Veja [Aparência](#aparência) |
+| `themeMode` | Não | `light` por omissão, `dark` ou `system` |
 | `onLoaded`, `onSubmitted`, `onError` | Não | Eventos do fluxo |
 
 Para uma interface própria, use `createClient` e chame `getProject` e `submit`.
+
+## Aparência
+
+As telas são claras por omissão. A lógica é a do `ThemeData` do Flutter: um só objecto com as cores e os estilos dos componentes, criado com `createTheme`.
+
+```tsx
+import { createTheme, NegoAngoSheet } from '@nego-ango/react-native';
+
+const claro = createTheme({
+  colors: { primary: '#0F766E', onPrimary: '#FFFFFF', secondary: '#0F766E' },
+  components: { filledButton: { container: { borderRadius: 27 } } },
+});
+
+const escuro = createTheme({
+  brightness: 'dark',
+  colors: { primary: '#2DD4BF', secondary: '#2DD4BF' },
+});
+
+<NegoAngoSheet theme={claro} darkTheme={escuro} themeMode="system" {...props} />;
+```
+
+`createTheme` parte do tema claro, ou do escuro com `brightness: 'dark'`, e troca só o que indicar. As cores são as do SDK React, mais `inverseSurface` e `onInverseSurface`, para o cabeçalho.
+
+| Em `components` | O que muda |
+| --- | --- |
+| `appBar` | Cabeçalho do bottom sheet |
+| `card` | Serviços e opções |
+| `filledButton`, `outlinedButton` | Botão “Enviar” e botões secundários, com `container` e `text` |
+| `input` | Campos dos formulários |
+| `title` | Título de cada tela |
+
+Os temas do SDK são `lightTheme` e `darkTheme`.
+
+O cabeçalho mostra sempre o logótipo e o nome da plataforma, **Ovikele**, por baixo do nome do projecto. A cor do texto é a `onInverseSurface`. O nome do pacote e dos componentes continua o mesmo.
 
 ## Segurança
 
@@ -55,14 +96,15 @@ Para uma interface própria, use `createClient` e chame `getProject` e `submit`.
 
 ## Como o código está organizado
 
-Leia por esta ordem, em `src/`:
+Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. Leia por esta ordem, em `src/`:
 
-1. `types.ts`, `client.ts` e `validation.ts`: dados, pedidos HTTP e regras dos campos. São iguais aos do [SDK React](../react_sdk/README.md); se mudar um, mude o outro.
-2. `NegoAngoSheet.tsx`: o bottom sheet, a animação e o gesto de arrastar.
-3. `Flow.tsx`: carrega o projecto e decide que tela aparece.
-4. `ServiceList.tsx`: os serviços por grupo.
-5. `FormScreen.tsx`: o formulário e o envio.
-6. `components.tsx` e `theme.ts`: cartões, mensagens e cores.
+1. `types.ts`, `client/`, `dependence.ts` e `validation.ts`: dados, pedidos HTTP, campos dependentes e regras dos campos. São iguais aos do [SDK React](../react_sdk/README.md); se mudar um, mude o outro.
+2. `theme/`: as cores e a escolha entre claro e escuro.
+3. `components/`: as peças visuais, como a marca (`Brand.tsx`), os cartões, um campo, as mensagens e o painel que sobe.
+4. `hooks/`: o que tem estado. `useProject` carrega o projecto, `useFormSubmission` trata do envio e `useSheetAnimation` da animação e do gesto de arrastar.
+5. `screens/`: os serviços por grupo, o formulário, e o `FlowContent.tsx`, que decide que tela aparece.
+6. `Flow.tsx`: guarda o passo em que a pessoa está.
+7. `NegoAngoSheet.tsx`: junta tudo no bottom sheet.
 
 ## Desenvolvimento
 

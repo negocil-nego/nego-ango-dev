@@ -5,8 +5,9 @@ import type { NodeProps } from "@xyflow/react";
 import { createContext, useContext } from "react";
 import type { Service } from "@nego-ango/web-core";
 import type { GroupFlowNode } from "./graph";
-import { LogoTile, acceptDrag, readDragItem } from "./palette";
-import type { DragItem } from "./palette";
+import { acceptDrag, readDragItem } from "./palette/drag";
+import { LogoTile } from "./palette/LogoTile";
+import type { DragItem } from "./palette/drag";
 
 /** O que os nós precisam do editor. Vai por contexto, porque é o React Flow que os cria. */
 export interface EditorContextValue {
@@ -24,7 +25,7 @@ function useEditor(): EditorContextValue {
   return value;
 }
 
-function StartNode() {
+export function StartNode() {
   return (
     <div className="rounded-full border-2 border-signal bg-surface px-5 py-2.5 text-sm font-semibold">
       Início

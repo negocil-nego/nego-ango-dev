@@ -1,17 +1,17 @@
-import { Loading, Shell } from "@nego-ango/web-core";
+import { ProjectGate } from "@nego-ango/flow-editor";
+import { Loading } from "@nego-ango/web-core";
 import { Suspense } from "react";
-
-const nav = [
-  { href: "/", label: "Projectos" },
-  { href: "/servicos", label: "Os meus serviços" },
-];
+import { ThemeRoot } from "../_site/ThemeRoot";
+import { AccountBar } from "./_panel/AccountBar";
 
 export default function PanelLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<Loading />}>
-      <Shell product="Projectos" nav={nav}>
-        {children}
-      </Shell>
-    </Suspense>
+    <ThemeRoot className="site-panel flex min-h-dvh flex-col">
+      <Suspense fallback={<Loading />}>
+        <ProjectGate basePath="/projects" bar={<AccountBar />}>
+          {children}
+        </ProjectGate>
+      </Suspense>
+    </ThemeRoot>
   );
 }

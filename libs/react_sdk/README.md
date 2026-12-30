@@ -2,6 +2,12 @@
 
 SDK React da plataforma Nego Ango Dev. Com o identificador do projecto, a chave da API e a senha, vai buscar os serviços do projecto ao backend e apresenta os formulários dentro da sua aplicação.
 
+## Instalação
+
+```bash
+npm install @nego-ango/react
+```
+
 ## Utilização
 
 ```tsx
@@ -38,10 +44,44 @@ Numa aplicação web, qualquer visitante consegue ver a chave e a senha nas ferr
 | `apiPassword` | Sim | Senha gerada com a chave. |
 | `baseUrl` | Sim | Endereço do backend. |
 | `metadata` | Não | Dados seus, devolvidos no webhook com a submissão. |
+| `theme`, `darkTheme` | Não | Temas dos modos claro e escuro. Veja [Aparência](#aparência). |
+| `themeMode` | Não | `light` por omissão, `dark` ou `system`. |
 | `className`, `style` | Não | Aplicados ao elemento exterior. |
 | `onLoaded`, `onSubmitted`, `onError` | Não | Eventos do fluxo. |
 
-A aparência ajusta-se com as variáveis CSS `--nego-ango-accent`, `--nego-ango-border`, `--nego-ango-radius` e `--nego-ango-error`.
+## Aparência
+
+As telas são claras por omissão. A lógica é a do `ThemeData` do Flutter: um só objecto com as cores e os estilos dos componentes, criado com `createTheme`.
+
+```tsx
+import { createTheme, NegoAngoFlow } from "@nego-ango/react";
+
+const claro = createTheme({
+  colors: { primary: "#0f766e", onPrimary: "#ffffff", secondary: "#0f766e" },
+  components: { filledButton: { borderRadius: 999 } },
+});
+
+const escuro = createTheme({
+  brightness: "dark",
+  colors: { primary: "#2dd4bf", secondary: "#2dd4bf" },
+});
+
+<NegoAngoFlow theme={claro} darkTheme={escuro} themeMode="system" {...props} />;
+```
+
+`createTheme` parte do tema claro, ou do escuro com `brightness: 'dark'`, e troca só o que indicar. As cores são `primary`, `onPrimary`, `secondary`, `surface`, `surfaceContainer`, `onSurface`, `onSurfaceVariant`, `outlineVariant` e `error`.
+
+| Em `components` | O que muda |
+| --- | --- |
+| `panel` | O painel onde as telas aparecem |
+| `card` | Serviços e tipos de pedido |
+| `filledButton`, `outlinedButton` | Botão “Enviar” e botões secundários |
+| `input` | Campos dos formulários |
+| `title` | Título de cada tela |
+
+Os temas do SDK são `lightTheme` e `darkTheme`.
+
+No fundo do painel aparece sempre o logótipo e o nome da plataforma, **Ovikele**, com a cor `onSurfaceVariant`. O nome do pacote e dos componentes continua o mesmo.
 
 Para uma interface própria, use `createClient` e chame `getProject` e `submit`.
 
@@ -52,7 +92,14 @@ Todos os pedidos levam os cabeçalhos `X-Api-Key` e `X-Api-Password`. O backend 
 - `GET /api/public/projects/{projectId}` devolve `{ id, name, groups: [{ id, name, services: [{ id, name, logo, forms: [{ id, name, fields }] }] }] }`, já pela ordem de apresentação.
 - `POST /api/public/projects/{projectId}/submissions` recebe `{ serviceId, formId, values, metadata }` e devolve `{ submissionId }`. Dois pedidos com o mesmo `Idempotency-Key` contam como um.
 
-Cada campo tem `id`, `name`, `key`, `type` (`text`, `number`, `amount` ou `select`), `required` e, opcionalmente, `value`, `helpText` e `options`. Os tipos completos estão em `src/types.ts`.
+Cada campo tem `id`, `name`, `key`, `type` (`text`, `number`, `amount`, `select` ou `switch`), `required` e, opcionalmente, `value`, `helpText` e `options`. Os tipos completos estão em `src/types.ts`.
+
+### Campos dependentes
+
+- `dependenceFormId` é o `id` do campo que tem de estar preenchido antes. Até lá, o campo aparece bloqueado, com a indicação do que falta.
+- Um campo `switch` é uma lista cujas opções mudam com o campo de que depende: `switch: [{ optionId, options }]`. Quando essa escolha muda, as opções mudam também e a escolha anterior é limpa, se já não existir.
+
+O SDK trata disto sozinho. Numa interface própria, com `createClient`, tem de aplicar as mesmas regras. O backend volta a verificá-las na submissão.
 
 | Estado | Significado |
 | --- | --- |
@@ -63,13 +110,18 @@ Cada campo tem `id`, `name`, `key`, `type` (`text`, `number`, `amount` ou `selec
 
 ## Como o código está organizado
 
-Leia por esta ordem:
+Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. Leia por esta ordem, em `src/`:
 
-1. `src/types.ts`: a forma dos dados que vêm do backend.
-2. `src/client.ts`: os dois pedidos HTTP e a tradução dos erros. Não usa React.
-3. `src/validation.ts`: as regras dos campos.
-4. `src/FlowView.tsx`: as telas. Escolher o serviço, preencher e confirmar.
-5. `src/NegoAngoFlow.tsx`: junta tudo. Carrega o projecto e entrega-o às telas.
+1. `types.ts`: a forma dos dados que vêm do backend.
+2. `client/`: os dois pedidos HTTP e a tradução dos erros. Não usa React.
+3. `dependence.ts` e `validation.ts`: que campos já se podem preencher, com que opções, e as regras de cada valor.
+4. `theme/`: as cores, o `createTheme` e a escolha entre claro e escuro.
+5. `styles/`: os estilos feitos a partir do tema, separados em moldura, botões e campos.
+6. `components/`: as peças que se repetem, como o cabeçalho, um campo, o logótipo do serviço e a marca (`Brand.tsx`).
+7. `hooks/`: o que tem estado. `useProject` carrega o projecto e `useFormSubmission` trata do envio.
+8. `screens/`: as telas. Escolher o serviço, preencher e confirmar. O `Screens.tsx` decide qual aparece.
+9. `FlowView.tsx`: a moldura, o tema e o passo em que a pessoa está.
+10. `NegoAngoFlow.tsx`: junta tudo. Carrega o projecto e entrega-o às telas.
 
 O `FlowView` está separado para o editor do `web-client` mostrar uma pré-visualização igual ao resultado final.
 

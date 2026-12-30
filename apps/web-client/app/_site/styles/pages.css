@@ -1,0 +1,37 @@
+.site .site-dark {
+  color: var(--ink);
+}
+
+.site .site-alt {
+  background: var(--alt);
+}
+
+.site-hero {
+  background: linear-gradient(#e6effc, #ffffff 70%);
+}
+
+.site[data-theme="dark"] .site-hero {
+  background: none;
+}
+
+/* Evita uma faixa de outra cor quando se puxa a página para lá do fim. */
+html:has(.site) {
+  background: #ffffff;
+  color-scheme: light;
+}
+
+html:has(.site[data-theme="dark"]) {
+  background: #0e0f12;
+  color-scheme: dark;
+}
+
+.site :focus-visible {
+  outline-color: var(--link);
+}
+
+.site h1,
+.site h2 {
+  font-family: var(--font-display), var(--font-geist-sans), sans-serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}

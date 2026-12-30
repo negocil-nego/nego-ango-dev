@@ -8,6 +8,8 @@
   --accent: #0d6b4d;
   --accent-ink: #ffffff;
   --accent-soft: #e2f0ea;
+  /* Texto na cor principal. À parte, porque um amarelo serve para botões mas não se lê. */
+  --link: #0d6b4d;
   --signal: #c8641b;
   --danger: #b3261e;
   --danger-soft: #fbe9e7;
@@ -24,6 +26,7 @@
     --accent: #4cc498;
     --accent-ink: #07251a;
     --accent-soft: #17352a;
+    --link: #4cc498;
     --signal: #f0a060;
     --danger: #ff8a80;
     --danger-soft: #3b1d1b;
@@ -40,6 +43,7 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
+  --color-link: var(--link);
   --color-signal: var(--signal);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);

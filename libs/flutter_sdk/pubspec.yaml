@@ -1,6 +1,6 @@
 name: nego_ango_flutter
 description: Shows the services and forms of a Nego Ango Dev project in a bottom sheet, inside your Flutter app.
-version: 0.1.0
+version: 0.2.0
 repository: https://github.com/negocil-nego/nego-ango-dev/tree/main/libs/flutter_sdk
 
 environment:
@@ -17,3 +17,7 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
+
+flutter:
+  assets:
+    - assets/ovikele.png

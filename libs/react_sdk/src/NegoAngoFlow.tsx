@@ -1,14 +1,17 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
 import type { CSSProperties } from "react";
-import { asNegoAngoError, createClient } from "./client.js";
-import type { NegoAngoError } from "./client.js";
+import { createClient } from "./client/index.js";
+import type { NegoAngoError } from "./client/index.js";
+import { FlowPanel } from "./components/FlowPanel.js";
+import { LoadError } from "./components/LoadError.js";
 import { FlowView } from "./FlowView.js";
-import { styles } from "./styles.js";
+import { useProject } from "./hooks/useProject.js";
+import type { ThemeProps } from "./theme/index.js";
 import type { Project, Submission } from "./types.js";
 
-export interface NegoAngoFlowProps {
+export interface NegoAngoFlowProps extends ThemeProps {
   projectId: string;
   apiKey: string;
   /** Senha gerada com a chave do projecto. Nunca a senha da sua conta. */
@@ -24,11 +27,6 @@ export interface NegoAngoFlowProps {
   onError?: (error: NegoAngoError) => void;
 }
 
-type LoadState =
-  | { status: "loading" }
-  | { status: "failed"; error: NegoAngoError }
-  | { status: "ready"; project: Project };
-
 export function NegoAngoFlow({
   projectId,
   apiKey,
@@ -40,56 +38,22 @@ export function NegoAngoFlow({
   onLoaded,
   onSubmitted,
   onError,
+  theme,
+  darkTheme,
+  themeMode,
 }: NegoAngoFlowProps) {
   const client = useMemo(
     () => createClient({ projectId, apiKey, apiPassword, baseUrl }),
     [projectId, apiKey, apiPassword, baseUrl],
   );
 
-  const [state, setState] = useState<LoadState>({ status: "loading" });
-  const [attempt, setAttempt] = useState(0);
+  const { state, retry } = useProject(client, { onLoaded, onError });
+  const panel = { className, style, theme, darkTheme, themeMode };
 
-  const callbacks = useRef({ onLoaded, onError });
-  useEffect(() => {
-    callbacks.current = { onLoaded, onError };
-  });
-
-  useEffect(() => {
-    const controller = new AbortController();
-    setState({ status: "loading" });
-
-    client.getProject(controller.signal).then(
-      (project) => {
-        if (controller.signal.aborted) return;
-        setState({ status: "ready", project });
-        callbacks.current.onLoaded?.(project);
-      },
-      (reason: unknown) => {
-        if (controller.signal.aborted) return;
-        const error = asNegoAngoError(reason);
-        setState({ status: "failed", error });
-        callbacks.current.onError?.(error);
-      },
-    );
-    return () => controller.abort();
-  }, [client, attempt]);
-
-  function content() {
-    if (state.status === "loading") return <p role="status">A carregar…</p>;
-
-    if (state.status === "failed") {
-      return (
-        <div role="alert">
-          <p>{state.error.message}</p>
-          <button type="button" style={styles.secondary} onClick={() => setAttempt((n) => n + 1)}>
-            Tentar novamente
-          </button>
-        </div>
-      );
-    }
-
+  if (state.status === "ready") {
     return (
       <FlowView
+        {...panel}
         project={state.project}
         baseUrl={baseUrl}
         onSubmit={(input, idempotencyKey) => client.submit({ ...input, metadata }, idempotencyKey)}
@@ -100,8 +64,12 @@ export function NegoAngoFlow({
   }
 
   return (
-    <div className={className} style={{ ...styles.root, ...style }}>
-      {content()}
-    </div>
+    <FlowPanel {...panel}>
+      {state.status === "loading" ? (
+        <p role="status">A carregar…</p>
+      ) : (
+        <LoadError message={state.error.message} onRetry={retry} />
+      )}
+    </FlowPanel>
   );
 }

@@ -17,7 +17,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 class WebhookUrlPolicyTests {
 
 	private final WebhookUrlPolicy policy = new WebhookUrlPolicy(
-			new AngoProperties(null, null, new AngoProperties.Webhooks(false, Duration.ofSeconds(1)), null));
+			new AngoProperties(null, null, new AngoProperties.Webhooks(false, Duration.ofSeconds(1)), null, null));
 
 	@ParameterizedTest
 	@CsvSource({ "127.0.0.1,true", "10.0.0.5,true", "192.168.1.1,true", "169.254.169.254,true", "100.64.1.1,true",

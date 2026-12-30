@@ -6,12 +6,12 @@ import { usePathname } from "next/navigation";
 
 const managementNav = [
   { href: "/", label: "Aprovações" },
-  { href: "/servicos", label: "Serviços" },
-  { href: "/grupos", label: "Grupos" },
-  { href: "/formularios", label: "Formulários" },
-  { href: "/utilizadores", label: "Utilizadores" },
-  { href: "/entregas", label: "Entregas" },
-  { href: "/auditoria", label: "Auditoria" },
+  { href: "/services", label: "Serviços" },
+  { href: "/groups", label: "Grupos" },
+  { href: "/forms", label: "Formulários" },
+  { href: "/users", label: "Utilizadores" },
+  { href: "/deliveries", label: "Entregas" },
+  { href: "/audit", label: "Auditoria" },
 ];
 
 const editorNav = [{ href: "/editor", label: "Projectos" }];

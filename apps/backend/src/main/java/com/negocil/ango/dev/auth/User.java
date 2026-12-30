@@ -24,6 +24,8 @@ public class User extends BaseEntity {
 
 	private String passwordHash;
 
+	private String firebaseUid;
+
 	@Enumerated(EnumType.STRING)
 	private Role role;
 
@@ -42,6 +44,19 @@ public class User extends BaseEntity {
 		this.phone = phone;
 		this.passwordHash = passwordHash;
 		this.role = role;
+	}
+
+	/** Uma conta criada no Firebase. A senha, se houver, fica lá. */
+	static User fromFirebase(String firebaseUid, String name, String username, String email) {
+		User user = new User(UUID.randomUUID(), name, username, email, null, null, Role.CLIENT);
+		user.firebaseUid = firebaseUid;
+		return user;
+	}
+
+	/** A partir daqui a conta entra pelo Firebase, e a senha antiga deixa de servir. */
+	void linkFirebase(String firebaseUid) {
+		this.firebaseUid = firebaseUid;
+		this.passwordHash = null;
 	}
 
 	public void changeAccess(Role role, boolean active) {

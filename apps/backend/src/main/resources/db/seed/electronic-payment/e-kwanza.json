@@ -1,0 +1,21 @@
+{
+    "services": [
+        {
+            "id": "auto",
+            "uuid": "01a2c250-a904-74b6-95fc-72ecf7c908ec",
+            "name": "E kwanza",
+            "logo": "https://nalogoo.com/api/logo/72/default.png",
+            "is_active": true,
+            "value": "E_KWANZA",
+            "groupId": 1,
+            "formIds": [
+                1
+            ]
+        }
+    ],
+    "forms": [
+        {
+            "formKey": "REFERENCE_PAYMENT"
+        }
+    ]
+}

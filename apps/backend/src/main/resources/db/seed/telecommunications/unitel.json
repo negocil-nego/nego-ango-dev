@@ -1,0 +1,278 @@
+{
+    "services": [
+        {
+            "id": "auto",
+            "uuid": "01a2c238-e98b-7599-bfb0-71ce92803ee5",
+            "name": "Unitel",
+            "logo": "https://nalogoo.com/api/logo/183/default.svg",
+            "is_active": true,
+            "value": "UNITEL",
+            "groupId": 3,
+            "formIds": [
+                1
+            ]
+        }
+    ],
+    "forms": [
+        {
+            "id": "auto",
+            "uuid": "01a2c238-e98c-70ba-8076-8d95004e6af4",
+            "name": "Unitel"
+        }
+    ],
+    "forms-input": [
+        {
+            "id": "auto",
+            "uuid": "01a2c238-e98d-7a42-bd06-f4f2c800b6da",
+            "formId": 1,
+            "name": "Serviços",
+            "key": "service",
+            "order": 1,
+            "type": "select",
+            "required": true,
+            "options": [
+                {
+                    "id": "auto",
+                    "uuid": "01a2c238-e98e-7999-8651-9a879dcfa574",
+                    "name": "PLANOS MAIS",
+                    "value": "PLANOS_MAIS"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c238-e98f-7094-b0c3-e9a64605ac59",
+                    "name": "SALDO DE NET",
+                    "value": "SALDO_DE_NET"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c238-e990-707b-85a5-1958010b7ab7",
+                    "name": "TODAS AS REDES",
+                    "value": "TODAS_AS_REDES"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c238-e991-77db-b1dd-adf188d12624",
+                    "name": "SALDO DE VOZ",
+                    "value": "SALDO_DE_VOZ"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c238-e992-7070-b2b9-43b7dce229fe",
+                    "name": "NET CASA",
+                    "value": "NET_CASA"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c238-e993-7996-a4bd-af6c2eea691b",
+                    "name": "ROAMING",
+                    "value": "ROAMING"
+                }
+            ]
+        },
+        {
+            "id": "auto",
+            "uuid": "01a2c238-e994-7057-b6ec-6a5a79c51a0b",
+            "formId": 1,
+            "name": "Operação",
+            "key": "operation",
+            "order": 2,
+            "type": "switch",
+            "required": true,
+            "dependenceFormId": "01a2c238-e98d-7a42-bd06-f4f2c800b6da",
+            "switch": [
+                {
+                    "optionId": "01a2c238-e98e-7999-8651-9a879dcfa574",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e995-744b-963c-f9160446279a",
+                            "name": "MAISBALA 30E60D",
+                            "value": "MAISBALA_30E60D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e996-7a7d-a1a3-baae1fcb8322",
+                            "name": "MAIS BALA 7DIAS",
+                            "value": "MAIS_BALA_7DIAS"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e997-7b5f-b76e-88e3f4ad7e35",
+                            "name": "MAIS BALA 1E3 D",
+                            "value": "MAIS_BALA_1E3_D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e998-754c-985a-93a4d943c29c",
+                            "name": "MAISOPTIMO 30 D",
+                            "value": "MAISOPTIMO_30_D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e999-7893-8f43-2f28e9103d90",
+                            "name": "MAIS OPTIMO 7 D",
+                            "value": "MAIS_OPTIMO_7_D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e99a-773f-8575-f0aebde1f988",
+                            "name": "MAISOPTIMO 1E3D",
+                            "value": "MAISOPTIMO_1E3D"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c238-e98f-7094-b0c3-e9a64605ac59",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e99b-7673-b45d-5fc161a5550c",
+                            "name": "NET 31 DIAS",
+                            "value": "NET_31_DIAS"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e99c-75b5-98a5-5b97a0f4a3d9",
+                            "name": "NET VOLUME/DIA",
+                            "value": "NET_VOLUME_DIA"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e99d-7b36-a292-13954867a2ce",
+                            "name": "NET 7 DIAS",
+                            "value": "NET_7_DIAS"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e99e-74a6-90e6-0ae64cc96eb4",
+                            "name": "NET 1 E 3 DIAS",
+                            "value": "NET_1_E_3_DIAS"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e99f-7dcf-b4d2-5ba380a1fac5",
+                            "name": "REDES SOCIAIS",
+                            "value": "REDES_SOCIAIS"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9a0-75d9-b375-94732424c9c7",
+                            "name": "NET60,180,365 D",
+                            "value": "NET60_180_365_D"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c238-e990-707b-85a5-1958010b7ab7",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9a1-777e-934a-95f15fb7bec5",
+                            "name": "FalaNavega TUDO",
+                            "value": "FALANAVEGA_TUDO"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9a2-7771-b01a-7d05924298d6",
+                            "name": "FALA TUDO",
+                            "value": "FALA_TUDO"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c238-e991-77db-b1dd-adf188d12624",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9a3-778f-85a9-497d14dc77d7",
+                            "name": "SALDO DE VOZ",
+                            "value": "SALDO_DE_VOZ"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c238-e992-7070-b2b9-43b7dce229fe",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9a4-785d-b4db-60bddd48483e",
+                            "name": "NETCASA 5G 30 D",
+                            "value": "NETCASA_5G_30_D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9a5-7400-bf51-cc7f2ee9e579",
+                            "name": "NETCASAFIBRA30D",
+                            "value": "NETCASAFIBRA30D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9a6-7323-95c0-9225425d929c",
+                            "name": "NETCASA5G+TV30D",
+                            "value": "NETCASA5G_TV30D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9a7-7719-804f-2cde1663a061",
+                            "name": "NETCASAFBTV30D",
+                            "value": "NETCASAFBTV30D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9a8-7a70-a040-6c8af704bb96",
+                            "name": "NETCASA 5G 7 D",
+                            "value": "NETCASA_5G_7_D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9a9-7c2c-90d0-4945cbd8ccd4",
+                            "name": "NETCASA FIBRA7D",
+                            "value": "NETCASA_FIBRA7D"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9aa-7521-b4cb-40ca67599aa2",
+                            "name": "NET CASA 4G",
+                            "value": "NET_CASA_4G"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c238-e993-7996-a4bd-af6c2eea691b",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9ab-7d50-b102-e3b92ced0e7a",
+                            "name": "ROAMINGPORTUGAL",
+                            "value": "ROAMINGPORTUGAL"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9ac-77a2-8fa5-1123cdfe6324",
+                            "name": "ROAMING NAMIBIA",
+                            "value": "ROAMING_NAMIBIA"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c238-e9ad-7c79-abf8-d27114bbb666",
+                            "name": "ROAMING DUBAI",
+                            "value": "ROAMING_DUBAI"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "auto",
+            "uuid": "01a2c238-e9ae-795a-8acf-1479017df22e",
+            "formId": 1,
+            "name": "Referência",
+            "key": "reference",
+            "order": 3,
+            "value": "",
+            "type": "text",
+            "required": true,
+            "dependenceFormId": "01a2c238-e994-7057-b6ec-6a5a79c51a0b"
+        }
+    ]
+}

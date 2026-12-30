@@ -4,9 +4,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import type { Credential } from "@nego-ango/web-core";
 import {
-  Badge,
   Button,
-  ConfirmButton,
   CopyField,
   EmptyState,
   Loading,
@@ -16,9 +14,10 @@ import {
   TextField,
   api,
   errorMessage,
-  formatDate,
   useApi,
 } from "@nego-ango/web-core";
+import { CredentialRow } from "./CredentialRow";
+import { NewCredential } from "./NewCredential";
 import { useProjectId } from "./ProjectNav";
 
 export function Credentials() {
@@ -61,14 +60,11 @@ export function Credentials() {
         <CopyField label="Id do projecto" value={projectId} />
       </Panel>
       {created?.apiPassword && (
-        <Panel className="flex flex-col gap-4 border-accent">
-          <Notice tone="warn">Copie a senha agora. Não volta a ser mostrada.</Notice>
-          <CopyField label="Chave da API" value={created.apiKey} />
-          <CopyField label="Senha" value={created.apiPassword} />
-          <Button className="self-start" onClick={() => setCreated(null)}>
-            Já copiei
-          </Button>
-        </Panel>
+        <NewCredential
+          apiKey={created.apiKey}
+          apiPassword={created.apiPassword}
+          onDone={() => setCreated(null)}
+        />
       )}
       <Panel>
         <form onSubmit={create} className="flex flex-wrap items-end gap-3">
@@ -91,24 +87,11 @@ export function Credentials() {
       {credentials?.length === 0 && <EmptyState title="Este projecto ainda não tem credenciais" />}
       <ul className="flex flex-col gap-2">
         {credentials?.map((credential) => (
-          <li
+          <CredentialRow
             key={credential.id}
-            className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-line bg-surface px-4 py-3"
-          >
-            <span className="font-medium">{credential.name}</span>
-            <code className="text-xs text-muted">{credential.apiKey}</code>
-            <span className="ml-auto text-xs text-muted">{formatDate(credential.createdAt)}</span>
-            {credential.revokedAt ? (
-              <Badge tone="bad">Revogada</Badge>
-            ) : (
-              <ConfirmButton
-                confirmLabel="Revogar mesmo?"
-                onConfirm={() => void revoke(credential.id)}
-              >
-                Revogar
-              </ConfirmButton>
-            )}
-          </li>
+            credential={credential}
+            onRevoke={() => void revoke(credential.id)}
+          />
         ))}
       </ul>
     </div>

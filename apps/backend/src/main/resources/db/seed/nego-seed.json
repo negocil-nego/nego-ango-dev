@@ -1,7 +1,7 @@
 {
     "users": [
         {
-            "id": 1,
+            "id": "auto",
             "uuid": "770ee288-e519-4c88-adb0-4bd9e9ca613d",
             "name": "Nego Ango Dev",
             "username": "nego.ango.dev",
@@ -12,279 +12,64 @@
     ],
     "serviceGroups": [
         {
-            "id": 1,
-            "uuid": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
-            "name": "Transporte aéreo"
-        },
-        {
-            "id": 2,
+            "id": "auto",
             "uuid": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
             "name": "Pagamento electrónico"
         },
         {
-            "id": 3,
+            "id": "auto",
             "uuid": "3b241101-e2bb-4255-8caf-4136c566a962",
             "name": "Serviços públicos"
         },
         {
-            "id": 4,
+            "id": "auto",
             "uuid": "8f14e45f-ceea-467a-8a36-11c48b2f9e01",
             "name": "Telecomunicações"
         },
         {
-            "id": 5,
+            "id": "auto",
             "uuid": "c9bf9e57-1685-4c89-bafb-ff5af830be8a",
             "name": "TV e Streaming"
-        }
-    ],
-    "services": [
-        {
-            "id": 1,
-            "uuid": "62338d6e-9198-40e1-a07d-ed2a6dcd05bb",
-            "name": "Fly Angola",
-            "logo": "/logos/fly-angola.png",
-            "is_active": true,
-            "groupId": 1,
-            "formIds": [
-                1
-            ]
-        },
-        {
-            "id": 2,
-            "uuid": "c1c984b0-183a-4560-977e-652145c46164",
-            "name": "Taag",
-            "logo": "/logos/taag.png",
-            "is_active": true,
-            "groupId": 1,
-            "formIds": [
-                1
-            ]
-        },
-        {
-            "id": 3,
-            "uuid": "aef2b7a9-77cd-446a-b2c1-a5ec1bfad87b",
-            "name": "Tap Portugal",
-            "logo": "/logos/tap.webp",
-            "is_active": true,
-            "groupId": 1,
-            "formIds": [
-                1
-            ]
-        },
-        {
-            "id": 4,
-            "uuid": "28bf0ce0-7c44-4a4c-a1c0-307a090ae1a6",
-            "name": "Afrimoney",
-            "logo": "/logos/afrimoney.png",
-            "is_active": true,
-            "groupId": 2,
-            "formIds": [
-                3
-            ]
-        },
-        {
-            "id": 5,
-            "uuid": "64fcce9e-efe9-48a8-8dd4-b2f0987945f1",
-            "name": "Unitel money",
-            "logo": "/logos/unitel-money.png",
-            "is_active": true,
-            "groupId": 2,
-            "formIds": [
-                3
-            ]
-        },
-        {
-            "id": 6,
-            "uuid": "8d3bef19-3773-4d9b-8852-0221f41edcc2",
-            "name": "Ende",
-            "logo": "/logos/ende.png",
-            "is_active": true,
-            "groupId": 3,
-            "formIds": [
-                1,
-                2
-            ]
-        },
-        {
-            "id": 7,
-            "uuid": "522a5136-ffeb-4b16-ada4-58061fa13c82",
-            "name": "Epal",
-            "logo": "/logos/epal.png",
-            "is_active": true,
-            "groupId": 3,
-            "formIds": [
-                1,
-                2
-            ]
-        },
-        {
-            "id": 8,
-            "uuid": "4647b051-5e85-49b6-a234-ef6ff2d71132",
-            "name": "Africell",
-            "logo": "/logos/africell.png",
-            "is_active": true,
-            "groupId": 4,
-            "formIds": [
-                1
-            ]
-        },
-        {
-            "id": 9,
-            "uuid": "7c24ef92-f6c4-4a55-a988-75e0cf18b50d",
-            "name": "Paratus",
-            "logo": "/logos/paratus.png",
-            "is_active": true,
-            "groupId": 4,
-            "formIds": [
-                1
-            ]
-        },
-        {
-            "id": 10,
-            "uuid": "82af510e-738b-4fa8-a93f-04cff43ed268",
-            "name": "Unitel",
-            "logo": "/logos/unitel.png",
-            "is_active": true,
-            "groupId": 4,
-            "formIds": [
-                1
-            ]
-        },
-        {
-            "id": 11,
-            "uuid": "236760a1-f939-43fc-a2a0-07b5e731f2c8",
-            "name": "DSTV",
-            "logo": "/logos/dstv.png",
-            "is_active": true,
-            "groupId": 5,
-            "formIds": [
-                1
-            ]
-        },
-        {
-            "id": 12,
-            "uuid": "24217936-9bf5-46c6-bed0-644d33cc73d6",
-            "name": "TVCabo",
-            "logo": "/logos/tvcabo.png",
-            "is_active": true,
-            "groupId": 5,
-            "formIds": [
-                1
-            ]
-        },
-        {
-            "id": 13,
-            "uuid": "b1e75b82-1980-4acc-8cc1-a3f2b03e711d",
-            "name": "ZAP",
-            "logo": "/logos/zap.png",
-            "is_active": true,
-            "groupId": 5,
-            "formIds": [
-                1
-            ]
         }
     ],
     "forms": [
         {
             "id": 1,
-            "uuid": "668b0549-362a-446c-a5e3-8c050cac220e",
-            "name": "Pagamento por referência"
-        },
-        {
-            "id": 2,
-            "uuid": "bc02cb60-6432-4b3c-9834-bb3cad45cfa6",
-            "name": "Pagamento por RUPE"
-        },
-        {
-            "id": 3,
-            "uuid": "99ae40a0-299d-49f1-b9eb-7ac18c3f86a6",
-            "name": "Transferência bancária"
+            "uuid": "01a2c250-a907-7189-9c7a-9762f13d45cd",
+            "name": "Pagamento Referência",
+            "key": "REFERENCE_PAYMENT"
         }
     ],
     "forms-input": [
         {
-            "id": 1,
-            "uuid": "9a8bde25-f87a-47c8-8b9e-dc1c87cf8ccb",
+            "id": "auto",
+            "uuid": "01a2c250-a908-7b20-b943-33123518dff1",
             "formId": 1,
             "name": "Entidade",
             "key": "entity",
             "order": 1,
-            "value": "",
             "type": "text",
-            "required": true,
-            "helpText": null
+            "required": true
         },
         {
-            "id": 2,
-            "uuid": "85a9822e-8674-401b-b61f-d5a42b08c93a",
+            "id": "auto",
+            "uuid": "01a2c250-a909-7d38-8694-f0ec2ec9ff75",
             "formId": 1,
             "name": "Referência",
             "key": "reference",
             "order": 2,
-            "value": "",
             "type": "text",
-            "required": true,
-            "helpText": null
+            "required": true
         },
         {
-            "id": 3,
-            "uuid": "f8b0046b-6f8f-4511-9487-59104bc3a2d6",
-            "formId": 2,
-            "name": "Referência",
-            "key": "reference",
-            "order": 1,
-            "value": "",
-            "type": "text",
-            "required": true,
-            "helpText": null
-        },
-        {
-            "id": 4,
-            "uuid": "44b70875-9c48-4b2d-8684-9a83cb343912",
-            "formId": 2,
+            "id": "auto",
+            "uuid": "01a2c250-a90a-76d2-bcde-e9dff61d20cc",
+            "formId": 1,
             "name": "Valor",
-            "key": "amount",
-            "order": 2,
-            "value": "",
-            "type": "amount",
-            "required": true,
-            "helpText": null
-        },
-        {
-            "id": 5,
-            "uuid": "f706015d-0892-41fb-a01f-3e0da0815e3f",
-            "formId": 3,
-            "name": "IBAN",
-            "key": "iban",
-            "order": 1,
-            "value": "",
-            "type": "text",
-            "required": true,
-            "helpText": "IBAN da conta de destino"
-        },
-        {
-            "id": 6,
-            "uuid": "d1a724fe-65a3-497b-9b7b-36e85f07c99d",
-            "formId": 3,
-            "name": "Beneficiário",
-            "key": "beneficiary",
-            "order": 2,
-            "value": "",
-            "type": "text",
-            "required": true,
-            "helpText": null
-        },
-        {
-            "id": 7,
-            "uuid": "f7a68729-fc85-4278-b6e5-cc1d8b496ce8",
-            "formId": 3,
-            "name": "Valor",
-            "key": "amount",
+            "key": "value",
             "order": 3,
-            "value": "",
-            "type": "amount",
-            "required": true,
-            "helpText": null
+            "type": "number",
+            "required": true
         }
     ]
 }

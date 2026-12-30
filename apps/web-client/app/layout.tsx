@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Nego Ango",
+  title: "Ovikele",
   description: "Crie fluxos de serviços e mostre-os na sua aplicação.",
 };
 

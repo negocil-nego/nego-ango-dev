@@ -11,7 +11,7 @@ docker compose up -d       # PostgreSQL e Kafka
 ./mvnw spring-boot:run     # API em http://localhost:8080
 ```
 
-No primeiro arranque, as tabelas são criadas e o `nego-seed.json` é carregado. O administrador local entra com `yango.owner.seed@example.com` e a senha `admin-local-2026`, definida em `application-dev.yaml`.
+No primeiro arranque, as tabelas são criadas e o `nego-seed.json` é carregado. Os serviços das pastas de `db/seed`, como `tv-and-streaming`, entram em qualquer arranque em que ainda não existam. O [README do seed](src/main/resources/db/seed/README.md) explica como acrescentar um. O administrador local entra com `yango.owner.seed@example.com` e a senha `admin-local-2026`, definida em `application-dev.yaml`.
 
 - Documentação da API: http://localhost:8080/swagger-ui.html (só as rotas que não exigem início de sessão)
 - Estado: http://localhost:8080/actuator/health
@@ -22,7 +22,7 @@ No primeiro arranque, as tabelas são criadas e o `nego-seed.json` é carregado.
 ./mvnw test
 ```
 
-Os testes criam um PostgreSQL e um Kafka próprios em Docker, por isso não tocam nos seus dados. Leia primeiro o `SdkFlowTests`: mostra o percurso completo, desde publicar um fluxo até o webhook chegar assinado.
+Os testes criam um PostgreSQL e um Kafka próprios em Docker, por isso não tocam nos seus dados. Leia primeiro o `WebhookTests`: mostra o percurso completo, desde publicar um fluxo até o webhook chegar assinado. Os passos que se repetem estão no `IntegrationTest` e no `SubmissionTest`.
 
 ## Como o código está organizado
 
@@ -92,6 +92,7 @@ O `application.yaml` importa o ficheiro com `spring.config.import` e usa os valo
 | `ANGO_JWT_SECRET` | Assina os tokens. Obrigatória, com 32 caracteres ou mais |
 | `ANGO_ADMIN_PASSWORD` | Senha do administrador, lida só no primeiro arranque |
 | `ANGO_SEED_ENABLED` | `false` para não carregar o seed |
+| `FIREBASE_PROJECT_ID` | Projecto do Firebase das contas dos clientes. Por omissão, `nego-ango-dev` |
 
 O `Dockerfile` cria a imagem para o Railway ou o Render.
 
@@ -102,5 +103,20 @@ O `.env` e o `ca.pem` não vão para o git, por isso o Render precisa de os rece
 1. Em **Environment Variables**, importe as variáveis do `.env`.
 2. Em **Secret Files**, crie `ca.pem` com o conteúdo do certificado do Aiven.
 3. Mude `KAFKA_CA_FILE` para `/etc/secrets/ca.pem`, que é onde o Render põe o ficheiro.
+
+4. Em **Settings**, na secção **Health Checks**, ponha `/actuator/health/liveness`.
+
+### Ver se o backend está no ar
+
+As duas rotas são públicas e respondem `{"status":"UP"}`:
+
+| Rota | O que verifica |
+| --- | --- |
+| `/actuator/health` | A aplicação e a base de dados. Sem base de dados, responde 503 e `DOWN` |
+| `/actuator/health/liveness` | Só a aplicação. É a indicada para o Render, que reinicia o serviço quando a verificação falha |
+
+O Kafka não entra em nenhuma delas. A raiz `/` responde 401, porque exige início de sessão.
+
+### Erro `OutOfMemoryError` no Kafka
 
 Sem `KAFKA_SECURITY_PROTOCOL=SASL_SSL`, o cliente Kafka lê a resposta cifrada do Aiven como se fosse o tamanho de uma mensagem, tenta reservar centenas de MB e falha com `OutOfMemoryError`.

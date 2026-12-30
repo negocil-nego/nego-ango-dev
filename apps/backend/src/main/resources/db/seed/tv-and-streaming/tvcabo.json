@@ -1,0 +1,55 @@
+{
+    "services": [
+        {
+            "id": "auto",
+            "uuid": "01a2c149-6bb5-7f46-9227-b2abb8eb378b",
+            "name": "TVCABO",
+            "logo": "https://nalogoo.com/api/logo/261/Principal.svg",
+            "is_active": true,
+            "value": "TVCABO",
+            "groupId": 4,
+            "formIds": [
+                1
+            ]
+        }
+    ],
+    "forms": [
+        {
+            "id": "auto",
+            "uuid": "01a2c104-e80b-7e95-8113-7b7a560e2147",
+            "name": "TVCABO"
+        }
+    ],
+    "forms-input": [
+        {
+            "id": "auto",
+            "uuid": "01a2c149-6bb6-76b9-bb5e-5908488a23a7",
+            "formId": 1,
+            "name": "Serviços",
+            "key": "service",
+            "order": 1,
+            "type": "select",
+            "required": true,
+            "options": [
+                {
+                    "id": "auto",
+                    "uuid": "01a2c149-6bb7-7a65-b74c-59f06c599670",
+                    "name": "MENSALIDADE",
+                    "value": "MENSALIDADE"
+                }
+            ]
+        },
+        {
+            "id": "auto",
+            "uuid": "01a2c149-6bb8-7ed6-929e-42d22905ba7a",
+            "formId": 1,
+            "name": "Referência",
+            "key": "reference",
+            "order": 2,
+            "value": "",
+            "type": "text",
+            "required": true,
+            "dependenceFormId": "01a2c149-6bb6-76b9-bb5e-5908488a23a7"
+        }
+    ]
+}

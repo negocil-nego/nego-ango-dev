@@ -1,6 +1,6 @@
 "use client";
 
-import useSWR from "swr";
+import useSWR, { mutate } from "swr";
 
 export class ApiError extends Error {
   readonly status: number;
@@ -66,23 +66,24 @@ export function useApi<T>(path: string | null) {
   });
 }
 
+/** Esquece o que foi lido, para a próxima página não mostrar dados antigos. */
+export function forget(path: string) {
+  return mutate(path, undefined, { revalidate: true });
+}
+
 export function signIn(email: string, password: string) {
   return request<void>("/api/session", "POST", { email, password });
 }
 
-export function signUp(account: {
-  name: string;
-  username: string;
-  email: string;
-  password: string;
-}) {
-  return request<void>("/api/session", "PUT", account);
+/** `idToken` é o token que o Firebase devolve depois de a pessoa entrar ou criar conta. */
+export function signInWithFirebase(idToken: string) {
+  return request<void>("/api/session/firebase", "POST", { idToken });
 }
 
 export async function signOut() {
   await request<void>("/api/session", "DELETE").catch(() => undefined);
   // Recarrega a página para não ficar nada da sessão anterior na memória.
-  window.location.assign("/entrar");
+  window.location.assign("/sign-in");
 }
 
 export function errorMessage(error: unknown): string {

@@ -1,0 +1,32 @@
+/* O mesmo ponteado do quadro do editor. */
+.site-board {
+  background-image: radial-gradient(var(--line) 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
+}
+
+/* As ligações do editor em miniatura. */
+.flow-edge {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  vector-effect: non-scaling-stroke;
+  animation: flow-edge 0.9s linear infinite;
+}
+
+.flow-edge[data-connected="false"] {
+  stroke: var(--line);
+  animation: none;
+}
+
+@keyframes flow-edge {
+  to {
+    stroke-dashoffset: -12;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-edge {
+    animation: none;
+  }
+}

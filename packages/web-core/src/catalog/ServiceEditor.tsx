@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import type { FormEvent } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { errorMessage, fieldErrorsOf } from "../api/client";
 import type { FormDefinition, Service, ServiceGroup, ServiceInput } from "../api/types";
-import { Button, Notice, SelectField, TextField } from "../ui";
+import { Button, Notice } from "../ui";
 import { FormBuilder } from "./FormBuilder";
+import { ServiceFields } from "./ServiceFields";
+import type { ServiceDetails } from "./ServiceFields";
 
 /** Cria ou altera um serviço. Serve os clientes e o administrador. */
 export function ServiceEditor({
@@ -14,16 +16,22 @@ export function ServiceEditor({
   templates,
   readOnly = false,
   onSave,
+  preview,
 }: {
   service?: Service;
   groups: ServiceGroup[];
   templates: FormDefinition[];
   readOnly?: boolean;
   onSave: (input: ServiceInput) => Promise<void>;
+  /** Botão para experimentar o serviço tal como está no ecrã, antes de guardar. */
+  preview?: (input: ServiceInput) => ReactNode;
 }) {
-  const [name, setName] = useState(service?.name ?? "");
-  const [groupId, setGroupId] = useState(service?.groupId ?? "");
-  const [logo, setLogo] = useState(service?.logo ?? "");
+  const [details, setDetails] = useState<ServiceDetails>({
+    name: service?.name ?? "",
+    groupId: service?.groupId ?? "",
+    logo: service?.logo ?? null,
+    value: service?.value ?? null,
+  });
   const [forms, setForms] = useState(service?.forms ?? []);
   const [failure, setFailure] = useState<unknown>(null);
   const [saving, setSaving] = useState(false);
@@ -34,7 +42,7 @@ export function ServiceEditor({
     setSaving(true);
     setFailure(null);
     try {
-      await onSave({ name, groupId, logo: logo.trim() || null, forms });
+      await onSave({ ...details, forms });
     } catch (error) {
       setFailure(error);
     } finally {
@@ -43,57 +51,39 @@ export function ServiceEditor({
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-5">
-      <fieldset disabled={readOnly} className="grid gap-4 sm:grid-cols-2">
-        <TextField
-          label="Nome do serviço"
-          required
-          maxLength={120}
-          value={name}
-          error={errors.name}
-          onChange={(event) => setName(event.target.value)}
+    <div className="flex flex-col gap-3">
+      <form onSubmit={submit} className="flex flex-col gap-5">
+        <ServiceFields
+          details={details}
+          groups={groups}
+          errors={errors}
+          disabled={readOnly}
+          onChange={setDetails}
         />
-        <SelectField
-          label="Grupo"
-          required
-          value={groupId}
-          error={errors.groupId}
-          onChange={(event) => setGroupId(event.target.value)}
-        >
-          <option value="">Escolha um grupo</option>
-          {groups.map((group) => (
-            <option key={group.id} value={group.id}>
-              {group.name}
-            </option>
-          ))}
-        </SelectField>
-        <div className="sm:col-span-2">
-          <TextField
-            label="Endereço do logótipo"
-            hint="Opcional. Um endereço https:// de uma imagem."
-            maxLength={500}
-            value={logo}
-            error={errors.logo}
-            onChange={(event) => setLogo(event.target.value)}
+        <div>
+          <h2 className="mb-3 font-semibold">Formulários</h2>
+          <FormBuilder
+            forms={forms}
+            templates={templates}
+            onChange={setForms}
+            disabled={readOnly}
           />
         </div>
-      </fieldset>
-      <div>
-        <h2 className="mb-3 font-semibold">Formulários</h2>
-        <FormBuilder forms={forms} templates={templates} onChange={setForms} disabled={readOnly} />
-      </div>
-      {failure !== null && (
-        <Notice>
-          {errorMessage(failure)}
-          {Object.keys(errors).some((key) => key.startsWith("forms")) &&
-            " Há um formulário ou campo sem nome, ou com uma chave inválida."}
-        </Notice>
-      )}
-      {!readOnly && (
-        <Button type="submit" variant="primary" disabled={saving} className="self-start">
-          {saving ? "A guardar…" : "Guardar"}
-        </Button>
-      )}
-    </form>
+        {failure !== null && (
+          <Notice>
+            {errorMessage(failure)}
+            {Object.keys(errors).some((key) => key.startsWith("forms")) &&
+              " Há um formulário ou campo sem nome, ou com uma chave inválida."}
+          </Notice>
+        )}
+        {!readOnly && (
+          <Button type="submit" variant="primary" disabled={saving} className="self-start">
+            {saving ? "A guardar…" : "Guardar"}
+          </Button>
+        )}
+      </form>
+      {/* Fora do form, porque a pré-visualização tem um form próprio. */}
+      {preview?.({ ...details, forms })}
+    </div>
   );
 }

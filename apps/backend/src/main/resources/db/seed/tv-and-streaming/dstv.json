@@ -1,0 +1,426 @@
+{
+    "services": [
+        {
+            "id": "auto",
+            "uuid": "01a2c104-e805-7f53-bd61-6b5621f49b28",
+            "name": "DSTV",
+            "logo": "https://nalogoo.com/api/logo/195/alternativo.png",
+            "is_active": true,
+            "value": "DSTV",
+            "groupId": 4,
+            "formIds": [
+                1
+            ]
+        }
+    ],
+    "forms": [
+        {
+            "id": "auto",
+            "uuid": "01a2c104-e80a-79a9-8a29-ef99439ca37f",
+            "name": "DSTV"
+        }
+    ],
+    "forms-input": [
+        {
+            "id": "auto",
+            "uuid": "01a2c104-e80f-7246-97e7-516a558b4673",
+            "formId": 1,
+            "name": "Serviços",
+            "key": "service",
+            "order": 1,
+            "type": "select",
+            "required": true,
+            "options": [
+                {
+                    "id": "auto",
+                    "uuid": "01a2c104-e810-746e-9709-86237c394fb1",
+                    "name": "NORMAL",
+                    "value": "NORMAL"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c104-e811-7d59-913a-24801cb04bbf",
+                    "name": "HDPVR",
+                    "value": "HDPVR"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c104-e812-7059-9a08-1633ce0e673d",
+                    "name": "FRENCH TOUCH",
+                    "value": "FRENCH_TOUCH"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c104-e813-7384-8e00-59b8c058d717",
+                    "name": "FRENCH TOUCH HDPVR",
+                    "value": "FRENCH_TOUCH_HDPVR"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c104-e814-78b7-a597-d696ea206f29",
+                    "name": "FRENCH PLUS",
+                    "value": "FRENCH_PLUS"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c104-e815-7901-a8e1-beadb1d4271d",
+                    "name": "FRENCH PLUS HDPVR",
+                    "value": "FRENCH_PLUS_HDPVR"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c104-e816-759e-bbd1-acc306376819",
+                    "name": "KOXITO 7 DIAS",
+                    "value": "KOXITO_7_DIAS"
+                },
+                {
+                    "id": "auto",
+                    "uuid": "01a2c104-e817-7379-8921-3ee2ac93dd39",
+                    "name": "BOX OFFICE",
+                    "value": "BOX_OFFICE"
+                }
+            ]
+        },
+        {
+            "id": "auto",
+            "uuid": "01a2c12d-cfef-78f8-a015-93f69d3e8cc7",
+            "formId": 1,
+            "name": "Operação",
+            "key": "operation",
+            "order": 2,
+            "type": "switch",
+            "required": true,
+            "dependenceFormId": "01a2c104-e80f-7246-97e7-516a558b4673",
+            "switch": [
+                {
+                    "optionId": "01a2c104-e810-746e-9709-86237c394fb1",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-cff0-72d7-b18c-0a24ee193f75",
+                            "name": "DSTV FACIL",
+                            "value": "DSTV_FACIL"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-cff1-75f5-b9ce-c25d3ee4c55f",
+                            "name": "DSTV INICIAL",
+                            "value": "DSTV_INICIAL"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-cff2-72ca-9aad-e1f72f59b48c",
+                            "name": "DSTV SELECT",
+                            "value": "DSTV_SELECT"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-cff3-7fe8-88b6-7ab73329eb21",
+                            "name": "DSTV DESPORTO",
+                            "value": "DSTV_DESPORTO"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-cff4-7ea5-8ae8-f32d7424a354",
+                            "name": "DSTV GRANDE MAIS",
+                            "value": "DSTV_GRANDE_MAIS"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-cff5-707e-906f-4c7ca687d500",
+                            "name": "DSTV ULTRA",
+                            "value": "DSTV_ULTRA"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-cff6-78c1-99b9-87571f561f08",
+                            "name": "DSTV PREMIUM",
+                            "value": "DSTV_PREMIUM"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-cff7-7e6b-b568-45baeda0192d",
+                            "name": "DSTV MEGA",
+                            "value": "DSTV_MEGA"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c104-e811-7d59-913a-24801cb04bbf",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-cff8-7304-9426-1a4d9b9e6f1a",
+                            "name": "DSTV FACIL HDPV",
+                            "value": "DSTV_FACIL_HDPV"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-cff9-78c5-96bc-bc43e0b35504",
+                            "name": "DSTV SELECT HDP",
+                            "value": "DSTV_SELECT_HDP"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-cffa-775f-975b-6ecf6b299dc0",
+                            "name": "DSTV DESPORTO",
+                            "value": "DSTV_DESPORTO"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-cffb-71b8-a377-ebe6373ee53f",
+                            "name": "DSTV GRANDEMAIS",
+                            "value": "DSTV_GRANDEMAIS"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-cffc-7b40-ab49-8dec6dd259f6",
+                            "name": "DSTV ULTRA HDPV",
+                            "value": "DSTV_ULTRA_HDPV"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-cffd-71ad-a886-678ec7ee1399",
+                            "name": "DSTV PREMIUM HD",
+                            "value": "DSTV_PREMIUM_HD"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-cffe-7e3f-a9d6-cf49e684eadc",
+                            "name": "DSTV MEGA HDPVR",
+                            "value": "DSTV_MEGA_HDPVR"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c104-e812-7059-9a08-1633ce0e673d",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-cfff-7703-91df-3d1635b455ef",
+                            "name": "DSTV FACIL",
+                            "value": "DSTV_FACIL"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d000-7b07-8abf-4fe5e1319522",
+                            "name": "INICIAL+TOUCH",
+                            "value": "INICIAL_TOUCH"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d001-791e-a4bd-349a9d05733e",
+                            "name": "SELECT+TOUCH",
+                            "value": "SELECT_TOUCH"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d002-7b55-b6cd-043be35c4280",
+                            "name": "DESPORTO+TOUCH",
+                            "value": "DESPORTO_TOUCH"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d003-72e9-95bf-56751497e3ca",
+                            "name": "GRANDE+TOUCH",
+                            "value": "GRANDE_TOUCH"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d004-730a-a40c-ffb450dd0ebf",
+                            "name": "ULTRA+TOUCH",
+                            "value": "ULTRA_TOUCH"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d005-749a-8e20-753a036ae61a",
+                            "name": "PREMIUM+TOUCH",
+                            "value": "PREMIUM_TOUCH"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d006-78ac-8f63-29f92659e4f9",
+                            "name": "MEGA+TOUCH",
+                            "value": "MEGA_TOUCH"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c104-e813-7384-8e00-59b8c058d717",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d007-7baf-bf7f-56ac444e7131",
+                            "name": "DSTV FACIL+TOUCH",
+                            "value": "DSTV_FACIL_TOUCH"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d008-7596-85be-8242cbfdc09b",
+                            "name": "INICIAL+TOUCH HD",
+                            "value": "INICIAL_TOUCH_HD"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d009-77cb-98c4-3ffa56d519d2",
+                            "name": "SELECT+TOUCH HD",
+                            "value": "SELECT_TOUCH_HD"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d00a-7ef5-b373-25538567d0c7",
+                            "name": "DESPORTO+TOUCH",
+                            "value": "DESPORTO_TOUCH"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d00b-76f2-97b4-8eeee7081d3c",
+                            "name": "FRENC TOUCH HD",
+                            "value": "FRENC_TOUCH_HD"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d00c-7446-97e8-f9c04ba0b726",
+                            "name": "ULTRA+TOUCH HD",
+                            "value": "ULTRA_TOUCH_HD"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d00d-7128-b738-4d8dc34d5464",
+                            "name": "PREMIUM+TOUCH HD",
+                            "value": "PREMIUM_TOUCH_HD"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d00e-7d6c-871b-9098ba9a7f66",
+                            "name": "MEGA+TOUCH HD",
+                            "value": "MEGA_TOUCH_HD"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c104-e814-78b7-a597-d696ea206f29",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d00f-7bf7-b8d1-e3d64e62257b",
+                            "name": "DESPORTO+PLUS",
+                            "value": "DESPORTO_PLUS"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d010-7e65-b338-7a0e24876697",
+                            "name": "GRANDE+PLUS",
+                            "value": "GRANDE_PLUS"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d011-71d4-aa9b-0e8b0e477028",
+                            "name": "ULTRA+PLUS",
+                            "value": "ULTRA_PLUS"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d012-79b9-9631-e981f8efee43",
+                            "name": "PREMIUM+PLUS",
+                            "value": "PREMIUM_PLUS"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d013-7aee-bf9e-67b183f13e1f",
+                            "name": "MEGA+PLUS",
+                            "value": "MEGA_PLUS"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c104-e815-7901-a8e1-beadb1d4271d",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d017-7e35-a2fc-c8b42d0e1920",
+                            "name": "DESPORTO+HDPVR",
+                            "value": "DESPORTO_HDPVR"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d018-7879-aeff-ce703630905f",
+                            "name": "GRANDE MAIS+FPL",
+                            "value": "GRANDE_MAIS_FPL"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d019-718d-a5b3-ca07ca0e33f6",
+                            "name": "ULTRA+PLUS FPL",
+                            "value": "ULTRA_PLUS_FPL"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d01a-7d52-890e-ce538432a4f7",
+                            "name": "PREMIUM+PLUS FPL",
+                            "value": "PREMIUM_PLUS_FPL"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c12d-d01b-760b-a65b-cfb86e0cec3e",
+                            "name": "MEGA+PLUS FPL",
+                            "value": "MEGA_PLUS_FPL"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c104-e816-759e-bbd1-acc306376819",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c139-bb36-70be-a27a-54d2de0b0007",
+                            "name": "KOXITO FACIL",
+                            "value": "KOXITO_FACIL"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c139-bb37-7b93-82ee-94acf8506e36",
+                            "name": "KOXITO INICIAL",
+                            "value": "KOXITO_INICIAL"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c139-bb38-7d84-b54f-6936a9cde1a1",
+                            "name": "KOXITO SELECT",
+                            "value": "KOXITO_SELECT"
+                        },
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c139-bb39-7b4d-aba5-47bee9590050",
+                            "name": "KOXITO GRANDE",
+                            "value": "KOXITO_GRANDE"
+                        }
+                    ]
+                },
+                {
+                    "optionId": "01a2c104-e817-7379-8921-3ee2ac93dd39",
+                    "options": [
+                        {
+                            "id": "auto",
+                            "uuid": "01a2c13b-08ea-79cd-9c46-588879a73417",
+                            "name": "DSTV BOX OFFICE",
+                            "value": "DSTV_BOX_OFFICE"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "auto",
+            "uuid": "01a2c12d-8674-401b-b61f-93f69d3e8cc7",
+            "formId": 1,
+            "name": "Referência",
+            "key": "reference",
+            "order": 3,
+            "value": "",
+            "type": "text",
+            "required": true,
+            "dependenceFormId": "01a2c12d-cfef-78f8-a015-93f69d3e8cc7"
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+{
+    "services": [
+        {
+            "id": "auto",
+            "uuid": "01a2c250-a906-7a04-82c1-1272db2257f0",
+            "name": "Africell Money",
+            "logo": "https://nalogoo.com/api/logo/69/default.png",
+            "is_active": true,
+            "value": "AFRICELL_MONEY",
+            "groupId": 1,
+            "formIds": [
+                1
+            ]
+        }
+    ],
+    "forms": [
+        {
+            "formKey": "REFERENCE_PAYMENT"
+        }
+    ]
+}

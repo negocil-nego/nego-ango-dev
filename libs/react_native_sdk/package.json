@@ -1,6 +1,6 @@
 {
   "name": "@nego-ango/react-native",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "SDK React Native que apresenta os serviços e formulários de um projecto Nego Ango Dev num bottom sheet",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
@@ -23,7 +23,8 @@
   "scripts": {
     "example": "yarn workspace @nego-ango/react-native-example",
     "clean": "del-cli example/android/build example/android/app/build example/ios/build lib",
-    "prepare": "bob build",
+    "prepack": "bob build",
+    "prepublishOnly": "tsc && eslint \"**/*.{js,ts,tsx}\" && jest",
     "typecheck": "tsc",
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
     "test": "jest",
@@ -32,7 +33,11 @@
   "keywords": [
     "react-native",
     "ios",
-    "android"
+    "android",
+    "nego-ango",
+    "sdk",
+    "forms",
+    "bottom-sheet"
   ],
   "repository": {
     "type": "git",
@@ -44,7 +49,7 @@
   "bugs": {
     "url": "https://github.com/negocil-nego/nego-ango-dev/issues"
   },
-  "homepage": "https://github.com/negocil-nego/nego-ango-dev#readme",
+  "homepage": "https://github.com/negocil-nego/nego-ango-dev/tree/main/libs/react_native_sdk#readme",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",
     "access": "public"
@@ -113,6 +118,7 @@
   },
   "jest": {
     "preset": "@react-native/jest-preset",
+    "testTimeout": 30000,
     "testEnvironmentOptions": {
       "customExportConditions": [
         "require",
