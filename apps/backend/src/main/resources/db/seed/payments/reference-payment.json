@@ -4,7 +4,7 @@
             "id": "auto",
             "uuid": "2d472ab7-9f8a-4b6c-ac23-551554a37857",
             "name": "Pagamento por referência",
-            "logo": "/logos/reference-payment.png",
+            "logo": "https://firebasestorage.googleapis.com/v0/b/nego-ango-dev.firebasestorage.app/o/logotipo%2Freference-payment.png?alt=media&token=359881af-fa95-4b4d-8de5-1483bb9c2dac",
             "is_active": true,
             "value": "REFERENCE_PAYMENT",
             "groupId": 5,

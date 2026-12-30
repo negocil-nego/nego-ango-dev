@@ -42,6 +42,8 @@ As setas mostram quem pode usar quem. O `admin` e o `client` não se conhecem, e
 
 O mesmo assunto tem o mesmo nome nas três pastas. Nos contratos, por exemplo, `common/publisher` tem a tabela, `client/publisher` recebe o documento e `admin/publisher` aprova-o.
 
+O `Application.java` fica ao lado das três pastas. É a classe que arranca o backend, e o Spring procura o código a partir da pasta onde ela está. Por isso encontra o `admin`, o `client` e o `common` sem configuração, e não deve sair dali.
+
 ### Ficar só com o backend do admin
 
 Apague estas duas pastas e mais nada:

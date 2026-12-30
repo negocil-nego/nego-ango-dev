@@ -25,6 +25,8 @@ Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. O `src/editor/
 | `src/connect/FlowConnector.tsx` e `Connector.tsx` | O quadro do `web-client` e o que flutua sobre ele |
 | `src/connect/useConnections.ts` | Ligar e desligar serviços |
 | `src/connect/ServicesPanel.tsx` e `ServiceToggle.tsx` | Barra lateral flutuante, que se pode minimizar |
+| `src/connect/ServicesHeader.tsx` | O topo da barra: pesquisa, abrir ou fechar todos os grupos e minimizar |
+| `src/connect/ServicesGroup.tsx` e `useCollapsedGroups.ts` | Um grupo da barra, que abre e fecha. Os grupos fechados ficam lembrados no browser, e uma pesquisa abre-os todos |
 | `src/connect/FloatingActions.tsx` e `ZoomControls.tsx` | Botões do topo e a ampliação |
 | `src/connect/nodes.tsx` | Aspecto dos grupos, sem edição |
 | `src/connect/GroupService.tsx` | Um serviço dentro do cartão: estado, documento do contrato e retirar |
@@ -63,7 +65,7 @@ A pré-visualização usa o `FlowView` do [SDK React](../../libs/react_sdk/READM
 
 ## Contratos e publicação
 
-Cada serviço ligado tem dois botões no cartão do grupo: o do documento e o de retirar. Enquanto o contrato não for aprovado no `web-admin`, o cartão mostra “Modo de teste” e os SDKs não deixam concluir a operação. A pré-visualização mostra o mesmo.
+Cada serviço ligado tem dois botões no cartão do grupo: o do documento e o de retirar. O botão do documento pulsa a vermelho enquanto falta enviá-lo e fica vermelho claro, parado, se for recusado. Enquanto o contrato não for aprovado no `web-admin`, o cartão mostra “Modo de teste” e os SDKs não deixam concluir a operação. A pré-visualização mostra o mesmo.
 
 Na primeira publicação aparece “Quem está a publicar?”. As regras estão no [`publisher`](../../apps/backend/src/main/java/com/negocil/ango/dev/common/publisher/README.md) do backend, que as verifica sempre.
 

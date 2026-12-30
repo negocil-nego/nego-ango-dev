@@ -12,8 +12,8 @@ const notes: Partial<Record<ContractState, string>> = {
   REJECTED: "Teste, recusado",
 };
 
-/** O botão do contrato chama mais a atenção enquanto falta enviar o documento. */
-const fills = { NONE: "accent", IN_REVIEW: "soft", REJECTED: "danger", APPROVED: "soft" } as const;
+/** O botão do contrato pulsa a vermelho enquanto falta enviar o documento. */
+const fills = { NONE: "alert", IN_REVIEW: "soft", REJECTED: "danger", APPROVED: "soft" } as const;
 
 /** Um serviço dentro do cartão de um grupo, com o contrato e o botão que o retira. */
 export function GroupService({ serviceId }: { serviceId: string }) {

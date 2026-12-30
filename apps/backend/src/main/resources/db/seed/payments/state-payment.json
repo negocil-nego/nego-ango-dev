@@ -4,7 +4,7 @@
             "id": "auto",
             "uuid": "c44cb78a-1c6b-43f1-9c2d-2caa5d4a264b",
             "name": "Pagamento ao Estado",
-            "logo": "/logos/state-payment.png",
+            "logo": "https://firebasestorage.googleapis.com/v0/b/nego-ango-dev.firebasestorage.app/o/logotipo%2Fstate-payment.png?alt=media&token=eb848fde-27db-4de0-bed3-100d4804a885",
             "is_active": true,
             "value": "STATE_PAYMENT",
             "groupId": 5,

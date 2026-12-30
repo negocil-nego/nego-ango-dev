@@ -3,8 +3,10 @@
 import { useState } from "react";
 import type { Catalog, Service } from "@nego-ango/web-core";
 import { floatingClass } from "@nego-ango/web-core";
-import { PaletteSection } from "../palette/PaletteSection";
+import { ServicesGroup } from "./ServicesGroup";
+import { ServicesHeader } from "./ServicesHeader";
 import { ServiceToggle } from "./ServiceToggle";
+import { useCollapsedGroups } from "./useCollapsedGroups";
 
 interface ServicesPanelProps {
   catalog: Catalog;
@@ -17,6 +19,7 @@ export function ServicesPanel({ catalog, connected, onToggle }: ServicesPanelPro
   // Num ecrã pequeno taparia o quadro, por isso começa minimizada.
   const [open, setOpen] = useState(() => window.innerWidth >= 640);
   const [search, setSearch] = useState("");
+  const { collapsed, toggle, setAll } = useCollapsedGroups();
 
   if (!open) {
     return (
@@ -33,41 +36,39 @@ export function ServicesPanel({ catalog, connected, onToggle }: ServicesPanelPro
 
   // Os serviços próprios já aprovados vêm no catálogo; dos outros, só aqui.
   const pending = catalog.ownServices.filter(({ published }) => !published);
+  const searching = search.trim() !== "";
   const matching = [...catalog.services, ...pending].filter(({ name }) =>
     name.toLowerCase().includes(search.trim().toLowerCase()),
   );
   const sections = catalog.groups
     .map(({ id, name }) => ({ id, name, services: matching.filter((s) => s.groupId === id) }))
     .filter(({ services }) => services.length > 0);
+  const anyOpen = searching || sections.some(({ id }) => !collapsed.has(id));
 
   return (
     <aside
       aria-label="Serviços"
       className="absolute left-4 top-16 z-10 flex max-h-[calc(100%-7rem)] w-64 flex-col rounded-2xl border border-line bg-surface shadow-lg"
     >
-      <div className="flex items-center gap-1 p-2">
-        <input
-          type="search"
-          aria-label="Procurar serviço"
-          placeholder="Procurar serviço"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          className="h-9 min-w-0 flex-1 rounded-xl bg-paper px-3 text-sm"
-        />
-        <button
-          type="button"
-          aria-label="Minimizar"
-          aria-expanded
-          className="flex size-9 shrink-0 items-center justify-center rounded-xl text-muted hover:bg-accent-soft hover:text-ink"
-          onClick={() => setOpen(false)}
-        >
-          −
-        </button>
-      </div>
-      <div className="flex flex-col gap-4 overflow-y-auto px-2 pb-3">
+      <ServicesHeader
+        search={search}
+        onSearch={setSearch}
+        anyOpen={anyOpen}
+        onToggleAll={() => setAll(sections.map(({ id }) => id), anyOpen)}
+        onMinimize={() => setOpen(false)}
+      />
+      <div className="flex flex-col overflow-y-auto px-2 pb-2 [scrollbar-width:none]">
         {sections.length === 0 && <p className="px-2 text-sm text-muted">Nenhum serviço.</p>}
         {sections.map(({ id, name, services }) => (
-          <PaletteSection key={id} title={name}>
+          <ServicesGroup
+            key={id}
+            name={name}
+            connected={services.filter((service) => connected.has(service.id)).length}
+            // Um grupo fechado não pode esconder o que a pesquisa encontrou.
+            open={searching || !collapsed.has(id)}
+            locked={searching}
+            onToggle={() => toggle(id)}
+          >
             {services.map((service) => (
               <ServiceToggle
                 key={service.id}
@@ -76,7 +77,7 @@ export function ServicesPanel({ catalog, connected, onToggle }: ServicesPanelPro
                 onToggle={() => onToggle(service)}
               />
             ))}
-          </PaletteSection>
+          </ServicesGroup>
         ))}
       </div>
     </aside>

@@ -9,6 +9,8 @@ const fills = {
   accent: "bg-accent text-accent-ink shadow-sm",
   soft: "bg-accent-soft text-ink",
   danger: "bg-danger-soft text-danger",
+  /** Para algo que falta fazer. Pára de pulsar para quem pede menos movimento. */
+  alert: "bg-alert text-white animate-alert motion-reduce:animate-none",
 };
 
 interface IconButtonProps {

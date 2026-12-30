@@ -35,6 +35,18 @@
 }
 
 @theme inline {
+  /* Vermelho cheio, igual nos dois modos, para se ler um ícone branco por cima. */
+  --color-alert: #d32f2f;
+  --animate-alert: alert 1.6s ease-out infinite;
+  @keyframes alert {
+    from {
+      box-shadow: 0 0 0 0 rgb(211 47 47 / 0.55);
+    }
+    70%,
+    to {
+      box-shadow: 0 0 0 12px rgb(211 47 47 / 0);
+    }
+  }
   --color-paper: var(--paper);
   --color-surface: var(--surface);
   --color-ink: var(--ink);

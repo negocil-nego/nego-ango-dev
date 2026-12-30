@@ -19,11 +19,11 @@ class ModuleBoundariesTests {
 	private static final Path ROOT = Path.of("src/main/java/com/negocil/ango/dev");
 
 	@Test
-	void onlyTheThreeFoldersExist() throws IOException {
+	void onlyTheApplicationAndTheThreeFoldersExist() throws IOException {
 		try (Stream<Path> entries = Files.list(ROOT)) {
 			assertThat(entries.map((entry) -> entry.getFileName().toString()).filter((name) -> !name.startsWith(".")))
-				.contains("common")
-				.isSubsetOf("admin", "client", "common");
+				.contains("Application.java", "common")
+				.isSubsetOf("Application.java", "admin", "client", "common");
 		}
 	}
 

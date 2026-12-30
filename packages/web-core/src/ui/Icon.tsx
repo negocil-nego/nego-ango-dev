@@ -13,6 +13,10 @@ const paths = {
   "document-check": "M6 3h8l4 4v14H6ZM14 3v4h4m-9 7 2 2 4-4",
   upload: "M12 16V4M7 9l5-5 5 5M4 16v4h16v-4",
   open: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6",
+  expand: "m6 9 6 6 6-6",
+  "expand-all": "m7 9 5-5 5 5M7 15l5 5 5-5",
+  "collapse-all": "m7 4 5 5 5-5M7 20l5-5 5 5",
+  minimize: "M6 12h12",
   code: "m8 7-5 5 5 5M16 7l5 5-5 5",
 };
 
