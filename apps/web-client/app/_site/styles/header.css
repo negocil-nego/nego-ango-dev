@@ -1,0 +1,22 @@
+/* A cápsula preta da barra. O cabeçalho deixa passar os cliques, e ela volta a recebê-los. */
+.site-capsule {
+  pointer-events: auto;
+  border: 1px solid var(--line);
+  border-radius: 9999px;
+  background: var(--paper);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.25);
+}
+
+/* No modo escuro, um tom mais claro do que a página, para se distinguir dela. */
+.site[data-theme="dark"] .site-capsule {
+  background: var(--surface);
+}
+
+/* Nos ecrãs pequenos, as ligações têm uma cápsula própria no fundo. Nos grandes, estão dentro da outra. */
+@media (width >= 64rem) {
+  .site-capsule .site-capsule {
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+}

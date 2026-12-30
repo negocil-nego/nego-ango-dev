@@ -4,13 +4,16 @@ import { Image, StyleSheet, View } from 'react-native';
 export function ServiceLogo({
   logo,
   baseUrl,
+  large = false,
 }: {
   logo: string;
   baseUrl: string;
+  /** Tamanho dos cartões, onde o logótipo fica sozinho na linha. */
+  large?: boolean;
 }) {
   const uri = logo.startsWith('/') ? baseUrl.replace(/\/+$/, '') + logo : logo;
   return (
-    <View style={styles.logo}>
+    <View style={[styles.logo, large && styles.large]}>
       <Image
         source={{ uri }}
         resizeMode="contain"
@@ -29,5 +32,6 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     backgroundColor: '#FFFFFF',
   },
+  large: { width: 88, height: 56 },
   logoImage: { flex: 1 },
 });

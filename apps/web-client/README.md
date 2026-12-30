@@ -18,7 +18,7 @@ Os endereços do backend estão no `.env.example`. Só precisa de criar um `.env
 | Endereço | O que faz |
 | --- | --- |
 | `/sign-up`, `/sign-in` | Conta e início de sessão |
-| `/` | Apresentação, para quem não tem sessão |
+| `/` | Apresentação. Abre com e sem sessão |
 | `/dashboard` | Primeira página depois de entrar. Abre o editor do último projecto usado ou, na falta dele, do mais recente |
 | `/projects/[id]` | A página principal: o quadro onde se ligam serviços ao fluxo |
 | `/projects/[id]/credentials` | Id do projecto, chave e senha para os SDKs |
@@ -42,12 +42,12 @@ As páginas em `app/` são curtas. Quase tudo vem de dois pacotes partilhados co
 O que é só desta aplicação:
 
 - `app/(painel)/`: o quadro e as páginas do menu. Os parênteses fazem com que o nome não apareça no endereço.
-- `app/(painel)/_panel/`: o menu (`PanelMenu`), a conta (`AccountMenu`), a moldura das outras páginas (`DetailPage`) e a barra de quem não tem projectos (`AccountBar`).
+- `app/(painel)/_panel/`: o menu (`PanelMenu`), a conta (`AccountMenu`), o logótipo que volta à página inicial (`HomeLink`), a moldura das outras páginas (`DetailPage`) e a barra de quem não tem projectos (`AccountBar`).
 - `app/_site/`: cores, letra e botão do modo escuro, iguais no site e no painel. Tem um [README](app/_site/README.md).
 - `app/(painel)/services/`: serviços próprios do cliente.
 - `app/(apresentacao)/`: página inicial, entrada e registo.
 - `lib/session.ts`: nome do cookie e rotas do backend que esta aplicação pode chamar.
-- `proxy.ts`: envia para `/sign-in` quem não tem sessão.
+- `proxy.ts`: envia para `/sign-in` quem não tem sessão. A página inicial e a documentação ficam de fora.
 - `app/api/session` e `app/api/backend`: a ponte para o backend.
 
 ## Como a sessão funciona

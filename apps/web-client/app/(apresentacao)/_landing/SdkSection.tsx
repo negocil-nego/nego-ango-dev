@@ -4,7 +4,7 @@ import { webhookSample } from "./samples";
 
 export function SdkSection() {
   return (
-    <section id="sdks" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-20 sm:px-6 sm:py-24">
+    <section id="sdks" className="mx-auto max-w-6xl scroll-mt-12 px-4 py-20 sm:px-6 sm:py-24">
       <div className="grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
         <div>
           <h2 className="text-3xl font-semibold leading-tight sm:text-5xl">

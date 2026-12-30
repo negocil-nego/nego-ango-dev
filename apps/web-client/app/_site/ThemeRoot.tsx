@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { themeKey, useDark } from "./theme";
 import "./styles/colors.css";
 import "./styles/pages.css";
+import "./styles/header.css";
 import "./styles/board.css";
 import "./styles/auth.css";
 

@@ -49,7 +49,7 @@ void main() {
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    expect(find.text('O que pretende fazer?'), findsOneWidget);
+    expect(find.text('Serviços'), findsOneWidget);
 
     await tester.fling(find.text('Loja'), const Offset(0, 300), 1500);
     await tester.pumpAndSettle();

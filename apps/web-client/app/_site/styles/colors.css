@@ -16,6 +16,8 @@
   --signal: #c48800;
   /* O amarelo não se lê sobre branco, por isso as ligações usam um tom mais escuro. */
   --link: #805800;
+  /* O azul do logótipo do React, mais escuro sobre branco. */
+  --react: #149eca;
   --sheet-header: #141518;
   --danger: #b3261e;
   --danger-soft: #fbe9e7;
@@ -34,6 +36,7 @@
   --accent-soft: #23262c;
   --signal: #f5c400;
   --link: #f5c400;
+  --react: #61dafb;
   --sheet-header: #23262c;
   --danger: #ff9c8f;
   --danger-soft: #43211d;

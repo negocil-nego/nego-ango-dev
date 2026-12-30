@@ -45,7 +45,7 @@ it('esconde os grupos vazios, troca de formulário e valida', async () => {
   expect(posts()).toHaveLength(0);
 
   await fireEvent.press(screen.getByText('‹ Voltar'));
-  expect(screen.getByText('O que pretende fazer?')).toBeTruthy();
+  expect(screen.getByText('Serviços')).toBeTruthy();
 });
 
 it('repetir um envio falhado usa a mesma chave', async () => {

@@ -1,13 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/models.dart';
+import '../search.dart';
 import '../widgets/messages.dart';
-import '../widgets/screen_title.dart';
+import '../widgets/search_field.dart';
 import '../widgets/text_styles.dart';
 import 'service_grid.dart';
 
-/// Primeira tela: os serviços, separados por grupo.
-class ServiceList extends StatelessWidget {
+/// Primeira tela: a pesquisa e os serviços, separados por grupo.
+class ServiceList extends StatefulWidget {
   const ServiceList({
     super.key,
     required this.groups,
@@ -20,9 +21,15 @@ class ServiceList extends StatelessWidget {
   final ValueChanged<Service> onSelected;
 
   @override
+  State<ServiceList> createState() => _ServiceListState();
+}
+
+class _ServiceListState extends State<ServiceList> {
+  String _search = '';
+
+  @override
   Widget build(BuildContext context) {
-    final visible = groups.where((group) => group.services.isNotEmpty).toList();
-    if (visible.isEmpty) {
+    if (widget.groups.every((group) => group.services.isEmpty)) {
       return MessageView(
         icon: Icons.inbox_outlined,
         title: 'Ainda não há serviços',
@@ -30,27 +37,39 @@ class ServiceList extends StatelessWidget {
       );
     }
 
+    final texts = Theme.of(context).textTheme;
+    final visible = searchServices(widget.groups, _search);
     return ListView(
       padding: sheetPadding(context),
       children: [
-        ScreenTitle(
-          title: 'O que pretende fazer?',
-          subtitle: 'Escolha um serviço para preencher o pedido.',
+        Semantics(
+          header: true,
+          child: Text('Serviços', style: texts.titleLarge),
         ),
+        const SizedBox(height: 16),
+        SearchField(onChanged: (text) => setState(() => _search = text)),
+        if (visible.isEmpty) ...[
+          const SizedBox(height: 32),
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              'Nenhum serviço encontrado.',
+              textAlign: TextAlign.center,
+              style: mutedText(context),
+            ),
+          ),
+        ],
         for (final group in visible) ...[
-          const SizedBox(height: 28),
+          const SizedBox(height: 24),
           Semantics(
             header: true,
-            child: Text(
-              group.name,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+            child: Text(group.name, style: texts.titleMedium),
           ),
           const SizedBox(height: 12),
           ServiceGrid(
             services: group.services,
-            baseUrl: baseUrl,
-            onSelected: onSelected,
+            baseUrl: widget.baseUrl,
+            onSelected: widget.onSelected,
           ),
         ],
       ],

@@ -25,7 +25,7 @@ export function ColorTable({ header }: { header: boolean }) {
     ["primary, onPrimary", "Botão principal e o texto dele"],
     ["secondary", "Contorno do que está escolhido, ícones e botões secundários"],
     ["surface", "Fundo das telas"],
-    ["surfaceContainer", "Fundo dos cartões"],
+    ["surfaceContainer", "Fundo dos cartões no React; fundo da pesquisa no React Native e no Flutter"],
     ["onSurface, onSurfaceVariant", "Texto principal e explicações"],
     ["outlineVariant", "Contorno dos cartões e dos campos"],
     ...(header ? [["inverseSurface, onInverseSurface", "Cabeçalho do bottom sheet e o texto dele"]] : []),

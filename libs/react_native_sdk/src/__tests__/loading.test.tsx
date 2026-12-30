@@ -26,7 +26,7 @@ it('é claro por omissão e aceita outros temas', async () => {
   fetchMock.mockImplementation(() => reply(project));
   const titleStyle = async (props: Partial<NegoAngoSheetProps>) => {
     const view = await show(props);
-    const title = await screen.findByText('O que pretende fazer?');
+    const title = await screen.findByText('Serviços');
     const style = StyleSheet.flatten(title.props.style);
     await view.unmount();
     return style;

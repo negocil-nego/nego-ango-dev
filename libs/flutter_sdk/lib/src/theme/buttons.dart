@@ -6,7 +6,7 @@ const buttonText = TextStyle(fontSize: 16, fontWeight: FontWeight.w600);
 /// Serviços e opções.
 CardThemeData cardTheme(ColorScheme colors) {
   return CardThemeData(
-    color: colors.surfaceContainer,
+    color: colors.surface,
     shape: shape.copyWith(
       side: BorderSide(color: colors.outlineVariant, width: 1.5),
     ),

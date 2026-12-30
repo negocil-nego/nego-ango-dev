@@ -1,6 +1,6 @@
 import { Brand } from "@nego-ango/web-core/brand";
-import { buttonClass } from "@nego-ango/web-core/button-class";
-import Link from "next/link";
+import { SessionLink } from "../../_site/SessionLink";
+import { siteButton } from "../../_site/site-button";
 
 export function Closing() {
   return (
@@ -9,13 +9,7 @@ export function Closing() {
         <h2 className="max-w-3xl text-4xl font-semibold leading-[1.05] sm:text-6xl">
           O primeiro fluxo começa num quadro vazio
         </h2>
-        <Link
-          href="/sign-up"
-          scroll={false}
-          className={`${buttonClass("primary")} h-12 px-6 text-base`}
-        >
-          Criar conta
-        </Link>
+        <SessionLink className={siteButton("filled", "large")} />
       </div>
     </section>
   );

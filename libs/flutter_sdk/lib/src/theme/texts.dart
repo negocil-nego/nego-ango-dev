@@ -11,9 +11,9 @@ TextTheme textTheme(ColorScheme colors) {
     ),
     // Nome de cada grupo.
     titleMedium: TextStyle(
-      color: colors.onSurface,
-      fontSize: 18,
-      fontWeight: FontWeight.w600,
+      color: colors.onSurfaceVariant,
+      fontSize: 16,
+      fontWeight: FontWeight.w400,
     ),
     // Nome de cada campo.
     titleSmall: TextStyle(

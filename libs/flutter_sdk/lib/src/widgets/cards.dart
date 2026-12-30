@@ -7,11 +7,13 @@ class ChoiceCard extends StatelessWidget {
     required this.child,
     required this.onTap,
     this.selected = false,
+    this.padding = const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
   });
 
   final Widget child;
   final VoidCallback? onTap;
   final bool selected;
+  final EdgeInsets padding;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +25,7 @@ class ChoiceCard extends StatelessWidget {
     };
 
     return Material(
-      color: selected ? colors.surface : card.color ?? colors.surfaceContainer,
+      color: selected ? colors.surface : card.color ?? colors.surface,
       clipBehavior: Clip.antiAlias,
       shape: selected
           ? shape.copyWith(
@@ -34,10 +36,7 @@ class ChoiceCard extends StatelessWidget {
         onTap: onTap,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 60),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            child: child,
-          ),
+          child: Padding(padding: padding, child: child),
         ),
       ),
     );

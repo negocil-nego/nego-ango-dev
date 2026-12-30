@@ -25,14 +25,11 @@ export function RadioCard({
       style={[
         cardStyles.card,
         {
-          backgroundColor: colors.surfaceContainer,
+          backgroundColor: colors.surface,
           borderColor: colors.outlineVariant,
         },
         components.card,
-        selected && {
-          backgroundColor: colors.surface,
-          borderColor: colors.secondary,
-        },
+        selected && { borderColor: colors.secondary },
       ]}
     >
       <View style={[styles.radio, { borderColor: color }]}>

@@ -1,5 +1,6 @@
 "use client";
 
+import { stateLayer } from "./site-button";
 import { setDark, useDark } from "./theme";
 
 export function ThemeToggle() {
@@ -11,7 +12,7 @@ export function ThemeToggle() {
       aria-checked={dark}
       aria-label="Modo escuro"
       onClick={() => setDark(!dark)}
-      className="flex size-10 shrink-0 items-center justify-center rounded-md text-muted hover:bg-accent-soft hover:text-ink"
+      className={`flex size-10 shrink-0 items-center justify-center rounded-full text-muted transition hover:text-ink ${stateLayer}`}
     >
       <svg
         aria-hidden

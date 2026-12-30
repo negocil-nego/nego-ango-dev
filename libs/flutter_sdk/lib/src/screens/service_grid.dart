@@ -41,15 +41,25 @@ class ServiceGrid extends StatelessWidget {
     );
   }
 
+  /// O logótipo em cima e, por baixo, o nome centrado numa só linha.
   Widget _card(Service service) {
     return ChoiceCard(
       onTap: () => onSelected(service),
-      child: Row(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         spacing: 10,
         children: [
           if (service.logo != null)
-            ServiceLogo(logo: service.logo!, baseUrl: baseUrl),
-          Expanded(child: Text(service.name)),
+            ServiceLogo(logo: service.logo!, baseUrl: baseUrl, large: true),
+          // Um nome longo acaba em reticências; o leitor de ecrã lê-o inteiro.
+          Text(
+            service.name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontWeight: FontWeight.w500),
+          ),
         ],
       ),
     );

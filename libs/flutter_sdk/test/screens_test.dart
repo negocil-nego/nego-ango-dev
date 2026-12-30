@@ -26,7 +26,7 @@ void main() {
 
     await tester.tap(find.text('Voltar'));
     await tester.pumpAndSettle();
-    expect(find.text('O que pretende fazer?'), findsOneWidget);
+    expect(find.text('Serviços'), findsOneWidget);
   });
 
   testWidgets('mostra o erro das credenciais e deixa tentar de novo', (

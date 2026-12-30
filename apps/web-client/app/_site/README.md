@@ -5,13 +5,31 @@ O que a página inicial, a documentação e o painel partilham: letra, cores e m
 | Ficheiro | Papel |
 | --- | --- |
 | `SiteShell.tsx` | Junta a barra de topo às páginas públicas |
-| `SiteHeader.tsx` | A barra de topo |
+| `SiteHeader.tsx` | A barra de topo, uma cápsula preta flutuante com a marca, as ligações e a conta. "Entrar" é o botão com destaque |
+| `NavLinks.tsx` | As ligações da cápsula. A activa fica a amarelo. Nos ecrãs pequenos passam para uma cápsula no fundo |
+| `NavIcon.tsx` | Os ícones da cápsula |
+| `use-section.ts` | Diz que secção da página inicial se está a ler, para a cápsula a marcar |
+| `TechIcon.tsx` | Os logótipos de React, React Native e Flutter |
+| `site-button.ts` | Os botões ao estilo Material Design do site público |
+| `BySession.tsx` | Lê o cookie da sessão no servidor e escolhe o que mostrar com e sem sessão |
+| `SessionAvatar.tsx` | Na barra de topo, a inicial de quem entrou, em vez de "Entrar". Leva ao painel |
+| `SessionLink.tsx` | O botão "Criar conta", que com sessão passa a "Abrir o painel" |
 | `styles/colors.css` | As cores dos dois modos |
+| `styles/header.css` | O fundo e a sombra da cápsula |
 | `styles/pages.css`, `board.css` e `auth.css` | O estilo das páginas, do editor em miniatura e da janela de entrada |
 | `ThemeToggle.tsx` | O botão que troca de modo |
 | `ThemeRoot.tsx` | O elemento `.site`, com a letra e as cores. Aplica o modo guardado antes de a página aparecer |
 | `theme.ts` | Lê e guarda a escolha da pessoa |
 | `Code.tsx` | Realce dos exemplos de código |
+
+## Os botões
+
+Seguem o Material Design 3: forma de cápsula e duas variantes no `siteButton`.
+
+- `filled`: amarelo cheio, para a acção principal.
+- `outlined`: só com contorno, para a acção ao lado da principal.
+
+O `stateLayer` é o véu que aparece com o rato, o foco ou o toque. É da cor do texto, por isso serve nos dois modos. O painel continua a usar o `buttonClass` do `web-core`.
 
 ## Como funciona o modo escuro
 

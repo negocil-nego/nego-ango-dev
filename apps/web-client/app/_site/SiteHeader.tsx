@@ -1,38 +1,58 @@
 import { Brand } from "@nego-ango/web-core/brand";
-import { buttonClass } from "@nego-ango/web-core/button-class";
 import Link from "next/link";
+import { BySession } from "./BySession";
+import { NavLinks } from "./NavLinks";
+import { SessionAvatar } from "./SessionAvatar";
+import { siteButton } from "./site-button";
 import { ThemeToggle } from "./ThemeToggle";
 
-const links = [
-  { href: "/#passos", label: "Como funciona" },
-  { href: "/#services", label: "Serviços" },
-  { href: "/react", label: "Documentação" },
-];
-
+/** Uma cápsula preta que flutua sobre a página, com a marca, as ligações e a conta. */
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-10 border-b border-line bg-paper">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 md:gap-8 sm:px-6">
-        <Link href="/" className="flex text-lg">
-          <Brand size={40} />
-        </Link>
-        <nav aria-label="Principal" className="hidden gap-6 text-sm text-muted md:flex">
-          {links.map(({ href, label }) => (
-            <Link key={href} href={href} className="hover:text-ink">
-              {label}
-            </Link>
-          ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-0.5 sm:gap-2">
-          <ThemeToggle />
-          <Link href="/sign-in" scroll={false} className={`${buttonClass("ghost")} max-sm:px-3!`}>
-            Entrar
+    <header className="pointer-events-none sticky top-0 z-10 px-4 sm:px-6">
+      <div className="mx-auto flex h-20 max-w-6xl items-center">
+        <div className="site-capsule site-dark flex w-full items-center justify-between gap-2 p-1.5">
+          <Link href="/" className="flex rounded-full pl-2 pr-3 text-ink">
+            <Brand size={30} />
           </Link>
-          <Link href="/sign-up" scroll={false} className={`${buttonClass("primary")} max-sm:px-3! max-[22rem]:hidden`}>
-            Criar conta
-          </Link>
+          <NavLinks />
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <BySession guest={<GuestLinks />} member={<SessionAvatar />} />
+          </div>
         </div>
       </div>
     </header>
+  );
+}
+
+/** "Entrar" é o botão cheio, com ícone. "Criar conta" já tem destaque no topo da página inicial. */
+function GuestLinks() {
+  return (
+    <>
+      <Link
+        href="/sign-up"
+        scroll={false}
+        className={`${siteButton("outlined")} max-sm:px-3! max-[24.375rem]:hidden`}
+      >
+        Criar conta
+      </Link>
+      <Link href="/sign-in" scroll={false} className={siteButton("filled")}>
+        <SignInIcon />
+        Entrar
+      </Link>
+    </>
+  );
+}
+
+function SignInIcon() {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      className="-ml-1 size-4 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round] max-sm:hidden"
+    >
+      <path d="M13 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5M4 12h11M11 8l4 4-4 4" />
+    </svg>
   );
 }

@@ -8,9 +8,9 @@ export interface NegoAngoColors {
   onPrimary: string;
   /** Contorno do que está escolhido e ícones. */
   secondary: string;
-  /** Fundo das telas. */
+  /** Fundo das telas e dos cartões. */
   surface: string;
-  /** Fundo dos cartões. */
+  /** Fundo do campo de pesquisa. */
   surfaceContainer: string;
   /** Texto principal. */
   onSurface: string;
@@ -35,7 +35,7 @@ export interface NegoAngoComponents {
   filledButton?: { container?: ViewStyle; text?: TextStyle };
   /** Botões "Tentar novamente" e "Fazer outro pedido". */
   outlinedButton?: { container?: ViewStyle; text?: TextStyle };
-  /** Campos dos formulários. */
+  /** Campos dos formulários e a pesquisa. */
   input?: TextStyle;
   /** Título de cada tela. */
   title?: TextStyle;

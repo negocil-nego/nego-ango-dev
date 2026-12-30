@@ -1,6 +1,6 @@
 # Apresentação
 
-A página inicial do `web-client`, para quem ainda não tem sessão, com a entrada e o registo em janela.
+A página inicial do `web-client`, com a entrada e o registo em janela.
 
 ## Como funciona a janela
 
@@ -13,7 +13,7 @@ A página inicial do `web-client`, para quem ainda não tem sessão, com a entra
 
 A apresentação está no `layout.tsx`. No Next.js, o layout continua no ecrã quando se muda entre páginas da mesma pasta, por isso só a janela muda. Como cada janela tem um endereço, o botão de voltar fecha-a e pode enviar-se uma ligação directa para o registo.
 
-Quem já tem sessão e abre um destes endereços vai para `/projects`. Essa regra está no `proxy.ts`.
+A apresentação abre com e sem sessão. Com sessão, a barra de topo mostra a inicial da pessoa em vez de "Entrar", e os botões "Criar conta" passam a "Abrir o painel". As peças estão em [`_site`](../_site/README.md). Quem já tem sessão e abre uma das três janelas vai para `/dashboard`. Essa regra está no `proxy.ts`.
 
 ## Ordem de estudo
 
@@ -37,6 +37,7 @@ O `_` em `_auth` e `_landing` diz ao Next.js que as pastas não são páginas.
 | Ficheiro em `_landing/` | Papel |
 | --- | --- |
 | `Hero.tsx` | Abertura |
+| `Technologies.tsx` | As tecnologias com SDK, com o ícone e a ligação para a documentação |
 | `Steps.tsx` | Os três passos |
 | `SdkSection.tsx`, `SdkCode.tsx` | Exemplos de código e separadores |
 | `Catalog.tsx`, `Closing.tsx` | Serviços do catálogo, chamada final e rodapé |

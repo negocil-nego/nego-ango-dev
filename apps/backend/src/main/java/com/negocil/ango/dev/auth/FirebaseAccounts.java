@@ -1,11 +1,13 @@
 package com.negocil.ango.dev.auth;
 
-import com.negocil.ango.dev.auth.FirebaseTokenVerifier.FirebaseAccount;
-import com.negocil.ango.dev.common.ApiException;
 import java.util.Locale;
 import java.util.UUID;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
+
+import com.negocil.ango.dev.auth.FirebaseTokenVerifier.FirebaseAccount;
+import com.negocil.ango.dev.common.ApiException;
 
 /** Encontra a conta de quem entrou com o Firebase, ou cria-a na primeira vez. */
 @Component

@@ -17,6 +17,7 @@ export function PanelMenu() {
   const links = [
     ...projectPages.map(({ path, label }) => ({ href: `/projects/${id}/${path}`, label })),
     { href: "/services", label: "Os meus serviços" },
+    { href: "/", label: "Página inicial" },
   ];
   return (
     <Menu label="Menu" triggerClass={floatingIconClass} trigger={<MenuIcon />}>

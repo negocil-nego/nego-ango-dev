@@ -1,11 +1,11 @@
-import { buttonClass } from "@nego-ango/web-core/button-class";
-import Link from "next/link";
+import { SessionLink } from "../../_site/SessionLink";
+import { siteButton } from "../../_site/site-button";
 import { FlowDemo } from "./flow-demo/FlowDemo";
 
 export function Hero() {
   return (
     <section className="site-hero">
-      <div className="mx-auto max-w-6xl px-4 pb-20 pt-12 sm:px-6 sm:pt-16">
+      <div className="mx-auto max-w-6xl px-4 pb-20 pt-8 sm:px-6 sm:pt-12">
         <h1 className="max-w-4xl text-[2.6rem] font-semibold leading-[1.05] sm:text-6xl lg:text-7xl">
           <span className="block">Desenhe o fluxo.</span>{" "}
           <span className="block">
@@ -18,14 +18,8 @@ export function Hero() {
             React Native e Flutter tratam das telas.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link
-              href="/sign-up"
-              scroll={false}
-              className={`${buttonClass("primary")} h-12 px-6 text-base`}
-            >
-              Criar conta
-            </Link>
-            <a href="#sdks" className={`${buttonClass("secondary")} h-12 px-6 text-base`}>
+            <SessionLink className={siteButton("filled", "large")} />
+            <a href="#sdks" className={siteButton("outlined", "large")}>
               Ver o código
             </a>
           </div>

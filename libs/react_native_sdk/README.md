@@ -81,7 +81,7 @@ const escuro = createTheme({
 | `appBar` | Cabeçalho do bottom sheet |
 | `card` | Serviços e opções |
 | `filledButton`, `outlinedButton` | Botão “Enviar” e botões secundários, com `container` e `text` |
-| `input` | Campos dos formulários |
+| `input` | Campos dos formulários e a pesquisa |
 | `title` | Título de cada tela |
 
 Os temas do SDK são `lightTheme` e `darkTheme`.
@@ -98,11 +98,11 @@ O cabeçalho mostra sempre o logótipo e o nome da plataforma, **Ovikele**, por 
 
 Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. Leia por esta ordem, em `src/`:
 
-1. `types.ts`, `client/`, `dependence.ts` e `validation.ts`: dados, pedidos HTTP, campos dependentes e regras dos campos. São iguais aos do [SDK React](../react_sdk/README.md); se mudar um, mude o outro.
+1. `types.ts`, `client/`, `dependence.ts` e `validation.ts`: dados, pedidos HTTP, campos dependentes e regras dos campos. São iguais aos do [SDK React](../react_sdk/README.md); se mudar um, mude o outro. O `search.ts`, que filtra os serviços pela pesquisa, só existe aqui.
 2. `theme/`: as cores e a escolha entre claro e escuro.
-3. `components/`: as peças visuais, como a marca (`Brand.tsx`), os cartões, um campo, as mensagens e o painel que sobe.
+3. `components/`: as peças visuais, como a marca (`Brand.tsx`), os cartões, o cartão de um serviço (`ServiceCard.tsx`: logótipo em cima e nome por baixo, numa só linha), um campo, as mensagens e o painel que sobe.
 4. `hooks/`: o que tem estado. `useProject` carrega o projecto, `useFormSubmission` trata do envio e `useSheetAnimation` da animação e do gesto de arrastar.
-5. `screens/`: os serviços por grupo, o formulário, e o `FlowContent.tsx`, que decide que tela aparece.
+5. `screens/`: a pesquisa e os serviços por grupo, o formulário, e o `FlowContent.tsx`, que decide que tela aparece.
 6. `Flow.tsx`: guarda o passo em que a pessoa está.
 7. `NegoAngoSheet.tsx`: junta tudo no bottom sheet.
 

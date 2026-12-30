@@ -64,7 +64,7 @@ showNegoAngoFlow(
 | `appBarTheme` | Cabeçalho do bottom sheet |
 | `cardTheme` | Serviços e opções |
 | `filledButtonTheme`, `outlinedButtonTheme` | Botão “Enviar” e botões secundários |
-| `inputDecorationTheme` | Campos dos formulários |
+| `inputDecorationTheme` | Campos dos formulários e a pesquisa |
 | `textTheme` | `titleLarge` nos títulos, `titleMedium` nos grupos, `titleSmall` no nome dos campos |
 
 O `ThemeData` é o do pacote `material_ui`, que substitui o `flutter/material.dart`. Os dois tipos não se misturam. Instale-o com `flutter pub add material_ui` e, se a aplicação ainda usa o antigo, importe-o com `as mui`.
@@ -83,11 +83,11 @@ Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. Leia por esta 
 
 1. `models/`: a forma dos dados que vêm do backend.
 2. `client/`: os dois pedidos HTTP e a tradução dos erros.
-3. `dependence.dart` e `validation.dart`: que campos já se podem preencher, com que opções, e as regras de cada valor.
+3. `dependence.dart` e `validation.dart`: que campos já se podem preencher, com que opções, e as regras de cada valor. O `search.dart` filtra os serviços pela pesquisa.
 4. `theme/`: o `ThemeData` claro e o escuro, com as cores, os botões e os campos em ficheiros separados.
-5. `widgets/`: as peças visuais, como os cartões, o cabeçalho, a marca (`brand.dart`) e as mensagens.
+5. `widgets/`: as peças visuais, como os cartões (nos serviços, logótipo em cima e nome por baixo, numa só linha), o cabeçalho, a marca (`brand.dart`) e as mensagens.
 6. `form/`: o formulário. O `form_screen_state.dart` guarda o que está preenchido e faz o envio.
-7. `screens/`: os serviços por grupo, e o `flow_content.dart`, que decide que tela aparece.
+7. `screens/`: a pesquisa e os serviços por grupo, e o `flow_content.dart`, que decide que tela aparece.
 8. `flow/`: o `flow_state.dart` carrega o projecto e o `show_flow.dart` abre o bottom sheet.
 
 O contrato com o backend está no [README do SDK React](https://github.com/negocil-nego/nego-ango-dev/blob/main/libs/react_sdk/README.md#contrato-com-o-backend).

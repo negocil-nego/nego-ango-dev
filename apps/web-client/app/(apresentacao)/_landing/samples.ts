@@ -1,5 +1,7 @@
+import type { Tech } from "../../_site/TechIcon";
+
 /** Os exemplos seguem os README dos SDKs em libs. Se um SDK mudar, mude também aqui. */
-export const sdkSamples = [
+export const sdkSamples: { name: Tech; docs: string; code: string }[] = [
   {
     name: "React",
     docs: "/react",

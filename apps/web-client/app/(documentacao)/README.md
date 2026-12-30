@@ -32,4 +32,4 @@ As três páginas explicam a mesma lógica, que começou no `ThemeData` do Flutt
 - **Quando um SDK mudar:** actualize o `samples.ts` e a tabela de opções da página dele, e o README do SDK.
 - **Quando o SDK React Native for publicado no npm:** retire a nota “ainda não está publicado” da página dele. O Flutter já está no [pub.dev](https://pub.dev/packages/nego_ango_flutter) e o React no [npm](https://www.npmjs.com/package/@nego-ango/react).
 - **Nova secção:** acrescente uma `Section` com um `id` e junte-o à lista `sections` do `DocNav.tsx`.
-- **Novo SDK:** crie a pasta com `page.tsx`, junte-o à lista `sdks` do `DocNav.tsx` e ao `matcher` do `proxy.ts`.
+- **Novo SDK:** crie a pasta com `page.tsx`, junte o ícone ao `_site/TechIcon.tsx` e o SDK à lista `sdks` do `DocNav.tsx`, ao `Technologies.tsx` da página inicial e ao `matcher` do `proxy.ts`.

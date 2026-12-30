@@ -60,10 +60,10 @@ function Phone() {
                 {group.services.slice(0, 2).map((service) => (
                   <div
                     key={service.name}
-                    className="flex flex-col items-center gap-2 rounded-xl border border-[#d9dee7] px-1 py-3 text-xs font-medium"
+                    className="flex min-w-0 flex-col items-center gap-2 rounded-xl border border-[#d9dee7] px-1 py-3 text-xs font-medium"
                   >
                     <Logo service={service} className="h-9 w-14" />
-                    {service.name}
+                    <span className="w-full truncate text-center">{service.name}</span>
                   </div>
                 ))}
               </div>

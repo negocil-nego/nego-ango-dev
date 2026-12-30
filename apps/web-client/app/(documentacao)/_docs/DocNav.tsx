@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { TechIcon } from "../../_site/TechIcon";
+import type { Tech } from "../../_site/TechIcon";
 
-const sdks = [
+const sdks: { href: string; label: Tech }[] = [
   { href: "/react", label: "React" },
   { href: "/react-native", label: "React Native" },
   { href: "/flutter", label: "Flutter" },
@@ -24,7 +26,7 @@ const sections = [
 export function DocSidebar() {
   const pathname = usePathname();
   return (
-    <aside className="sticky top-16 hidden max-h-[calc(100dvh-4rem)] w-48 shrink-0 self-start overflow-y-auto py-14 text-sm lg:block">
+    <aside className="sticky top-20 hidden max-h-[calc(100dvh-5rem)] w-48 shrink-0 self-start overflow-y-auto py-14 text-sm lg:block">
       <nav aria-label="SDKs">
         <p className="mb-3 font-semibold">SDKs</p>
         <ul className="border-l border-line">
@@ -33,8 +35,9 @@ export function DocSidebar() {
               <Link
                 href={href}
                 aria-current={pathname === href ? "page" : undefined}
-                className="-ml-px block border-l border-transparent py-1.5 pl-4 text-muted hover:text-ink aria-[current=page]:border-ink aria-[current=page]:font-medium aria-[current=page]:text-ink"
+                className="-ml-px flex items-center gap-2.5 border-l border-transparent py-1.5 pl-4 text-muted hover:text-ink aria-[current=page]:border-ink aria-[current=page]:font-medium aria-[current=page]:text-ink"
               >
+                <TechIcon name={label} />
                 {label}
               </Link>
             </li>
@@ -67,8 +70,9 @@ export function SdkTabs() {
           key={href}
           href={href}
           aria-current={pathname === href ? "page" : undefined}
-          className="-mb-px border-b-2 border-transparent pb-3 font-medium text-muted hover:text-ink aria-[current=page]:border-ink aria-[current=page]:text-ink"
+          className="-mb-px flex items-center gap-2 border-b-2 border-transparent pb-3 font-medium text-muted hover:text-ink aria-[current=page]:border-ink aria-[current=page]:text-ink"
         >
+          <TechIcon name={label} />
           {label}
         </Link>
       ))}

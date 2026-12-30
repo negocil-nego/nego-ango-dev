@@ -5,6 +5,7 @@ import { Closing, SiteFooter } from "./_landing/Closing";
 import { Hero } from "./_landing/Hero";
 import { SdkSection } from "./_landing/SdkSection";
 import { Steps } from "./_landing/Steps";
+import { Technologies } from "./_landing/Technologies";
 
 export const metadata: Metadata = {
   title: "Ovikele: serviços na sua aplicação, sem construir as telas",
@@ -21,6 +22,7 @@ export default function LandingLayout({ children }: { children: React.ReactNode 
     <SiteShell>
       <main>
         <Hero />
+        <Technologies />
         <Steps />
         <SdkSection />
         <Catalog />

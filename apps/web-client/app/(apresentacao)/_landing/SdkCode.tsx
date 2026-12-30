@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Code } from "../../_site/Code";
+import { TechIcon } from "../../_site/TechIcon";
 import { sdkSamples } from "./samples";
 
 export function SdkCode() {
@@ -16,8 +17,9 @@ export function SdkCode() {
             type="button"
             aria-pressed={sample === current}
             onClick={() => setCurrent(sample)}
-            className="-mb-px border-b-2 border-transparent px-3 py-3 text-sm text-muted hover:text-ink aria-pressed:border-accent aria-pressed:text-ink"
+            className="-mb-px flex items-center gap-2 border-b-2 border-transparent px-3 py-3 text-sm text-muted hover:text-ink aria-pressed:border-accent aria-pressed:text-ink"
           >
+            <TechIcon name={sample.name} className="size-4" />
             {sample.name}
           </button>
         ))}

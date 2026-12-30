@@ -45,7 +45,8 @@ export function Phone({
               </span>
             </span>
           </div>
-          <div className="min-h-0 flex-1 overflow-y-auto rounded-t-3xl bg-paper px-4 py-5">
+          {/* Rola sem mostrar a barra, como num telemóvel. */}
+          <div className="min-h-0 flex-1 overflow-y-auto rounded-t-3xl bg-paper px-4 py-5 [scrollbar-width:none]">
             {!selected && <PhoneServices groups={groups} onOpen={onOpen} />}
             {selected && !sent && (
               <PhoneForm key={selected.name} service={selected} onSend={onSend} />
