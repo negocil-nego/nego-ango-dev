@@ -7,6 +7,8 @@ import ende from "./logos/ende.webp";
 import epal from "./logos/epal.webp";
 import epasb from "./logos/epasb.webp";
 import movicel from "./logos/movicel.svg";
+import referencePayment from "./logos/reference-payment.png";
+import statePayment from "./logos/state-payment.png";
 import tvcabo from "./logos/tvcabo.webp";
 import unitelMoney from "./logos/unitel-money.webp";
 import unitel from "./logos/unitel.webp";
@@ -67,4 +69,12 @@ export const television: DemoGroup = {
   ],
 };
 
-export const allGroups = [payments, publicServices, telecom, television];
+export const generalPayments: DemoGroup = {
+  name: "Pagamentos",
+  services: [
+    { name: "Pagamento por referência", logo: referencePayment },
+    { name: "Pagamento ao Estado", logo: statePayment },
+  ],
+};
+
+export const allGroups = [payments, publicServices, telecom, television, generalPayments];

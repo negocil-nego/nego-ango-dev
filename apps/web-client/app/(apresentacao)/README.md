@@ -59,7 +59,7 @@ As contas dos clientes estão no Firebase, que guarda as senhas e envia os email
 
 1. `lib/firebase.ts` fala com o Firebase e devolve a pessoa (`User`).
 2. `_auth/session.ts` pede-lhe o `idToken`, um texto assinado que diz quem é a pessoa, e envia-o para `/api/session/firebase`, no próprio Next.js.
-3. O Next.js passa-o ao backend, que confirma a assinatura e cria a conta na primeira vez. Veja o [README de `auth`](../../../backend/src/main/java/com/negocil/ango/dev/auth/README.md).
+3. O Next.js passa-o ao backend, que confirma a assinatura e cria a conta na primeira vez. Veja o [README de `auth`](../../../backend/src/main/java/com/negocil/ango/dev/common/auth/README.md).
 4. O Next.js guarda a sessão num cookie `httpOnly`.
 
 As contas criadas antes do Firebase têm a senha no backend. Por isso, quando o Firebase não reconhece o email e a senha, o `login-form.tsx` tenta o backend. Estas contas não recebem o email de recuperação. Quem perdeu a senha cria conta com o mesmo email e fica com os projectos que já tinha.

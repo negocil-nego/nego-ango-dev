@@ -30,6 +30,11 @@
             "id": "auto",
             "uuid": "c9bf9e57-1685-4c89-bafb-ff5af830be8a",
             "name": "TV e Streaming"
+        },
+        {
+            "id": "auto",
+            "uuid": "525293b3-0b31-4795-bab2-e18757a10ecf",
+            "name": "Pagamentos"
         }
     ],
     "forms": [
@@ -38,6 +43,12 @@
             "uuid": "01a2c250-a907-7189-9c7a-9762f13d45cd",
             "name": "Pagamento Referência",
             "key": "REFERENCE_PAYMENT"
+        },
+        {
+            "id": 2,
+            "uuid": "cb5bda45-80df-4aec-84ab-2c899faac1f8",
+            "name": "Referência e Valor",
+            "key": "REFERENCE_AMOUNT"
         }
     ],
     "forms-input": [
@@ -69,6 +80,26 @@
             "key": "value",
             "order": 3,
             "type": "number",
+            "required": true
+        },
+        {
+            "id": "auto",
+            "uuid": "921df53b-e358-42b2-ab84-84c1a88e6b15",
+            "formId": 2,
+            "name": "Referência",
+            "key": "reference",
+            "order": 1,
+            "type": "text",
+            "required": true
+        },
+        {
+            "id": "auto",
+            "uuid": "1b9f3511-86e1-4734-8f81-3ba2277ea7b2",
+            "formId": 2,
+            "name": "Valor",
+            "key": "value",
+            "order": 2,
+            "type": "amount",
             "required": true
         }
     ]

@@ -65,7 +65,7 @@ A pré-visualização usa o `FlowView` do [SDK React](../../libs/react_sdk/READM
 
 Cada serviço ligado tem dois botões no cartão do grupo: o do documento e o de retirar. Enquanto o contrato não for aprovado no `web-admin`, o cartão mostra “Modo de teste” e os SDKs não deixam concluir a operação. A pré-visualização mostra o mesmo.
 
-Na primeira publicação aparece “Quem está a publicar?”. As regras estão no [`publisher`](../../apps/backend/src/main/java/com/negocil/ango/dev/publisher/README.md) do backend, que as verifica sempre.
+Na primeira publicação aparece “Quem está a publicar?”. As regras estão no [`publisher`](../../apps/backend/src/main/java/com/negocil/ango/dev/common/publisher/README.md) do backend, que as verifica sempre.
 
 ## O botão SDKs
 

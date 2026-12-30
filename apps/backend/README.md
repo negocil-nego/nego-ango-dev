@@ -26,20 +26,46 @@ Os testes criam um PostgreSQL e um Kafka próprios em Docker, por isso não toca
 
 ## Como o código está organizado
 
-Cada pasta trata de um assunto e tem o seu README. Sugestão de ordem de estudo:
+O backend é um só programa, dividido em três pastas em `src/main/java/com/negocil/ango/dev`:
 
-1. [`common`](src/main/java/com/negocil/ango/dev/common/README.md): peças usadas por todos, como erros e geração de segredos.
-2. [`config`](src/main/java/com/negocil/ango/dev/config/README.md): segurança, propriedades e carregamento do seed.
-3. [`auth`](src/main/java/com/negocil/ango/dev/auth/README.md): contas, entrada e perfis.
-4. [`catalog`](src/main/java/com/negocil/ango/dev/catalog/README.md): grupos, serviços, formulários e aprovação.
-5. [`project`](src/main/java/com/negocil/ango/dev/project/README.md): projectos, fluxo, publicação e credenciais.
-6. [`submission`](src/main/java/com/negocil/ango/dev/submission/README.md): o que os SDKs chamam.
-7. [`webhook`](src/main/java/com/negocil/ango/dev/webhook/README.md): Kafka e entrega ao sistema do cliente.
-8. [`audit`](src/main/java/com/negocil/ango/dev/audit/README.md): registo do que os administradores alteram.
-9. [`document`](src/main/java/com/negocil/ango/dev/document/README.md): ficheiros enviados e os seus links curtos.
-10. [`publisher`](src/main/java/com/negocil/ango/dev/publisher/README.md): quem publica, contratos e modo de teste.
+| Pasta | O que tem |
+| --- | --- |
+| [`admin`](src/main/java/com/negocil/ango/dev/admin/README.md) | Tudo o que só o painel de administração usa |
+| [`client`](src/main/java/com/negocil/ango/dev/client/README.md) | Tudo o que só a aplicação dos clientes e os SDKs usam |
+| [`common`](src/main/java/com/negocil/ango/dev/common/README.md) | O que os dois partilham |
 
-Dentro de cada pasta, os nomes dizem o papel de cada classe:
+```text
+admin ──> common <── client
+```
+
+As setas mostram quem pode usar quem. O `admin` e o `client` não se conhecem, e o `common` não conhece nenhum dos dois. O `ModuleBoundariesTests` falha se alguém quebrar esta regra.
+
+O mesmo assunto tem o mesmo nome nas três pastas. Nos contratos, por exemplo, `common/publisher` tem a tabela, `client/publisher` recebe o documento e `admin/publisher` aprova-o.
+
+### Ficar só com o backend do admin
+
+Apague estas duas pastas e mais nada:
+
+1. `src/main/java/com/negocil/ango/dev/client`
+2. `src/test/java/com/negocil/ango/dev/client`
+
+Os testes que sobram confirmam que o admin continua a arrancar e a responder. As migrações ficam todas, porque a base de dados tem um só histórico.
+
+### Por onde começar a estudar
+
+1. [`common/core`](src/main/java/com/negocil/ango/dev/common/core/README.md): erros e geração de segredos.
+2. [`common/config`](src/main/java/com/negocil/ango/dev/common/config/README.md): segurança e propriedades.
+3. [`common/auth`](src/main/java/com/negocil/ango/dev/common/auth/README.md): contas, entrada e perfis.
+4. [`common/catalog`](src/main/java/com/negocil/ango/dev/common/catalog/README.md): grupos, serviços, formulários e aprovação.
+5. [`client/project`](src/main/java/com/negocil/ango/dev/client/project/README.md): projectos, fluxo, publicação e credenciais.
+6. [`client/sdk`](src/main/java/com/negocil/ango/dev/client/sdk/README.md): o que os SDKs chamam.
+7. [`common/webhook`](src/main/java/com/negocil/ango/dev/common/webhook/README.md): Kafka e entrega ao sistema do cliente.
+8. [`common/document`](src/main/java/com/negocil/ango/dev/common/document/README.md): ficheiros enviados e os seus links curtos.
+9. [`common/publisher`](src/main/java/com/negocil/ango/dev/common/publisher/README.md): quem publica, contratos e modo de teste.
+10. [`admin/seed`](src/main/java/com/negocil/ango/dev/admin/seed/README.md): os dados que entram no arranque.
+11. [`admin/audit`](src/main/java/com/negocil/ango/dev/admin/audit/README.md): registo do que os administradores alteram.
+
+Os nomes dizem o papel de cada classe:
 
 | Nome | Papel |
 | --- | --- |
@@ -51,13 +77,13 @@ Dentro de cada pasta, os nomes dizem o papel de cada classe:
 
 ## Rotas
 
-| Caminho | Quem pode usar |
-| --- | --- |
-| `/api/auth/**` | Qualquer pessoa: criar conta e entrar |
-| `/api/public/**` | SDKs, com a chave e a senha do projecto |
-| `/api/client/**` | Utilizadores com sessão iniciada |
-| `/api/admin/**` | Só administradores |
-| `/api/d/{código}` | O dono do documento e os administradores |
+| Caminho | Quem pode usar | Pasta |
+| --- | --- | --- |
+| `/api/auth/**` | Qualquer pessoa: criar conta e entrar | `common/auth` (senha) e `client/auth` (Firebase) |
+| `/api/public/**` | SDKs, com a chave e a senha do projecto | `client/sdk` |
+| `/api/client/**` | Utilizadores com sessão iniciada | `client` |
+| `/api/admin/**` | Só administradores | `admin` |
+| `/api/d/{código}` | O dono do documento e os administradores | `common/document` |
 
 As rotas de cliente e de admin levam o cabeçalho `Authorization: Bearer <token>`, com o token devolvido pela entrada.
 

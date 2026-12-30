@@ -1,0 +1,21 @@
+{
+    "services": [
+        {
+            "id": "auto",
+            "uuid": "c44cb78a-1c6b-43f1-9c2d-2caa5d4a264b",
+            "name": "Pagamento ao Estado",
+            "logo": "/logos/state-payment.png",
+            "is_active": true,
+            "value": "STATE_PAYMENT",
+            "groupId": 5,
+            "formIds": [
+                1
+            ]
+        }
+    ],
+    "forms": [
+        {
+            "formKey": "REFERENCE_AMOUNT"
+        }
+    ]
+}
