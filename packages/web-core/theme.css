@@ -1,37 +1,37 @@
-/* Cores partilhadas pelo web-client e pelo web-admin. */
+/*
+ * Cores da Ovikele: amarelo, preto e azul muito claro. O web-admin usa-as tal como estão; o web-client
+ * tem outras, com os mesmos nomes, em app/_site/styles/colors.css.
+ */
 :root {
-  --paper: #f5f6f3;
+  --paper: #f3f7fd;
   --surface: #ffffff;
-  --ink: #17211c;
-  --muted: #5d6a63;
-  --line: #d9ded9;
-  --accent: #0d6b4d;
-  --accent-ink: #ffffff;
-  --accent-soft: #e2f0ea;
-  /* Texto na cor principal. À parte, porque um amarelo serve para botões mas não se lê. */
-  --link: #0d6b4d;
-  --signal: #c8641b;
+  --ink: #141518;
+  --muted: #565d69;
+  --line: #d9dee7;
+  --accent: #f5c400;
+  --accent-ink: #141518;
+  --accent-soft: #eceff5;
+  /* Texto na cor principal. À parte, porque o amarelo serve para botões mas não se lê sobre branco. */
+  --link: #805800;
+  --signal: #c48800;
   --danger: #b3261e;
   --danger-soft: #fbe9e7;
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #101512;
-    --surface: #18201c;
-    --ink: #e8eeea;
-    --muted: #9aa8a0;
-    --line: #2c3831;
-    --accent: #4cc498;
-    --accent-ink: #07251a;
-    --accent-soft: #17352a;
-    --link: #4cc498;
-    --signal: #f0a060;
-    --danger: #ff8a80;
-    --danger-soft: #3b1d1b;
-    color-scheme: dark;
-  }
+/* Claro por omissão. O modo escuro é uma escolha da pessoa, que o ui/theme.ts guarda. */
+:root[data-theme="dark"] {
+  --paper: #0e0f12;
+  --surface: #1b1d22;
+  --ink: #f8f9fb;
+  --muted: #a7abb3;
+  --line: #33373f;
+  --accent-soft: #2b2f36;
+  --link: #f5c400;
+  --signal: #f5c400;
+  --danger: #ff9c8f;
+  --danger-soft: #43211d;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -75,6 +75,6 @@ select:not(:disabled) {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--link);
   outline-offset: 2px;
 }

@@ -3,7 +3,8 @@ package com.negocil.ango.dev.client;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.negocil.ango.dev.client.auth.FirebaseTokenVerifier.FirebaseAccount;
-import com.negocil.ango.dev.common.auth.Role;
+import com.negocil.ango.dev.common.auth.AdminRole;
+import com.negocil.ango.dev.common.auth.AdminRoleRepository;
 import com.negocil.ango.dev.common.auth.User;
 import com.negocil.ango.dev.common.auth.UserRepository;
 import java.util.Map;
@@ -21,11 +22,16 @@ class FirebaseSignInTests extends IntegrationTest {
 	private UserRepository users;
 
 	@Autowired
+	private AdminRoleRepository roles;
+
+	@Autowired
 	private PasswordEncoder passwordEncoder;
 
-	private void oldAccount(String username, Role role) {
-		users.save(new User(UUID.randomUUID(), "Conta antiga", username, username + "@example.com", null,
-				passwordEncoder.encode("senha-comprida"), role));
+	private void oldAccount(String username, AdminRole role) {
+		User user = new User(UUID.randomUUID(), "Conta antiga", username, username + "@example.com", null,
+				passwordEncoder.encode("senha-comprida"));
+		user.changeAccess(role, true);
+		users.save(user);
 	}
 
 	private void login(String email, String password, int expectedStatus) {
@@ -61,7 +67,7 @@ class FirebaseSignInTests extends IntegrationTest {
 
 	@Test
 	void anOldAccountKeepsItsDataAndLosesTheOldPassword() {
-		oldAccount("ze", Role.CLIENT);
+		oldAccount("ze", null);
 		login("ZE@example.com", "outra-senha", 401);
 		login("ZE@example.com", "senha-comprida", 200);
 
@@ -72,7 +78,7 @@ class FirebaseSignInTests extends IntegrationTest {
 
 	@Test
 	void anAdministratorKeepsThePasswordOfThePanel() {
-		oldAccount("chefe", Role.ADMIN);
+		oldAccount("chefe", roles.findByFullAccessTrue());
 		signIn(new FirebaseAccount("uid-6", "chefe@example.com", "Chefe"), 409);
 		login("chefe@example.com", "senha-comprida", 200);
 	}

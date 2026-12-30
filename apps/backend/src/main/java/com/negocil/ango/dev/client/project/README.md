@@ -8,6 +8,8 @@ Os projectos que os utilizadores criam no `web-client`. As tabelas `Project` e `
 2. Ao publicar, o `ProjectPublication` confirma que o dono já disse se é pessoa ou empresa ([`publisher`](../../common/publisher/README.md)). Depois pede ao `FlowRules` que valide o desenho e o converta em `FlowContent`, que só tem o que os SDKs precisam.
 3. O resultado fica numa `FlowVersion`, que nunca muda. Mexer no rascunho não afecta as aplicações até nova publicação.
 
+A primeira publicação põe o projecto à espera da aprovação do administrador. Até lá, os serviços ficam em modo de teste. Os estados estão no [`publisher`](../../common/publisher/README.md).
+
 Só entram na publicação os grupos ligados ao início do fluxo, ordenados de cima para baixo.
 
 ## Gravações em simultâneo

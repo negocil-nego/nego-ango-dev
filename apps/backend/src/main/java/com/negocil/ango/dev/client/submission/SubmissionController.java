@@ -3,51 +3,53 @@ package com.negocil.ango.dev.client.submission;
 import com.negocil.ango.dev.client.project.ProjectService;
 import com.negocil.ango.dev.common.auth.User;
 import com.negocil.ango.dev.common.core.PageResponse;
-import com.negocil.ango.dev.common.submission.Submission;
 import com.negocil.ango.dev.common.webhook.DeliveryStatus;
-import com.negocil.ango.dev.common.webhook.WebhookDelivery;
-import com.negocil.ango.dev.common.webhook.WebhookDeliveryRepository;
 import java.time.Instant;
-import java.util.Map;
 import java.util.UUID;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-public class SubmissionController {
+@RequestMapping("/api/client/projects/{id}/submissions")
+class SubmissionController {
+
+	private static final int PAGE_SIZE = 25;
 
 	private final ProjectService projects;
 
-	private final WebhookDeliveryRepository deliveries;
+	private final SubmissionSearchRepository submissions;
 
-	public SubmissionController(ProjectService projects, WebhookDeliveryRepository deliveries) {
+	private final SubmissionTotals totals;
+
+	SubmissionController(ProjectService projects, SubmissionSearchRepository submissions, SubmissionTotals totals) {
 		this.projects = projects;
-		this.deliveries = deliveries;
+		this.submissions = submissions;
+		this.totals = totals;
 	}
 
-	public record SubmissionRow(UUID id, String serviceName, String formName, Map<String, String> values,
-			Map<String, String> metadata, Instant createdAt, DeliveryStatus webhookStatus, int webhookAttempts,
-			String webhookError) {
-
-		static SubmissionRow of(WebhookDelivery delivery) {
-			Submission submission = delivery.getSubmission();
-			return new SubmissionRow(submission.getUuid(), submission.getServiceName(), submission.getFormName(),
-					submission.getFormValues(), submission.getMetadata(), submission.getCreatedAt(),
-					delivery.getStatus(), delivery.getAttempts(), delivery.getLastError());
-		}
-
-	}
-
-	@GetMapping("/api/client/projects/{id}/submissions")
+	/** As mais recentes aparecem primeiro. Cada filtro que não vier no pedido fica de fora. */
+	@GetMapping
 	PageResponse<SubmissionRow> list(@AuthenticationPrincipal User user, @PathVariable UUID id,
+			@RequestParam(defaultValue = "") String search, @RequestParam(required = false) DeliveryStatus status,
+			@RequestParam(required = false) UUID service, @RequestParam(required = false) Instant from,
 			@RequestParam(defaultValue = "0") int page) {
+		SubmissionFilter filter = new SubmissionFilter(projects.find(user, id), search.strip(), status, service, from);
 		return PageResponse.of(
-				deliveries.findByProject(projects.find(user, id), PageRequest.of(Math.max(page, 0), 25)),
+				submissions.findAll(filter.toSpecification(),
+						PageRequest.of(Math.max(page, 0), PAGE_SIZE, Sort.by("submission.id").descending())),
 				SubmissionRow::of);
+	}
+
+	/** Os números do projecto inteiro, sem filtros. */
+	@GetMapping("/summary")
+	SubmissionSummary summary(@AuthenticationPrincipal User user, @PathVariable UUID id) {
+		return totals.of(projects.find(user, id));
 	}
 
 }

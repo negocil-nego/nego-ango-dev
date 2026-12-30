@@ -3,7 +3,7 @@ import { DetailPage } from "../../../_panel/DetailPage";
 
 export default function SubmissionsPage() {
   return (
-    <DetailPage>
+    <DetailPage wide>
       <Submissions />
     </DetailPage>
   );

@@ -8,6 +8,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 import com.negocil.ango.dev.admin.catalog.PlatformCatalog;
+import com.negocil.ango.dev.common.auth.AdminRoleRepository;
 import com.negocil.ango.dev.common.auth.UserRepository;
 import com.negocil.ango.dev.common.catalog.FormTemplateRepository;
 import com.negocil.ango.dev.common.catalog.ServiceGroup;
@@ -32,6 +33,7 @@ class SeedLoaderTests {
 				new AngoProperties.Limits(10, 60, 20, 60, 120),
 				new AngoProperties.Firebase("project", "bucket", "conta.json"));
 		UserRepository users = mock(UserRepository.class);
+		AdminRoleRepository roles = mock(AdminRoleRepository.class);
 		ServiceGroupRepository groups = mock(ServiceGroupRepository.class);
 		FormTemplateRepository forms = mock(FormTemplateRepository.class);
 		PlatformCatalog catalog = mock(PlatformCatalog.class);
@@ -42,7 +44,7 @@ class SeedLoaderTests {
 
 		SeedFiles files = new SeedFiles(JsonMapper.builder().build());
 		int services = files.read().categories().stream().mapToInt((seed) -> seed.services().size()).sum();
-		SeedLoader loader = new SeedLoader(properties, users, new CatalogSeeder(groups, forms, catalog),
+		SeedLoader loader = new SeedLoader(properties, users, roles, new CatalogSeeder(groups, forms, catalog),
 				encoder, files);
 		loader.run(new DefaultApplicationArguments());
 

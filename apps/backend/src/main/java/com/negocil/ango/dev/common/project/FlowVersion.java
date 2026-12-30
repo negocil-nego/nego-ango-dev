@@ -39,6 +39,10 @@ public class FlowVersion extends BaseEntity {
 		this.content = content;
 	}
 
+	public Project getProject() {
+		return project;
+	}
+
 	public int getNumber() {
 		return number;
 	}

@@ -11,7 +11,7 @@ O backend da aplicação dos clientes (`web-client`) e dos SDKs.
 | [`project`](project/README.md) | Projectos, fluxo, publicação e credenciais | `/api/client/projects` |
 | `publisher` | Enviar os dados de quem publica e os contratos | `/api/client/profile`, `/api/client/contracts` |
 | [`sdk`](sdk/README.md) | O que os SDKs chamam | `/api/public/projects` |
-| `submission` | Ver os pedidos recebidos num projecto | `/api/client/projects/{id}/submissions` |
+| [`submission`](submission/README.md) | Ver, procurar e contar os pedidos recebidos num projecto | `/api/client/projects/{id}/submissions` |
 
 As rotas dos SDKs estão aqui porque servem as aplicações dos clientes. O administrador não as usa.
 

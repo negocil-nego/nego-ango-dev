@@ -8,6 +8,7 @@
     "./server": "./src/server/index.ts",
     "./brand": "./src/ui/Brand.tsx",
     "./button-class": "./src/ui/button-class.ts",
+    "./theme": "./src/ui/theme.ts",
     "./theme.css": "./theme.css"
   },
   "scripts": {

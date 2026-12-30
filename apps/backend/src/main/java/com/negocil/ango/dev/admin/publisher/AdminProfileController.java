@@ -2,6 +2,8 @@ package com.negocil.ango.dev.admin.publisher;
 
 import com.negocil.ango.dev.admin.audit.AuditAction;
 import com.negocil.ango.dev.admin.audit.AuditLog;
+import com.negocil.ango.dev.admin.config.Requires;
+import com.negocil.ango.dev.common.auth.Permission;
 import com.negocil.ango.dev.common.auth.User;
 import com.negocil.ango.dev.common.core.PageResponse;
 import com.negocil.ango.dev.common.publisher.ProfileResponse;
@@ -33,18 +35,21 @@ class AdminProfileController {
 	}
 
 	@GetMapping
+	@Requires(Permission.DOCUMENTS_VIEW)
 	PageResponse<ProfileResponse> profiles(@RequestParam(defaultValue = "IN_REVIEW") ReviewStatus status,
 			@RequestParam(defaultValue = "0") int page) {
 		return PageResponse.of(profiles.list(status, ReviewAnswer.oldestFirst(page)), Function.identity());
 	}
 
 	@PostMapping("/{id}/approve")
+	@Requires(Permission.DOCUMENTS_MANAGE)
 	ProfileResponse approveProfile(@AuthenticationPrincipal User admin, @PathVariable UUID id,
 			@RequestBody ReviewAnswer.Approval request) {
 		return recorded(admin, AuditAction.PROFILE_APPROVED, profiles.approve(admin, id, request.revision()));
 	}
 
 	@PostMapping("/{id}/reject")
+	@Requires(Permission.DOCUMENTS_MANAGE)
 	ProfileResponse rejectProfile(@AuthenticationPrincipal User admin, @PathVariable UUID id,
 			@Valid @RequestBody ReviewAnswer.Rejection request) {
 		return recorded(admin, AuditAction.PROFILE_REJECTED,

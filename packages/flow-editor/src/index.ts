@@ -8,6 +8,6 @@ export { ProjectList } from "./projects/ProjectList";
 export { ProjectNav } from "./projects/ProjectNav";
 export { ProjectSettings } from "./projects/ProjectSettings";
 export { ProjectSwitcher } from "./projects/ProjectSwitcher";
-export { Submissions } from "./projects/Submissions";
+export { Submissions } from "./submissions/Submissions";
 export { Profile } from "./publisher/Profile";
 export { guardNavigation } from "./projects/unsaved";

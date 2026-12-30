@@ -43,7 +43,7 @@ export function ContractDialog({ service, contract, onSent, onClose }: ContractD
           deixa concluir a operação.
         </p>
         {contract && (
-          <ReviewNotice review={contract} approved="Contrato aprovado. O serviço está activo." />
+          <ReviewNotice review={contract} approved="Contrato aprovado." />
         )}
         <FileField
           label="Documento do contrato"

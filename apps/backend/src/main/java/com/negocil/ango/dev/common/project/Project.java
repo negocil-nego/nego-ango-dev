@@ -29,6 +29,8 @@ public class Project extends OwnedEntity {
 
 	private SdkAccess sdk = new SdkAccess();
 
+	private ProjectReview review = new ProjectReview();
+
 	private Instant deletedAt;
 
 	protected Project() {
@@ -53,6 +55,11 @@ public class Project extends OwnedEntity {
 		}
 		draft = graph;
 		draftRevision++;
+	}
+
+	/** Uma versão nova foi publicada: se faltar a aprovação, o projecto entra em análise. */
+	public void submitForReview() {
+		review.submit(getOwner());
 	}
 
 	public void renewWebhookSecret() {
@@ -90,6 +97,10 @@ public class Project extends OwnedEntity {
 
 	public int getDraftRevision() {
 		return draftRevision;
+	}
+
+	public ProjectReview getReview() {
+		return review;
 	}
 
 	public SdkAccess getSdk() {

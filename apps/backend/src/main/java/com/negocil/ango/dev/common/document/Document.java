@@ -1,7 +1,7 @@
 package com.negocil.ango.dev.common.document;
 
 import com.negocil.ango.dev.common.auth.OwnedEntity;
-import com.negocil.ango.dev.common.auth.Role;
+import com.negocil.ango.dev.common.auth.Permission;
 import com.negocil.ango.dev.common.auth.User;
 import com.negocil.ango.dev.common.core.Tokens;
 import jakarta.persistence.Entity;
@@ -34,8 +34,9 @@ public class Document extends OwnedEntity {
 		this.size = size;
 	}
 
+	/** O dono e os administradores que vêem documentos, na página deles ou na de um projecto. */
 	boolean canBeReadBy(User user) {
-		return user.getRole() == Role.ADMIN || isOwnedBy(user);
+		return isOwnedBy(user) || user.can(Permission.DOCUMENTS_VIEW) || user.can(Permission.PROJECTS_VIEW);
 	}
 
 	public String getCode() {

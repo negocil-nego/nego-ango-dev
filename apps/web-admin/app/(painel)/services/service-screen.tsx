@@ -14,11 +14,13 @@ import {
 } from "@nego-ango/web-core";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
+import { usePermissions } from "../_shell/use-permissions";
 
 /** Cria ou altera um serviço da plataforma, que fica logo aprovado. */
 export function ServiceScreen() {
   const { id } = useParams<{ id?: string }>();
   const router = useRouter();
+  const canManage = usePermissions().can("SERVICES_MANAGE");
   const services = useApi<Service[]>("/admin/services");
   const groups = useApi<ServiceGroup[]>("/admin/groups");
   const forms = useApi<FormDefinition[]>("/admin/forms");
@@ -52,6 +54,7 @@ export function ServiceScreen() {
           service={service}
           groups={groups.data}
           templates={forms.data}
+          readOnly={!canManage}
           onSave={save}
           preview={({ name, logo, forms }) => <FormPreview name={name} logo={logo} forms={forms} />}
         />

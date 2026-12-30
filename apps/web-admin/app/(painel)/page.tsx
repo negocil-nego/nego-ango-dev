@@ -1,10 +1,10 @@
 import { PageBody } from "@nego-ango/web-core";
-import { Reviews } from "./reviews";
+import { Dashboard } from "./_dashboard/dashboard";
 
-export default function ReviewsPage() {
+export default function DashboardPage() {
   return (
-    <PageBody>
-      <Reviews />
+    <PageBody wide>
+      <Dashboard />
     </PageBody>
   );
 }

@@ -5,9 +5,12 @@ O backend do painel de administração (`web-admin`). Todas as rotas começam po
 | Pasta | O que faz |
 | --- | --- |
 | [`audit`](audit/README.md) | Regista o que cada administrador altera |
-| `auth` | Lista as contas, muda o perfil e desactiva |
+| `overview` | Os números da página inicial do painel, numa só resposta |
+| [`project`](project/README.md) | Mostra os projectos de todas as contas, e aprova ou recusa |
+| [`auth`](auth/README.md) | Lista e cria contas, muda o cargo e desactiva |
+| [`role`](role/README.md) | Os cargos e as permissões de cada um |
 | `catalog` | Gere grupos, formulários e serviços, e aprova os serviços dos clientes |
-| `config` | Limite de pedidos por minuto nas rotas dos documentos |
+| `config` | Confirma a permissão de cada rota (`AdminAccess`) e limita os pedidos nas rotas dos documentos |
 | `publisher` | Aprova ou recusa contratos e dados de quem publica |
 | [`seed`](seed/README.md) | Cria o administrador e o catálogo quando o backend arranca |
 | `webhook` | Mostra as entregas que falharam e volta a enviá-las |

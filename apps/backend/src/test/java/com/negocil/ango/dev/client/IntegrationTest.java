@@ -57,7 +57,7 @@ abstract class IntegrationTest extends DocumentTest {
 								service.get("forms"))))));
 	}
 
-	/** Cria um projecto publicado, com o serviço já autorizado, e devolve o seu id e os cabeçalhos com as credenciais. */
+	/** Cria um projecto publicado, com o projecto e o serviço já aprovados, e devolve o seu id e os cabeçalhos com as credenciais. */
 	PublishedProject publishProject(String token, JsonNode service, String webhookUrl) {
 		JsonNode created = call(HttpMethod.POST, "/api/client/projects", token, Map.of("name", "Loja"), 201);
 		String id = created.get("id").asString();
@@ -69,10 +69,17 @@ abstract class IntegrationTest extends DocumentTest {
 		submitProfile(token);
 		call(HttpMethod.POST, path + "/publish", token, null, 200);
 		approve("contracts", submitContract(token, service), 200);
+		answerProject(id, "approve", null, 200);
 		JsonNode credential = created.get("credential");
 		return new PublishedProject(id, project.get("sdkId").asString(), project.get("webhookSecret").asString(),
 				Map.of("X-Api-Key", credential.get("apiKey").asString(), "X-Api-Password",
 						credential.get("apiPassword").asString()));
+	}
+
+	/** A resposta do administrador ao projecto: approve ou reject. */
+	JsonNode answerProject(String id, String answer, String reason, int expectedStatus) {
+		return call(HttpMethod.POST, "/api/admin/projects/" + id + "/" + answer, adminToken(),
+				(reason != null) ? Map.of("reason", reason) : null, expectedStatus);
 	}
 
 	Map<String, Object> serviceRequest(String token, String name) {

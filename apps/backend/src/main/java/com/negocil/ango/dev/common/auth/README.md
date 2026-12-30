@@ -30,4 +30,6 @@ As contas de administração não se juntam, porque o painel de administração 
 
 ## Perfis
 
-Há dois perfis em `Role`: `CLIENT`, atribuído a quem cria conta, e `ADMIN`. O `AdminUserController`, em `admin/auth`, permite ao administrador mudar o perfil ou desactivar contas, excepto a sua.
+Há dois perfis em `Role`: `CLIENT`, atribuído a quem cria conta, e `ADMIN`. Uma conta `ADMIN` tem sempre um cargo, o `AdminRole`, e é ele que diz que `Permission` a pessoa tem. A conta guarda isto no `UserAccess`, e `user.can(...)` responde se pode fazer algo.
+
+As tabelas estão aqui porque a segurança dos dois lados as usa. A gestão está em [`admin/role`](../../admin/role/README.md) e em [`admin/auth`](../../admin/auth/README.md).

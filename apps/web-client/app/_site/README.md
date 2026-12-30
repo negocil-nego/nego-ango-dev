@@ -19,7 +19,7 @@ O que a página inicial, a documentação e o painel partilham: letra, cores e m
 | `styles/pages.css`, `board.css` e `auth.css` | O estilo das páginas, do editor em miniatura e da janela de entrada |
 | `ThemeToggle.tsx` | O botão que troca de modo |
 | `ThemeRoot.tsx` | O elemento `.site`, com a letra e as cores. Aplica o modo guardado antes de a página aparecer |
-| `theme.ts` | Lê e guarda a escolha da pessoa |
+| `theme.ts` | Lê e guarda a escolha da pessoa. O código está no `web-core`, porque o `web-admin` usa o mesmo |
 | `Code.tsx` | Realce dos exemplos de código |
 
 ## Os botões

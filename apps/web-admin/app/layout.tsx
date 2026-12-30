@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "./status.css";
+import { ThemeSync } from "./theme-sync";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,8 +24,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="pt"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      // O modo escuro é aplicado antes de o React arrancar.
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <ThemeSync />
+        {children}
+      </body>
     </html>
   );
 }

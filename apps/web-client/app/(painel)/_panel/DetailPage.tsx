@@ -2,10 +2,11 @@ import { Loading, PageBody, floatingClass } from "@nego-ango/web-core";
 import Link from "next/link";
 import { Suspense } from "react";
 import type { ReactNode } from "react";
+import { AccountMenu } from "./AccountMenu";
 import { HomeLink } from "./HomeLink";
 
-/** Páginas abertas a partir do menu. Só têm o caminho de volta para o quadro. */
-export function DetailPage({ children }: { children: ReactNode }) {
+/** Páginas abertas a partir do menu. Têm o caminho de volta para o quadro e o menu do avatar. */
+export function DetailPage({ wide, children }: { wide?: boolean; children: ReactNode }) {
   return (
     <>
       <header className="flex items-center gap-3 p-4">
@@ -13,8 +14,11 @@ export function DetailPage({ children }: { children: ReactNode }) {
         <Link href="/dashboard" className={floatingClass}>
           <span aria-hidden>←</span> Voltar ao quadro
         </Link>
+        <div className="ml-auto">
+          <AccountMenu />
+        </div>
       </header>
-      <PageBody>
+      <PageBody wide={wide}>
         <Suspense fallback={<Loading />}>{children}</Suspense>
       </PageBody>
     </>

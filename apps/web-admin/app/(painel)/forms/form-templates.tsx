@@ -12,10 +12,12 @@ import {
   useApi,
 } from "@nego-ango/web-core";
 import { useState } from "react";
+import { usePermissions } from "../_shell/use-permissions";
 import { TemplateCard } from "./template-card";
 
 export function FormTemplates() {
   const { data: forms, error, mutate } = useApi<FormDefinition[]>("/admin/forms");
+  const canManage = usePermissions().can("FORMS_MANAGE");
   const [creating, setCreating] = useState<FormDefinition | null>(null);
 
   return (
@@ -24,13 +26,15 @@ export function FormTemplates() {
         title="Formulários base"
         description="Modelos que se copiam para os serviços. Alterar um modelo não muda os serviços que já o usam."
         actions={
-          <Button
-            variant="primary"
-            disabled={creating !== null}
-            onClick={() => setCreating(newForm(""))}
-          >
-            Novo formulário
-          </Button>
+          canManage && (
+            <Button
+              variant="primary"
+              disabled={creating !== null}
+              onClick={() => setCreating(newForm(""))}
+            >
+              Novo formulário
+            </Button>
+          )
         }
       />
       {error && <Notice>{errorMessage(error)}</Notice>}
@@ -49,7 +53,12 @@ export function FormTemplates() {
           />
         )}
         {forms?.map((form) => (
-          <TemplateCard key={form.id} initial={form} onDone={async () => void (await mutate())} />
+          <TemplateCard
+            key={form.id}
+            initial={form}
+            readOnly={!canManage}
+            onDone={async () => void (await mutate())}
+          />
         ))}
       </div>
     </>

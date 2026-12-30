@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 
 /** Aspecto de cada opção, para ligações e botões. */
 export const menuItemClass =
-  "flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm hover:bg-accent-soft aria-[current=true]:font-semibold";
+  "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm hover:bg-accent-soft aria-[current=true]:font-semibold";
 
 interface MenuProps {
   /** O que se vê no botão. */
@@ -69,7 +69,7 @@ export function Menu({
       {open && (
         <div
           onClick={() => setOpen(false)}
-          className={`absolute top-full z-20 mt-1 max-h-[70dvh] w-60 overflow-y-auto rounded-2xl border border-line bg-surface p-1.5 shadow-lg ${align === "right" ? "right-0" : "left-0"}`}
+          className={`absolute top-full z-20 mt-1 max-h-[80dvh] w-64 overflow-y-auto rounded-2xl border border-line bg-surface p-1.5 shadow-lg ${align === "right" ? "right-0" : "left-0"}`}
         >
           {children}
         </div>

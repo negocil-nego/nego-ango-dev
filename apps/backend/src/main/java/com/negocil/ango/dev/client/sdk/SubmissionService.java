@@ -11,6 +11,7 @@ import com.negocil.ango.dev.common.project.FlowVersion;
 import com.negocil.ango.dev.common.project.Project;
 import com.negocil.ango.dev.common.submission.Submission;
 import com.negocil.ango.dev.common.webhook.WebhookOutbox;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -45,7 +46,7 @@ public class SubmissionService {
 	@Transactional(readOnly = true)
 	public SdkProject publishedProject(Project project) {
 		FlowContent content = onlyAvailable(published(project).getContent());
-		return SdkProject.of(project, content, contracts.authorized(project.getOwner(), content.serviceIds()));
+		return SdkProject.of(project, content, authorized(project, content.serviceIds()));
 	}
 
 	public UUID submit(Project project, UUID serviceId, String formId, Map<String, String> values,
@@ -63,7 +64,7 @@ public class SubmissionService {
 			.findFirst()
 			.orElseThrow(() -> ApiException.invalid("Este serviço já não está disponível."));
 		// A garantia está aqui e não no SDK: a aprovação é confirmada em cada envio, a partir do projectId.
-		if (contracts.authorized(project.getOwner(), Set.of(serviceId)).isEmpty()) {
+		if (authorized(project, Set.of(serviceId)).isEmpty()) {
 			throw ApiException.conflict("O serviço \"%s\" está em modo de teste.".formatted(service.name()));
 		}
 		FormDefinition form = service.forms()
@@ -76,6 +77,11 @@ public class SubmissionService {
 				FormRules.checkValues(form, values), metadata, idempotencyKey));
 		outbox.add(submission);
 		return submission.getUuid();
+	}
+
+	/** Um serviço só sai do modo de teste com o projecto aprovado e com o contrato aprovado. */
+	private Set<UUID> authorized(Project project, Collection<UUID> serviceIds) {
+		return project.getReview().isApproved() ? contracts.authorized(project.getOwner(), serviceIds) : Set.of();
 	}
 
 	private FlowVersion published(Project project) {

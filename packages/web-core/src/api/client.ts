@@ -62,11 +62,15 @@ export async function api<T>(path: string, method: Method = "GET", body?: unknow
   }
 }
 
-/** Lê dados e mantém-nos em cache. Um caminho nulo adia a leitura. */
-export function useApi<T>(path: string | null) {
+/**
+ * Lê dados e mantém-nos em cache. Um caminho nulo adia a leitura. Com `keepPreviousData`, os dados
+ * antigos ficam à vista enquanto se lê o caminho novo, para uma tabela não piscar ao filtrar.
+ */
+export function useApi<T>(path: string | null, options?: { keepPreviousData?: boolean }) {
   return useSWR<T, ApiError>(path, (key: string) => api<T>(key), {
     revalidateOnFocus: false,
     shouldRetryOnError: false,
+    ...options,
   });
 }
 

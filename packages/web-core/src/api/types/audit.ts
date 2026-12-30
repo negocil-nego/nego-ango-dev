@@ -15,7 +15,13 @@ export type AuditAction =
   | "CONTRACT_REJECTED"
   | "PROFILE_APPROVED"
   | "PROFILE_REJECTED"
+  | "PROJECT_APPROVED"
+  | "PROJECT_REJECTED"
+  | "USER_CREATED"
   | "USER_ACCESS_CHANGED"
+  | "ROLE_CREATED"
+  | "ROLE_UPDATED"
+  | "ROLE_DELETED"
   | "DELIVERY_RETRIED";
 
 export interface AuditEntry {

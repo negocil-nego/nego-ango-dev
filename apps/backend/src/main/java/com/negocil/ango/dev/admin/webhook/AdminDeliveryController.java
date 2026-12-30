@@ -2,6 +2,8 @@ package com.negocil.ango.dev.admin.webhook;
 
 import com.negocil.ango.dev.admin.audit.AuditAction;
 import com.negocil.ango.dev.admin.audit.AuditLog;
+import com.negocil.ango.dev.admin.config.Requires;
+import com.negocil.ango.dev.common.auth.Permission;
 import com.negocil.ango.dev.common.auth.User;
 import com.negocil.ango.dev.common.core.PageResponse;
 import com.negocil.ango.dev.common.webhook.DeliveryStatus;
@@ -50,6 +52,7 @@ public class AdminDeliveryController {
 	}
 
 	@GetMapping
+	@Requires(Permission.DELIVERIES_VIEW)
 	PageResponse<DeadDelivery> dead(@RequestParam(defaultValue = "0") int page) {
 		return PageResponse.of(deliveries.findByStatusOrderByUpdatedAtDesc(DeliveryStatus.DEAD,
 				PageRequest.of(Math.max(page, 0), 25)), DeadDelivery::of);
@@ -57,6 +60,7 @@ public class AdminDeliveryController {
 
 	@PostMapping("/{id}/retry")
 	@ResponseStatus(HttpStatus.ACCEPTED)
+	@Requires(Permission.DELIVERIES_MANAGE)
 	void retry(@AuthenticationPrincipal User admin, @PathVariable UUID id) {
 		outbox.retry(id);
 		audit.record(admin, AuditAction.DELIVERY_RETRIED, id.toString());

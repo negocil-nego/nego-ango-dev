@@ -2,6 +2,8 @@ package com.negocil.ango.dev.admin.catalog;
 
 import com.negocil.ango.dev.admin.audit.AuditAction;
 import com.negocil.ango.dev.admin.audit.AuditLog;
+import com.negocil.ango.dev.admin.config.Requires;
+import com.negocil.ango.dev.common.auth.Permission;
 import com.negocil.ango.dev.common.auth.User;
 import com.negocil.ango.dev.common.catalog.FormDefinition;
 import com.negocil.ango.dev.common.catalog.FormField;
@@ -45,12 +47,14 @@ public class AdminFormController {
 	}
 
 	@GetMapping
+	@Requires({ Permission.FORMS_VIEW, Permission.SERVICES_VIEW })
 	List<FormDefinition> list() {
 		return forms.findAllByOrderByNameAsc().stream().map(FormTemplate::toDefinition).toList();
 	}
 
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
+	@Requires(Permission.FORMS_MANAGE)
 	FormDefinition create(@AuthenticationPrincipal User admin, @Valid @RequestBody FormRequest request) {
 		FormRules.checkFields(request.name(), request.fields());
 		FormTemplate form = forms.save(new FormTemplate(UUID.randomUUID(), request.name().strip(), request.fields()));
@@ -59,6 +63,7 @@ public class AdminFormController {
 	}
 
 	@PutMapping("/{id}")
+	@Requires(Permission.FORMS_MANAGE)
 	FormDefinition update(@AuthenticationPrincipal User admin, @PathVariable UUID id,
 			@Valid @RequestBody FormRequest request) {
 		FormRules.checkFields(request.name(), request.fields());
@@ -71,6 +76,7 @@ public class AdminFormController {
 
 	@DeleteMapping("/{id}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
+	@Requires(Permission.FORMS_MANAGE)
 	void delete(@AuthenticationPrincipal User admin, @PathVariable UUID id) {
 		FormTemplate form = form(id);
 		forms.delete(form);

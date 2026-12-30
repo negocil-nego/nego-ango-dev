@@ -1,5 +1,7 @@
 package com.negocil.ango.dev.admin.audit;
 
+import com.negocil.ango.dev.admin.config.Requires;
+import com.negocil.ango.dev.common.auth.Permission;
 import com.negocil.ango.dev.common.core.PageResponse;
 import java.time.Instant;
 import java.util.UUID;
@@ -30,6 +32,7 @@ class AdminAuditController {
 	}
 
 	@GetMapping
+	@Requires(Permission.AUDIT_VIEW)
 	PageResponse<AuditResponse> list(@RequestParam(defaultValue = "0") int page) {
 		return PageResponse.of(entries.findAll(PageRequest.of(Math.max(page, 0), 50, Sort.by("id").descending())),
 				AuditResponse::of);

@@ -13,7 +13,8 @@ import {
 import { useState } from "react";
 import type { ReactNode } from "react";
 import { useAction } from "@/lib/use-action";
-import { RejectDialog } from "../reject-dialog";
+import { usePermissions } from "../_shell/use-permissions";
+import { RejectDialog } from "../_ui/reject-dialog";
 import { DocumentCard } from "./document-card";
 import type { Reviewable } from "./document-card";
 
@@ -31,6 +32,7 @@ export function ReviewList<T extends Reviewable>(props: ReviewListProps<T>) {
   const [page, setPage] = useState(0);
   const { data, error, mutate } = useApi<Page<T>>(`${path}?status=${status}&page=${page}`);
   const [rejecting, setRejecting] = useState<T | null>(null);
+  const canAnswer = usePermissions().can("DOCUMENTS_MANAGE");
   const action = useAction();
 
   /** Leva a revisão que está no ecrã, para o backend recusar se o documento já for outro. */
@@ -54,6 +56,7 @@ export function ReviewList<T extends Reviewable>(props: ReviewListProps<T>) {
               item={item}
               title={title(item)}
               subtitle={subtitle(item)}
+              canAnswer={canAnswer}
               busy={action.busy}
               onApprove={() => void answer(item, "approve")}
               onReject={() => setRejecting(item)}

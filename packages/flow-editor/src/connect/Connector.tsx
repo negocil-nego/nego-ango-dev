@@ -6,6 +6,7 @@ import { PreviewDialog } from "../editor/PreviewDialog";
 import { ResultToast } from "../editor/ResultToast";
 import { useDraft } from "../editor/useDraft";
 import { ContractDialog } from "../publisher/ContractDialog";
+import { ProjectReviewNote } from "../publisher/ProjectReviewNote";
 import { isTesting, useContracts } from "../publisher/useContracts";
 import { usePublishGate } from "../publisher/usePublishGate";
 import { SdkButton } from "../sdk/SdkButton";
@@ -40,6 +41,7 @@ export function Connector({ project, catalog, onProjectChange }: FlowData) {
       >
         <SdkButton project={project} onProjectChange={onProjectChange} />
       </FloatingActions>
+      <ProjectReviewNote project={project} />
       <ResultToast result={draft.result} />
       {gate.dialog}
       {contractService && (

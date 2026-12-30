@@ -2,6 +2,8 @@ package com.negocil.ango.dev.admin.publisher;
 
 import com.negocil.ango.dev.admin.audit.AuditAction;
 import com.negocil.ango.dev.admin.audit.AuditLog;
+import com.negocil.ango.dev.admin.config.Requires;
+import com.negocil.ango.dev.common.auth.Permission;
 import com.negocil.ango.dev.common.auth.User;
 import com.negocil.ango.dev.common.core.PageResponse;
 import com.negocil.ango.dev.common.publisher.ContractResponse;
@@ -33,18 +35,21 @@ class AdminContractController {
 	}
 
 	@GetMapping
+	@Requires(Permission.DOCUMENTS_VIEW)
 	PageResponse<ContractResponse> contracts(@RequestParam(defaultValue = "IN_REVIEW") ReviewStatus status,
 			@RequestParam(defaultValue = "0") int page) {
 		return PageResponse.of(contracts.list(status, ReviewAnswer.oldestFirst(page)), Function.identity());
 	}
 
 	@PostMapping("/{id}/approve")
+	@Requires(Permission.DOCUMENTS_MANAGE)
 	ContractResponse approveContract(@AuthenticationPrincipal User admin, @PathVariable UUID id,
 			@RequestBody ReviewAnswer.Approval request) {
 		return recorded(admin, AuditAction.CONTRACT_APPROVED, contracts.approve(admin, id, request.revision()));
 	}
 
 	@PostMapping("/{id}/reject")
+	@Requires(Permission.DOCUMENTS_MANAGE)
 	ContractResponse rejectContract(@AuthenticationPrincipal User admin, @PathVariable UUID id,
 			@Valid @RequestBody ReviewAnswer.Rejection request) {
 		return recorded(admin, AuditAction.CONTRACT_REJECTED,

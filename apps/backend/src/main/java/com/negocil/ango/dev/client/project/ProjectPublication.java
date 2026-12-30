@@ -37,6 +37,7 @@ public class ProjectPublication {
 		flows.check(owner, graph);
 		FlowContent content = flows.toContent(graph);
 		profiles.requireSubmitted(owner);
+		project.submitForReview();
 		int number = versions.findFirstByProjectOrderByNumberDesc(project).map(FlowVersion::getNumber).orElse(0) + 1;
 		return new ProjectState(project, versions.save(new FlowVersion(project, number, graph, content)));
 	}

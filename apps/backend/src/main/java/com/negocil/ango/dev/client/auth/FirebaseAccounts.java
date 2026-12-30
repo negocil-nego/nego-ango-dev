@@ -4,9 +4,9 @@ import com.negocil.ango.dev.client.auth.FirebaseTokenVerifier.FirebaseAccount;
 import com.negocil.ango.dev.common.auth.Role;
 import com.negocil.ango.dev.common.auth.User;
 import com.negocil.ango.dev.common.auth.UserRepository;
+import com.negocil.ango.dev.common.auth.Usernames;
 import com.negocil.ango.dev.common.core.ApiException;
 import java.util.Locale;
-import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 
@@ -16,8 +16,11 @@ class FirebaseAccounts {
 
 	private final UserRepository users;
 
-	FirebaseAccounts(UserRepository users) {
+	private final Usernames usernames;
+
+	FirebaseAccounts(UserRepository users, Usernames usernames) {
 		this.users = users;
+		this.usernames = usernames;
 	}
 
 	User findOrCreate(FirebaseAccount account) {
@@ -48,19 +51,9 @@ class FirebaseAccounts {
 
 	private User create(FirebaseAccount account) {
 		String email = account.email().toLowerCase(Locale.ROOT);
-		String username = freeUsername(email);
+		String username = usernames.fromEmail(email);
 		String name = (account.name() != null && !account.name().isBlank()) ? account.name().strip() : username;
 		return users.save(User.fromFirebase(account.id(), name.substring(0, Math.min(name.length(), 120)), username, email));
-	}
-
-	/** O início do email, só com os caracteres aceites. Se já estiver ocupado, junta um sufixo. */
-	private String freeUsername(String email) {
-		String base = email.substring(0, email.indexOf('@')).replaceAll("[^a-z0-9._-]", "");
-		base = base.substring(0, Math.min(base.length(), 50));
-		if (base.length() >= 3 && !users.existsByUsername(base)) {
-			return base;
-		}
-		return (base.isEmpty() ? "conta" : base) + "-" + UUID.randomUUID().toString().substring(0, 8);
 	}
 
 }

@@ -15,10 +15,12 @@ import {
 } from "@nego-ango/web-core";
 import { useState } from "react";
 import { useAction } from "@/lib/use-action";
+import { usePermissions } from "../_shell/use-permissions";
 
 export function Deliveries() {
   const [page, setPage] = useState(0);
   const { data, error, mutate } = useApi<Page<DeadDelivery>>(`/admin/deliveries?page=${page}`);
+  const canRetry = usePermissions().can("DELIVERIES_MANAGE");
   const action = useAction();
 
   return (
@@ -46,18 +48,20 @@ export function Deliveries() {
                 {delivery.lastError}
               </p>
             </div>
-            <Button
-              small
-              disabled={action.busy}
-              onClick={() =>
-                void action.run(async () => {
-                  await api(`/admin/deliveries/${delivery.id}/retry`, "POST");
-                  await mutate();
-                })
-              }
-            >
-              Reenviar
-            </Button>
+            {canRetry && (
+              <Button
+                small
+                disabled={action.busy}
+                onClick={() =>
+                  void action.run(async () => {
+                    await api(`/admin/deliveries/${delivery.id}/retry`, "POST");
+                    await mutate();
+                  })
+                }
+              >
+                Reenviar
+              </Button>
+            )}
           </li>
         ))}
       </ul>

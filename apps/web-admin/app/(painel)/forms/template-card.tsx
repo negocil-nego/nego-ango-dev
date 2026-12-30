@@ -18,10 +18,12 @@ import { useAction } from "@/lib/use-action";
 export function TemplateCard({
   initial,
   isNew = false,
+  readOnly = false,
   onDone,
 }: {
   initial: FormDefinition;
   isNew?: boolean;
+  readOnly?: boolean;
   onDone: () => Promise<void>;
 }) {
   const [form, setForm] = useState(initial);
@@ -36,33 +38,37 @@ export function TemplateCard({
 
   return (
     <Panel className="flex flex-col gap-4 self-start">
-      <TextField
-        label="Nome"
-        maxLength={120}
-        value={form.name}
-        onChange={(event) => change({ ...form, name: event.target.value })}
-      />
-      <FieldList fields={form.fields} onChange={(fields) => change({ ...form, fields })} />
+      <fieldset disabled={readOnly} className="flex min-w-0 flex-col gap-4">
+        <TextField
+          label="Nome"
+          maxLength={120}
+          value={form.name}
+          onChange={(event) => change({ ...form, name: event.target.value })}
+        />
+        <FieldList fields={form.fields} onChange={(fields) => change({ ...form, fields })} />
+      </fieldset>
       {action.error && <Notice>{action.error}</Notice>}
       {saved && <Notice tone="good">Formulário guardado.</Notice>}
       <div className="flex gap-2">
-        <Button
-          small
-          variant="primary"
-          disabled={action.busy}
-          onClick={() =>
-            void action
-              .run(async () => {
-                await api(path, isNew ? "POST" : "PUT", { name: form.name, fields: form.fields });
-                await onDone();
-              })
-              .then(setSaved)
-          }
-        >
-          Guardar
-        </Button>
+        {!readOnly && (
+          <Button
+            small
+            variant="primary"
+            disabled={action.busy}
+            onClick={() =>
+              void action
+                .run(async () => {
+                  await api(path, isNew ? "POST" : "PUT", { name: form.name, fields: form.fields });
+                  await onDone();
+                })
+                .then(setSaved)
+            }
+          >
+            Guardar
+          </Button>
+        )}
         <FormPreview name={form.name} forms={[form]} />
-        {isNew ? (
+        {readOnly ? null : isNew ? (
           <Button small onClick={() => void onDone()}>
             Cancelar
           </Button>

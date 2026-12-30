@@ -15,4 +15,7 @@ export * from "./Icon";
 export * from "./IconButton";
 export * from "./layout";
 export * from "./Menu";
+export * from "./MenuParts";
 export * from "./Pagination";
+export * from "./Pie";
+export * from "./theme";

@@ -65,7 +65,8 @@ Os testes que sobram confirmam que o admin continua a arrancar e a responder. As
 8. [`common/document`](src/main/java/com/negocil/ango/dev/common/document/README.md): ficheiros enviados e os seus links curtos.
 9. [`common/publisher`](src/main/java/com/negocil/ango/dev/common/publisher/README.md): quem publica, contratos e modo de teste.
 10. [`admin/seed`](src/main/java/com/negocil/ango/dev/admin/seed/README.md): os dados que entram no arranque.
-11. [`admin/audit`](src/main/java/com/negocil/ango/dev/admin/audit/README.md): registo do que os administradores alteram.
+11. [`admin/role`](src/main/java/com/negocil/ango/dev/admin/role/README.md): cargos e permissões do painel.
+12. [`admin/audit`](src/main/java/com/negocil/ango/dev/admin/audit/README.md): registo do que os administradores alteram.
 
 Os nomes dizem o papel de cada classe:
 
@@ -84,8 +85,8 @@ Os nomes dizem o papel de cada classe:
 | `/api/auth/**` | Qualquer pessoa: criar conta e entrar | `common/auth` (senha) e `client/auth` (Firebase) |
 | `/api/public/**` | SDKs, com a chave e a senha do projecto | `client/sdk` |
 | `/api/client/**` | Utilizadores com sessão iniciada | `client` |
-| `/api/admin/**` | Só administradores | `admin` |
-| `/api/d/{código}` | O dono do documento e os administradores | `common/document` |
+| `/api/admin/**` | Administradores cujo cargo tenha a permissão da rota | `admin` |
+| `/api/d/{código}` | O dono do documento e os administradores que vêem documentos ou projectos | `common/document` |
 
 As rotas de cliente e de admin levam o cabeçalho `Authorization: Bearer <token>`, com o token devolvido pela entrada.
 

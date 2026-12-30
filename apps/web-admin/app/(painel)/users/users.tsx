@@ -1,98 +1,85 @@
 "use client";
 
-import type { Page, Role, User } from "@nego-ango/web-core";
-import {
-  Badge,
-  Button,
-  Loading,
-  Notice,
-  PageHeader,
-  Pagination,
-  api,
-  errorMessage,
-  formatDate,
-  useApi,
-} from "@nego-ango/web-core";
+import type { Page, User } from "@nego-ango/web-core";
+import { Button, PageHeader, Pagination, useApi } from "@nego-ango/web-core";
 import { useState } from "react";
-import { useAction } from "@/lib/use-action";
+import { PageState } from "../_ui/page-state";
+import { SearchField } from "../_ui/search-field";
+import { Tabs } from "../_ui/tabs";
+import { useView } from "../_ui/use-view";
+import { ViewToggle } from "../_ui/view-toggle";
+import { NewUserDialog } from "./new-user-dialog";
+import { useAccess } from "./use-access";
+import { UserBoard } from "./user-board";
+import { UserTable } from "./user-table";
+
+const filters = [
+  { value: "ALL", label: "Todos" },
+  { value: "CLIENT", label: "Clientes" },
+  { value: "ADMIN", label: "Administradores" },
+  { value: "INACTIVE", label: "Desactivados" },
+] as const;
+
+type Filter = (typeof filters)[number]["value"];
 
 export function Users() {
-  const [search, setSearch] = useState("");
-  const [page, setPage] = useState(0);
-  const { data: me } = useApi<User>("/me");
+  const [view, setView] = useView("utilizadores");
+  const [creating, setCreating] = useState(false);
+  const [query, setQuery] = useState({ search: "", filter: "ALL" as Filter, page: 0 });
+  const totals = useApi<Record<Filter, number>>("/admin/users/totals");
   const { data, error, mutate } = useApi<Page<User>>(
-    `/admin/users?search=${encodeURIComponent(search)}&page=${page}`,
+    `/admin/users?search=${encodeURIComponent(query.search)}&filter=${query.filter}&page=${query.page}`,
   );
-  const action = useAction();
-
-  const change = (user: User, access: { role: Role; active: boolean }) =>
-    void action.run(async () => {
-      await api(`/admin/users/${user.id}`, "PUT", access);
-      await mutate();
-    });
+  const refresh = () => Promise.all([mutate(), totals.mutate()]);
+  const access = useAccess(refresh);
 
   return (
     <>
       <PageHeader
         title="Utilizadores"
         description="Desactivar uma conta termina logo a sessão. As aplicações já publicadas continuam a funcionar."
+        actions={
+          <>
+            <ViewToggle view={view} onChange={setView} />
+            {access.canManage && (
+              <Button variant="primary" className="rounded-full!" onClick={() => setCreating(true)}>
+                Novo utilizador
+              </Button>
+            )}
+          </>
+        }
       />
-      <form
-        className="mb-4 flex gap-2"
-        onSubmit={(event) => {
-          event.preventDefault();
-          setPage(0);
-          setSearch(String(new FormData(event.currentTarget).get("search")));
-        }}
-      >
-        <input
-          type="search"
-          name="search"
-          aria-label="Procurar por nome ou email"
-          placeholder="Nome ou email"
-          className="h-10 w-full rounded-md border border-line bg-surface px-3 text-sm sm:max-w-xs"
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <Tabs
+          label="Filtro"
+          options={filters}
+          value={query.filter}
+          counts={query.search ? undefined : totals.data}
+          onChange={(filter) => setQuery({ ...query, filter, page: 0 })}
         />
-        <Button type="submit">Procurar</Button>
-      </form>
-      {(action.error || error) && <Notice>{action.error ?? errorMessage(error)}</Notice>}
-      {!data && !error && <Loading />}
-      <ul className="flex flex-col gap-2">
-        {data?.items.map((user) => (
-          <li
-            key={user.id}
-            className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-lg border border-line bg-surface px-4 py-3"
-          >
-            <div className="mr-auto min-w-0">
-              <p className="truncate font-medium">{user.name}</p>
-              <p className="truncate text-sm text-muted">
-                {user.email}, desde {formatDate(user.createdAt)}
-              </p>
-            </div>
-            {!user.active && <Badge tone="bad">Desactivada</Badge>}
-            <select
-              aria-label={`Perfil de ${user.name}`}
-              value={user.role}
-              disabled={action.busy || user.id === me?.id}
-              onChange={(event) =>
-                change(user, { role: event.target.value as Role, active: user.active })
-              }
-              className="h-8 rounded-md border border-line bg-surface px-2 text-sm disabled:opacity-60"
-            >
-              <option value="CLIENT">Cliente</option>
-              <option value="ADMIN">Administrador</option>
-            </select>
-            <Button
-              small
-              variant={user.active ? "danger" : "secondary"}
-              disabled={action.busy || user.id === me?.id}
-              onClick={() => change(user, { role: user.role, active: !user.active })}
-            >
-              {user.active ? "Desactivar" : "Activar"}
-            </Button>
-          </li>
-        ))}
-      </ul>
-      {data && <Pagination page={data.page} totalPages={data.totalPages} onChange={setPage} />}
+        <SearchField
+          label="Nome ou email"
+          onSearch={(search) => setQuery((current) => ({ ...current, search, page: 0 }))}
+        />
+      </div>
+      <PageState
+        failure={access.error}
+        error={error}
+        loading={!data}
+        empty={data?.total === 0 && "Nenhum utilizador encontrado"}
+      />
+      {data && data.total > 0 && view === "board" && <UserBoard users={data.items} access={access} />}
+      {data && data.total > 0 && view === "table" && <UserTable users={data.items} access={access} />}
+      {data && (
+        <Pagination
+          page={data.page}
+          totalPages={data.totalPages}
+          onChange={(page) => setQuery({ ...query, page })}
+        />
+      )}
+      {creating && (
+        <NewUserDialog roles={access.roles} onCreated={refresh} onClose={() => setCreating(false)} />
+      )}
     </>
   );
 }

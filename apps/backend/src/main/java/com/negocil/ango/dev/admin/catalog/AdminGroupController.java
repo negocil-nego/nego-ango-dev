@@ -2,6 +2,8 @@ package com.negocil.ango.dev.admin.catalog;
 
 import com.negocil.ango.dev.admin.audit.AuditAction;
 import com.negocil.ango.dev.admin.audit.AuditLog;
+import com.negocil.ango.dev.admin.config.Requires;
+import com.negocil.ango.dev.common.auth.Permission;
 import com.negocil.ango.dev.common.auth.User;
 import com.negocil.ango.dev.common.catalog.CatalogServiceRepository;
 import com.negocil.ango.dev.common.catalog.GroupResponse;
@@ -46,12 +48,14 @@ public class AdminGroupController {
 	}
 
 	@GetMapping
+	@Requires({ Permission.GROUPS_VIEW, Permission.SERVICES_VIEW })
 	List<GroupResponse> list() {
 		return groups.findAllByOrderByPositionAscNameAsc().stream().map(GroupResponse::of).toList();
 	}
 
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
+	@Requires(Permission.GROUPS_MANAGE)
 	GroupResponse create(@AuthenticationPrincipal User admin, @Valid @RequestBody GroupRequest request) {
 		String name = request.name().strip();
 		if (groups.existsByNameIgnoreCase(name)) {
@@ -63,6 +67,7 @@ public class AdminGroupController {
 	}
 
 	@PutMapping("/{id}")
+	@Requires(Permission.GROUPS_MANAGE)
 	GroupResponse update(@AuthenticationPrincipal User admin, @PathVariable UUID id,
 			@Valid @RequestBody GroupRequest request) {
 		ServiceGroup group = group(id);
@@ -74,6 +79,7 @@ public class AdminGroupController {
 
 	@DeleteMapping("/{id}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
+	@Requires(Permission.GROUPS_MANAGE)
 	void delete(@AuthenticationPrincipal User admin, @PathVariable UUID id) {
 		ServiceGroup group = group(id);
 		if (services.existsByGroup(group)) {

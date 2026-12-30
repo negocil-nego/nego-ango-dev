@@ -3,7 +3,7 @@ import { ServiceList } from "./service-list";
 
 export default function ServicesPage() {
   return (
-    <PageBody>
+    <PageBody wide>
       <ServiceList />
     </PageBody>
   );

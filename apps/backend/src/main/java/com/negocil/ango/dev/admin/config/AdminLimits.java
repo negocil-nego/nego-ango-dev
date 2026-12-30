@@ -22,7 +22,7 @@ class AdminLimits implements WebMvcConfigurer {
 	@Override
 	public void addInterceptors(InterceptorRegistry registry) {
 		registry.addInterceptor(accounts.perMinute("documents", limits.documentsPerMinute()))
-			.addPathPatterns("/api/admin/profiles/**", "/api/admin/contracts/**");
+			.addPathPatterns("/api/admin/profiles/**", "/api/admin/contracts/**", "/api/admin/projects/*");
 	}
 
 }

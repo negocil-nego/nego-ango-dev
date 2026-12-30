@@ -8,12 +8,14 @@ export function GroupForm({
   group,
   nextPosition = 0,
   busy,
+  readOnly = false,
   onSave,
   onRemove,
 }: {
   group?: ServiceGroup;
   nextPosition?: number;
   busy: boolean;
+  readOnly?: boolean;
   onSave: (form: HTMLFormElement) => void;
   onRemove?: () => void;
 }) {
@@ -31,6 +33,7 @@ export function GroupForm({
           name="name"
           required
           maxLength={120}
+          disabled={readOnly}
           defaultValue={group?.name}
         />
       </div>
@@ -40,14 +43,17 @@ export function GroupForm({
           label="Ordem"
           name="position"
           type="number"
+          disabled={readOnly}
           required
           defaultValue={group?.position ?? nextPosition}
         />
       </div>
-      <Button type="submit" variant={group ? "secondary" : "primary"} disabled={busy}>
-        {group ? "Guardar" : "Criar"}
-      </Button>
-      {onRemove && (
+      {!readOnly && (
+        <Button type="submit" variant={group ? "secondary" : "primary"} disabled={busy}>
+          {group ? "Guardar" : "Criar"}
+        </Button>
+      )}
+      {onRemove && !readOnly && (
         <span className="flex h-10 items-center">
           <ConfirmButton confirmLabel="Eliminar mesmo?" disabled={busy} onConfirm={onRemove}>
             Eliminar

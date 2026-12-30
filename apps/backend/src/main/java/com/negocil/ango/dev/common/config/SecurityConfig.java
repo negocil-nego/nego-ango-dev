@@ -1,6 +1,7 @@
 package com.negocil.ango.dev.common.config;
 
 import com.negocil.ango.dev.common.auth.CurrentUserConverter;
+import com.negocil.ango.dev.common.auth.Permission;
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
@@ -34,8 +35,11 @@ public class SecurityConfig {
 			.sessionManagement((session) -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 			.cors(Customizer.withDefaults())
 			.authorizeHttpRequests((requests) -> requests
+				// A permissão de cada rota de administração está no @Requires, que o AdminAccess verifica.
 				.requestMatchers("/api/admin/**").hasRole("ADMIN")
-				.requestMatchers("/api/client/**", "/api/d/**", "/api/me").hasAnyRole("ADMIN", "CLIENT")
+				// O editor do painel usa as rotas de cliente, por isso um administrador precisa dessa permissão.
+				.requestMatchers("/api/client/**").hasAnyAuthority("ROLE_CLIENT", Permission.EDITOR_USE.name())
+				.requestMatchers("/api/d/**", "/api/me").hasAnyRole("ADMIN", "CLIENT")
 				// As rotas públicas verificam a chave e a senha do projecto no SdkController.
 				.requestMatchers("/api/public/**", "/api/auth/**").permitAll()
 				.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()

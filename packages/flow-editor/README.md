@@ -34,6 +34,7 @@ Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. O `src/editor/
 | `src/publisher/ProfileForm.tsx`, `KindChoice.tsx` e `useProfileForm.ts` | Formulário de pessoa ou empresa |
 | `src/publisher/usePublishGate.tsx` | Pede esses dados antes da primeira publicação |
 | `src/publisher/Profile.tsx` e `ReviewNotice.tsx` | Página “Os meus dados” e o estado da análise |
+| `src/publisher/ProjectReviewNote.tsx` | Aviso por baixo do quadro, enquanto o projecto não for aprovado |
 | `src/editor/Editor.tsx` | Junta a barra, a paleta, o quadro e o inspector |
 | `src/editor/useGraph.ts`, `useBoard.ts` e `useDraft.ts` | O desenho, os gestos no quadro, e guardar e publicar |
 | `src/editor/EditorBar.tsx` e `Toolbar.tsx` | A barra de topo e os botões. O Guardar só aparece quando há alterações |
@@ -43,12 +44,19 @@ Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. O `src/editor/
 | `src/inspector/` | Coluna da direita, só visível com um grupo escolhido |
 | `src/editor.css` | Põe as cores da aplicação no quadro do React Flow |
 | `src/sdk/SdkButton.tsx` e `SdkDialog.tsx` | Botão “SDKs” do quadro e a janela com `projectId`, `apiKey`, `apiPassword` e `baseUrl` |
-| `src/sdk/ProjectIdField.tsx` e `CredentialFields.tsx` | Os valores e os pedidos ao backend. A página Credenciais usa os mesmos |
+| `src/sdk/ProjectIdField.tsx` e `CredentialFields.tsx` | Os valores e os pedidos ao backend. A página Credenciais do `web-admin` usa os mesmos |
 | `src/sdk/ValueField.tsx` | Um valor com os botões de ícone: copiar, trocar e desactivar, com confirmação |
 | `src/sdk/CopyAll.tsx` | Copia todos os valores de uma vez, um por linha |
 | `src/sdk/useCredentials.ts` | Ler, criar e mudar credenciais no backend |
 | `src/sdk/fresh-passwords.ts` | Senhas acabadas de gerar, em memória até a página ser recarregada |
-| `src/projects/` | Lista de projectos, credenciais, submissões e definições |
+| `src/submissions/Submissions.tsx` | Página de submissões: junta o resumo e a tabela |
+| `src/submissions/SummaryCards.tsx` | O resumo: total, `StatusCard` (gráfico de pizza) e `TopServices` |
+| `src/submissions/SubmissionList.tsx` | Pede as submissões ao backend e guarda os filtros e a página |
+| `src/submissions/SubmissionFilters.tsx` | Os separadores por estado (`StatusTabs`) e os filtros em cápsula (`FilterChip`) |
+| `src/submissions/SubmissionTable.tsx` e `SubmissionDialog.tsx` | A tabela, e a janela com tudo o que uma submissão tem |
+| `src/submissions/filters.ts` | Transforma os filtros nos parâmetros do pedido |
+| `src/submissions/statuses.tsx` e `submissions.css` | O nome e a cor de cada estado |
+| `src/projects/` | Lista de projectos, credenciais e definições |
 | `src/projects/ProjectHome.tsx` | Primeira página depois de entrar: escolhe o projecto a abrir |
 | `src/projects/ProjectSwitcher.tsx` | Selector para trocar de projecto ou criar outro |
 | `src/projects/ProjectGate.tsx` | Mostra o ecrã de criação enquanto não houver projectos |
@@ -57,7 +65,7 @@ Cada ficheiro tem no máximo 100 linhas e trata de uma só coisa. O `src/editor/
 | `src/projects/NewProjectDialog.tsx` | Janela que cria um projecto e abre o editor |
 | `src/projects/last-project.ts` | Lembra, neste browser, o último projecto aberto |
 
-O `FlowConnector` recebe `start` e `end`, o que a aplicação põe nos cantos de cima: o menu com o selector de projectos, e a conta.
+O `FlowConnector` recebe `start` e `end`, o que a aplicação põe nos cantos de cima: o logótipo com o selector de projectos, e o menu do avatar.
 
 A regra de só ligar serviços está no ecrã. O backend ainda aceita formulários alterados pelo dono do projecto.
 
@@ -77,7 +85,13 @@ O projecto nasce com os três valores que o SDK pede. O quarto, o `baseUrl`, é 
 - A `apiKey` e a `apiPassword` trocam-se em separado, mas desactivam-se juntas, porque uma não serve sem a outra.
 - A `apiPassword` só se vê depois de ser gerada, porque o backend não a guarda. Ao recarregar a página fica escondida, e quem a perdeu troca-a.
 - Cada valor tem o seu botão de copiar. O botão ao lado do título copia todos, no formato `nome: valor`, e deixa de fora a `apiPassword` se estiver escondida.
-- Com várias credenciais, a janela mostra a mais recente que esteja activa. As outras estão na página Credenciais.
+- Com várias credenciais, a janela mostra a mais recente que esteja activa. As outras continuam válidas, mas só se vêem na página Credenciais do modo editor do `web-admin`, para os projectos do próprio administrador.
+
+## Submissões
+
+O resumo conta sempre o projecto inteiro. Os filtros só mudam a tabela, e a pesquisa procura no nome do serviço, no do formulário e nos valores preenchidos. Quem filtra é o [backend](../../apps/backend/src/main/java/com/negocil/ango/dev/client/submission/README.md), porque o browser só tem uma página de 25 linhas de cada vez.
+
+O `web-admin` mostra a mesma página no modo editor.
 
 ## Testes
 

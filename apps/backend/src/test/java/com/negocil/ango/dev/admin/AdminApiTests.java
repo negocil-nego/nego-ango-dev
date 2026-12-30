@@ -16,11 +16,32 @@ class AdminApiTests extends ApiTest {
 	void everyListOfThePanelAnswers() {
 		String admin = adminToken();
 		for (String list : List.of("groups", "forms", "services", "reviews", "users", "audit", "deliveries", "contracts",
-				"profiles")) {
+				"profiles", "projects", "projects/totals", "users/totals", "overview")) {
 			call(HttpMethod.GET, "/api/admin/" + list, admin, null, 200);
 			call(HttpMethod.GET, "/api/admin/" + list, (String) null, null, 401);
 		}
 		assertThat(call(HttpMethod.GET, "/api/me", admin, null, 200).get("role").asString()).isEqualTo("ADMIN");
+	}
+
+	@Test
+	void usersAreFilteredByTheSameGroupsThatAreCounted() {
+		String admin = adminToken();
+		JsonNode totals = call(HttpMethod.GET, "/api/admin/users/totals", admin, null, 200);
+		for (String filter : List.of("ALL", "CLIENT", "ADMIN", "INACTIVE")) {
+			JsonNode page = call(HttpMethod.GET, "/api/admin/users?filter=" + filter, admin, null, 200);
+			assertThat(page.get("total").asLong()).as(filter).isEqualTo(totals.get(filter).asLong());
+		}
+		assertThat(totals.get("ADMIN").asLong()).isPositive();
+	}
+
+	@Test
+	void theOverviewCountsWhatTheListsShow() {
+		String admin = adminToken();
+		JsonNode totals = call(HttpMethod.GET, "/api/admin/overview", admin, null, 200).get("totals");
+		assertThat(totals.get("services").asInt())
+			.isEqualTo(call(HttpMethod.GET, "/api/admin/services", admin, null, 200).size());
+		assertThat(totals.get("groups").asInt())
+			.isEqualTo(call(HttpMethod.GET, "/api/admin/groups", admin, null, 200).size());
 	}
 
 	@Test

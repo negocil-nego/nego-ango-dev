@@ -1,0 +1,14 @@
+/* O estado de um projecto. Aparece sempre com o nome ao lado, nunca só a cor. */
+:root {
+  --status-draft: #7a828f;
+  --status-in-review: #f5c400;
+  --status-approved: #0b8f4d;
+  --status-rejected: #c8322b;
+}
+
+:root[data-theme="dark"] {
+  --status-draft: #7f8794;
+  --status-in-review: #e0b000;
+  --status-approved: #1fa463;
+  --status-rejected: #e05a4f;
+}

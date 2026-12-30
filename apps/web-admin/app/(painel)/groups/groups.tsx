@@ -3,10 +3,12 @@
 import type { ServiceGroup } from "@nego-ango/web-core";
 import { Loading, Notice, PageHeader, Panel, api, errorMessage, useApi } from "@nego-ango/web-core";
 import { useAction } from "@/lib/use-action";
+import { usePermissions } from "../_shell/use-permissions";
 import { GroupForm } from "./group-form";
 
 export function Groups() {
   const { data: groups, error, mutate } = useApi<ServiceGroup[]>("/admin/groups");
+  const canManage = usePermissions().can("GROUPS_MANAGE");
   const action = useAction();
 
   /** O id vazio cria um grupo novo. */
@@ -31,6 +33,7 @@ export function Groups() {
             key={`${group.id}:${group.name}:${group.position}`}
             group={group}
             busy={action.busy}
+            readOnly={!canManage}
             onSave={(form) => void save(form, group.id)}
             onRemove={() =>
               void action.run(async () => {
@@ -40,11 +43,13 @@ export function Groups() {
             }
           />
         ))}
-        <GroupForm
-          nextPosition={(groups?.at(-1)?.position ?? 0) + 1}
-          busy={action.busy}
-          onSave={(form) => void save(form)}
-        />
+        {canManage && (
+          <GroupForm
+            nextPosition={(groups?.at(-1)?.position ?? 0) + 1}
+            busy={action.busy}
+            onSave={(form) => void save(form)}
+          />
+        )}
       </Panel>
     </>
   );

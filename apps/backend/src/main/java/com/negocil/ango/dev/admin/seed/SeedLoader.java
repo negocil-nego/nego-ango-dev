@@ -1,6 +1,6 @@
 package com.negocil.ango.dev.admin.seed;
 
-import com.negocil.ango.dev.common.auth.Role;
+import com.negocil.ango.dev.common.auth.AdminRoleRepository;
 import com.negocil.ango.dev.common.auth.User;
 import com.negocil.ango.dev.common.auth.UserRepository;
 import com.negocil.ango.dev.common.config.AngoProperties;
@@ -27,16 +27,19 @@ public class SeedLoader implements ApplicationRunner {
 
 	private final UserRepository users;
 
+	private final AdminRoleRepository roles;
+
 	private final CatalogSeeder catalog;
 
 	private final PasswordEncoder passwordEncoder;
 
 	private final SeedFiles files;
 
-	public SeedLoader(AngoProperties properties, UserRepository users, CatalogSeeder catalog,
-			PasswordEncoder passwordEncoder, SeedFiles files) {
+	public SeedLoader(AngoProperties properties, UserRepository users, AdminRoleRepository roles,
+			CatalogSeeder catalog, PasswordEncoder passwordEncoder, SeedFiles files) {
 		this.properties = properties;
 		this.users = users;
+		this.roles = roles;
 		this.catalog = catalog;
 		this.passwordEncoder = passwordEncoder;
 		this.files = files;
@@ -68,8 +71,9 @@ public class SeedLoader implements ApplicationRunner {
 		String password = properties.seed().adminPassword();
 		String hash = password.isBlank() ? null : passwordEncoder.encode(password);
 		for (Seed.SeedUser user : seed.users()) {
-			users.save(new User(user.uuid(), user.name(), user.username(), user.email(), user.phone(), hash,
-					Role.ADMIN));
+			User admin = new User(user.uuid(), user.name(), user.username(), user.email(), user.phone(), hash);
+			admin.changeAccess(roles.findByFullAccessTrue(), true);
+			users.save(admin);
 		}
 		if (hash == null) {
 			log.warn("O administrador foi criado sem senha e não pode entrar. Defina ANGO_ADMIN_PASSWORD antes do primeiro arranque.");

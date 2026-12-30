@@ -29,3 +29,12 @@ export function PageHeader({
     </header>
   );
 }
+
+/** O corpo de uma página. O `wide` serve para quadros e tabelas. */
+export function PageBody({ wide = false, children }: { wide?: boolean; children: ReactNode }) {
+  return (
+    <main className={`mx-auto w-full px-4 py-8 sm:px-6 ${wide ? "max-w-[100rem]" : "max-w-5xl"}`}>
+      {children}
+    </main>
+  );
+}

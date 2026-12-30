@@ -4,7 +4,7 @@ import type { PublisherProfile, ReviewStatus, ServiceContract } from "@nego-ango
 import { DocumentLink, PageHeader } from "@nego-ango/web-core";
 import { useState } from "react";
 import { ReviewList } from "./review-list";
-import { Tabs } from "./tabs";
+import { Tabs } from "../_ui/tabs";
 
 const lists = [
   { value: "contracts", label: "Contratos" },
@@ -25,7 +25,7 @@ export function Documents() {
     <>
       <PageHeader
         title="Documentos"
-        description="Um serviço só sai do modo de teste, em todos os projectos do utilizador, quando o contrato é aprovado."
+        description="Um serviço só sai do modo de teste com o contrato aprovado, que vale em todos os projectos do utilizador, e com o projecto aprovado."
       />
       <div className="mb-4 flex flex-wrap justify-between gap-2">
         <Tabs label="Tipo" options={lists} value={list} onChange={setList} />

@@ -1,0 +1,16 @@
+/* O estado de uma submissão. Aparece sempre com o nome ao lado, nunca só a cor. */
+.submissions {
+  --delivery-delivered: #0b8f4d;
+  --delivery-pending: #2a6fdb;
+  --delivery-retrying: #f5c400;
+  --delivery-dead: #c8322b;
+  --delivery-skipped: #7a828f;
+}
+
+[data-theme="dark"] .submissions {
+  --delivery-delivered: #1fa463;
+  --delivery-pending: #4f8df0;
+  --delivery-retrying: #e0b000;
+  --delivery-dead: #e05a4f;
+  --delivery-skipped: #7f8794;
+}
